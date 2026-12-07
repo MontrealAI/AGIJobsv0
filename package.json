@@ -1,6 +1,7 @@
 {
   "author": "",
   "dependencies": {
+    "decode-uri-component": "file:vendor/native-adapters/decode-uri-component-0.5.1.tgz",
     "@apollo/client": "^3.13.1",
     "@aws-sdk/client-kms": "^3.899.0",
     "@chakra-ui/icons": "^2.2.4",
@@ -35,6 +36,7 @@
     "react-markdown": "^9.0.3",
     "recharts": "^2.12.7",
     "three": "^0.171.0",
+    "web3": "^1.10.0",
     "ws": "^8.23.0",
     "yargs": "^17.7.2",
     "zod": "4.6.6",
@@ -44,7 +46,8 @@
   "description": "[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![CI](https://github.com/MontrealAI/AGIJobsv0/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MontrealAI/AGIJobsv0/actions/workflows/ci.yml?query=branch%3Amain)",
   "packageManager": "npm@10.8.2",
   "devDependencies": {
-    "web3": "^1.10.0",
+    "node-gyp": "11.5.0",
+    "@agijobs/node-gyp-tar": "file:vendor/native-adapters/agijobs-node-gyp-tar-1.0.0.tgz",
     "@axe-core/playwright": "^4.10.0",
     "@axe-core/react": "^4.8.3",
     "@cyclonedx/cyclonedx-npm": "6.0.1",
@@ -122,8 +125,9 @@
     "semver": "^7.7.2",
     "tar": "^8.0.0",
     "node-gyp": {
-      "tar": "7.5.24"
+      "tar": "$@agijobs/node-gyp-tar"
     },
+    "decode-uri-component": "$decode-uri-component",
     "tough-cookie": "^4.1.3",
     "ws": "$ws",
     "protobufjs": "^7.6.6",
