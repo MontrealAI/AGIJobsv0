@@ -1,5 +1,0 @@
-testMode: assertion
-format: text
-seqLen: 64
-shrinkLimit: 1000
-# No --solc-version misuse here; Echidna will use its embedded toolchain.

@@ -1,7 +1,0 @@
-# Full interactive demo. Install in its own virtual environment.
--r requirements-core.txt
-pandas>=2.2
-scikit-learn>=1.4
-pydantic>=2.6
-streamlit>=1.35
-plotly>=5.21

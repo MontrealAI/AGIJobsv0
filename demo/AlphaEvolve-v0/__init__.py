@@ -1,1 +1,0 @@
-"""AlphaEvolve grand demo package."""

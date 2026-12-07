@@ -1,8 +1,0 @@
-{
-  "add": 0,
-  "subtract": 1,
-  "multiply": 2,
-  "max": 3,
-  "min": 4,
-  "noop": 5
-}

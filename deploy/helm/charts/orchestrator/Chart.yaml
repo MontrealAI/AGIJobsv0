@@ -1,5 +1,0 @@
-apiVersion: v2
-name: orchestrator
-description: FastAPI orchestrator deployment
-version: 0.1.0
-appVersion: "0.1.0"
