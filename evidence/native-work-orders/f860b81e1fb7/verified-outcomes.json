@@ -1,0 +1,116 @@
+{
+  "flywheel": {
+    "advantage": "No advantage over the direct normalization control was demonstrated.",
+    "head": {
+      "block_id": "725695b090c7f4a77ca8fe5fb45de59c70d30e4b320917678430bad2e17b9f65568173fbb6e639370cd34ad213833564:aa06b52c3d3bd93918387a9a9fafacb3704cc83c4d34865521edd99e09188c7a3e56f55cfc03102912ac29f7c0a1b8a8",
+      "chain_id": "075bf2e8caaf4bc4dd0acfc152297ce7349f57980b1b84d896cb7cfdf1e159f4a6dda28cebe9f4b76623ebc7eb488521:6e8e69949cdc6c287b7032ed33f76a42d0f4f957c136bab4c6077e15dd2860367ad97b2f258183bc38714ed1ac67910c",
+      "height": 22,
+      "state_root": "5dd7ad0cbc2f40bb9f450142e5cddc24f13719583123cde37633f22722889fd954e731bb45e9a04ebf06ebc208aed38d:c7fcb40f679976e32de54e3adbeb83ae0d5e678d308743fe7dae0465292327f570cbc99c56c685c82198011b58003af3"
+    },
+    "origin_job": "@fc.mflbyvlciajfqbvd7xdpztdc2sgauye3bljzgrqak5ecojm4jzxq",
+    "origin_paid_test_units": 11,
+    "successors": [
+      {
+        "catalog_job_id": "work-0618c165b6bb489e0f6aec7a:evidence",
+        "catalog_order_digest": "sha256:538974097054716e12b0158226f71a54ac18c19a60925179929340eb59633ea4",
+        "fleet_review_sha256": "6e685fee46d5a12ac3dca1a3bb19007f7ac04b2f1826f27eb765ec4663783ece",
+        "job": "capital.l3drumk2vvxipidjghsv44wixcluh3eiz5siwbtovebdj44az6wa",
+        "paid_test_units": 3200,
+        "purchase_transaction": "5ec71a315aad6e87a06931e55e72c8b89743ec88cf648b066ea90234f380cfac",
+        "sale_test_units": 12000,
+        "settlement_transaction": "e88df7425d80b270402d10d4f15d29da92be8305d74607e8f29d8f8ee3bd5d68",
+        "work_order_sha256": "fabc168d58c2f7f57b12a89756e0928bd727238499a2b122d121db56c64c2ddb"
+      },
+      {
+        "catalog_job_id": "work-c1f8deff38d7baf53384b830:evidence",
+        "catalog_order_digest": "sha256:8cf57dbed64ff72c51b6f3c5fd268cc95a2f9590aae6894319a6a2640c921a08",
+        "fleet_review_sha256": "a8c185d29d21ddd739a8f2338911771905d91f1834e16df28627a2432aed1941",
+        "job": "capital.nulhv5ekingcdj3r7jp2kx6c6672uwbii6tj4pqgbvxa5qxuqkcq",
+        "paid_test_units": 3200,
+        "purchase_transaction": "6d167af48a434c21a771fa5fa55fc2f7bfaa582847a69e3e060d6e0ec2f48285",
+        "sale_test_units": 12000,
+        "settlement_transaction": "2dc97add08600bd33eb1f99d8a9da8765b7226e6c86d7c4421444602dfa8d397",
+        "work_order_sha256": "855c9dc5a0f653c758205ba125602623c3f55a21ff1af992a015bd46d97b134b"
+      }
+    ],
+    "terminal_supply": {
+      "accounts": "260544",
+      "contracts": "0",
+      "job_escrow": "0",
+      "total": "260544"
+    }
+  },
+  "independent_test_histories": 4,
+  "jobs_zip_sha256": "46289da9f4c8ddf033da7254999d5e2081eb0ef166d84dc4b9c8c923d6ab2aaf",
+  "manager": [
+    {
+      "catalog_job_id": "work-18c89ad71109dd866292ac4b:evidence",
+      "consumed_order_sha256": "b094ea8f36a78a52b6fac71361014bb7b6697560ae1fb6afe8a3da08e28daa44",
+      "head": {
+        "block_id": "fed2ed37cbdb804c30b5e044f6ed229fb6cd0ae04118868e8d891ccff5582482487c6711368038b0d0750d3b632a3243:eceb83d3d0151bbe9c23074543b2ce25d0d9eaff538163a204bca2f79329637e9c90edda3193f6aae18b935e778fdd06",
+        "chain_id": "d5b04253538cb7f2ab27345cd2dc529cbb3e55abed158f99b266f48727759623d46a66b8fa61721540683850ae8bee82:6e3b69f1b8b59028b6a3421b55fde129e5bcfd121bd4ee840edf86948ff85ff84837487b818daf0705da19e22857611f",
+        "height": 5,
+        "state_root": "2feff7b281c70520b7f0068fc77121ee7f76ebb7d5567d1edb3b4ed40d60f98aa7c34e8d9bff78909271b14d8266babc:c20b15c6c8185fa02608c219f0f8596407b45629b61fa57f0ed5c2e4131fcd828df7bc6f44f7869e7b70692e54df66b4"
+      },
+      "job": "0d1ecdabb020cccf226b6ca6eb4cd941da50e6b6af6dd4661d7b2d7106fce946",
+      "negative_controls": [
+        "duplicate commission",
+        "changed artifact manifest",
+        "unreviewed settlement",
+        "swapped Fleet report",
+        "duplicate settlement"
+      ],
+      "paid_test_units": 11,
+      "refunded_test_units": 0,
+      "reserved_test_units": 0,
+      "result": "settled",
+      "route": "native-jobs-v1",
+      "scenario": "legacy"
+    },
+    {
+      "catalog_job_id": "work-18c89ad71109dd866292ac4b:evidence",
+      "consumed_order_sha256": "b094ea8f36a78a52b6fac71361014bb7b6697560ae1fb6afe8a3da08e28daa44",
+      "head": {
+        "block_id": "d1afacfdaf87acf6020fc2f213ee8e546715133c9f7f9be621af4f1223647da8f87577c18d1d83ada92f82707e5ce797:63340b09703988b01a8c47c0c915094dcbecb408aecde3b433267c196542b0621852fd57b24a2bfa2744cacfd01d07e8",
+        "chain_id": "bff31b3c97a0bae3163b3e0323e3a6af1132d0235a67775a9ffc02fab898de819da8e882686466bff03072909afba806:1a6978409cba705607ebe044fca720bfbebfde603fa0c375cf90ab22d9d3dedc1698de4a50c97cdcd0d21167155bb211",
+        "height": 5,
+        "state_root": "56a0bbdcdc7891d30230a4c4efe79e38c23856be540b26286d0f209fc3b80f83d2e3e596e4949964c04680299fe63395:430ab116c00ccd40128ce5268a7c10b596b3c9a0977749b63a3acfb13d60574eee0544918fbde902ed57d3dd1415d5bc"
+      },
+      "job": "@fc.t67nxjsiby32fuqdbvmvih33ywzrjlyvtebpjodbi6q3smvemb3q",
+      "negative_controls": [
+        "duplicate commission",
+        "changed artifact manifest",
+        "unreviewed settlement",
+        "swapped Fleet report",
+        "duplicate settlement"
+      ],
+      "paid_test_units": 11,
+      "refunded_test_units": 0,
+      "reserved_test_units": 0,
+      "result": "settled",
+      "route": "native-jobs-sponsor-bound-v1",
+      "scenario": "bound"
+    },
+    {
+      "catalog_job_id": "work-18c89ad71109dd866292ac4b:evidence",
+      "consumed_order_sha256": "b094ea8f36a78a52b6fac71361014bb7b6697560ae1fb6afe8a3da08e28daa44",
+      "head": {
+        "block_id": "b4606afd36864ad79a7d971ef30a147224ed3a8f1505f5994c98a3c464c25a8d8e2b77096388b5cc2d97aae40d2e6358:c9c1e86d248bb975528047cb71699f29101d29c272f7b346ba2943ace651986b796954946a6b5fadf17f91a80fd3eaa4",
+        "chain_id": "2062e95fd068e089716f5f2357c4e7fb7edc584cb9ff409dc31797da35a2b7546ea2d5d5ca75b815cc75ce71250489a0:1a930d695d1f145ab57972a5341aa7867e3d88e463ab65fbefc2753af59cd4a807c4cda925e7ebbb007f051020051e6e",
+        "height": 2,
+        "state_root": "64be28ad7a54fc117e1feb39334a165f2327b415dd2afd45cd1f978eec9dac16f53d27f1f5c9e1aa3e1b58ed89b84c74:42b0d3bf0a0ddd09cb0436651111849fb4f71315c5d88feb3015ef087dcd106f8262454ba91d4fb70c7c4fe0c61045d9"
+      },
+      "job": "@fc.btr4zutezca7qn5clypw6z5coxlyslwllu2nu2zfivvou4w6l6rq",
+      "negative_controls": [],
+      "paid_test_units": 0,
+      "refunded_test_units": 11,
+      "reserved_test_units": 0,
+      "result": "refunded",
+      "route": "native-jobs-sponsor-bound-v1",
+      "scenario": "cancellation"
+    }
+  ],
+  "scope": "Authored fixture, one administrator, valueless RC.12 TEST",
+  "subject": "f860b81e1fb74fc9f1c474edd6399190e2078e32",
+  "total_certificates": 34
+}
