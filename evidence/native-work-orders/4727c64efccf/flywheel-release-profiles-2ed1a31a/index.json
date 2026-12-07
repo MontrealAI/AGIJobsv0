@@ -1,0 +1,135 @@
+{
+  "components": {
+    "Alpha": {
+      "source": "1e1119a5d5ebfe31dda76c70d5d3310e8d6800dc",
+      "tree": "7b956fcceea2cd94c304739062f29cba209e1154"
+    },
+    "Fleet": {
+      "ethers": "6.17.0",
+      "npmLockSha256": "2a50c4ebbe6dae4f3a7b52e6236fd5763e4c106793478b77d2be9dbf9b61b3c2",
+      "source": "ba4a94d40caa2fc0b498097fe7f0fe5ffbeb674b",
+      "tree": "337421f12c1d1ed84f8b466311d73c15fc198aff"
+    },
+    "Flywheel": {
+      "operatorSha256": "d98fb7a3a21a418962a3ef9049d96a403cd66a9f3f009bf09fa502ecf05fe16b",
+      "source": "2ed1a31a144ecdc25f103a735fe57176bb6ab476",
+      "tree": "32bf08ef36ac7be43515970801889d09b8ca023b"
+    },
+    "Jobs": {
+      "packageBytes": 119074,
+      "packageSha256": "010e984cd292827f85137204aefa3d20b7b78b988a34302edbc9531d4aecc3fd",
+      "packageUrl": "https://raw.githubusercontent.com/MontrealAI/AGIJobsv0/69d3b8d44ebd6aa4269d5195d72c327ce3622b26/evidence/native-work-orders/4727c64efccf/AGIJobs-SOVEREIGN-Work-Orders-1.2.0.zip",
+      "source": "4727c64efccf0461cbc04c6f28e501f80de69566"
+    },
+    "Manager": {
+      "managerSha256": "280be62f8cc4eaedcfd4facf4c412e21f8de85adfea0a6245dd27d98b343df6a",
+      "source": "78d4dcca8fce86241123556d9598ddc4fecc164d",
+      "tree": "f0260529c45007be834828b97b0c79c80f8c1c23",
+      "verifierSha256": "fb450ffc149c8c7b9a470177d4969e3a8e15769db04a707b6ce7c92796cdde9f"
+    }
+  },
+  "localRuns": {
+    "rc12": {
+      "archiveBytes": 5139570,
+      "archiveSha256": "4a1000785422e85fb7101b8438150df7bf55c8b3de7a0c63eaac602ea259a054",
+      "captureMethod": "Native return-value observation in an unmodified producer. Portable RC.13 certificate also emitted by normal operator.",
+      "head": {
+        "block_id": "91d0d634f5e0d04223823946fe825f6c41a78b650761ee0137d53e523005df357c0de13e006eb1634eb0d3212df08d67:281cc3adff75d9827a97e895ce992cf082a054a4720085d8fe336cb6c418dfa8450bf46980e78ab947ef7fa0f617d1cf",
+        "chain_id": "29406db2ac9125aa343a7f0789c9f686edde7491e9f86d9f72f5cd3c48c3d6be915b7071b25e887ceb9c4d54c03ab0fc:c6dec7d6f2b746ae48be4896c66c9c9780d386bb0f150fbd1ab764d09c9f97e7168d71ac692c05b47253c205b9c5ade2",
+        "height": 22,
+        "state_root": "8f4c1048ec1a13a0bf2f77d944529416d3da94d7376dc948659c3d0bd67d106d2d7b76f92232ae24da4fa78be8027175:47a891203799985deff5f7a89b09b0abdd5e00af6bf6588b2ad9d18c1b825a5e2e60403c6b1ade5b941bf6d1b602d5cd"
+      },
+      "members": {
+        "certified/history/genesis.json": "9a21623c2684e7824a8e8c088dd1cb6d0ad6b4b3aaada4b76b59185ec683c9d5",
+        "certified/history/seals/00000001.json": "9ee453d4857c28c49775394dcc616d4f2aec3eea168a8857583709a0d1a82bb4",
+        "certified/history/seals/00000002.json": "15e196863c3299e48eb5177c6250b175e9b6f4e923de8b50d8cb540d42c088bc",
+        "certified/history/seals/00000003.json": "ef5064e76f4557a94016570f0476f130decaa217ef1e7e01ffe6ef03b21a358d",
+        "certified/history/seals/00000004.json": "c1553841ae7682d862ea973db09cab1f28e002292cf42e10a8437fa97fad30e4",
+        "certified/history/seals/00000005.json": "a0be1050b4462c01e8d29d5eb57c4d366f938668c6ea5c47484766d08754a5da",
+        "certified/history/seals/00000006.json": "45b4e48aa5e64ad872a88f15c89b08f7c2b09ff462acc45f9b3bd1a5846cc29c",
+        "certified/history/seals/00000007.json": "e147a8f85b87a4de13399f82d211a291ad743c21fbfe3e0705b1adfe279df3ba",
+        "certified/history/seals/00000008.json": "1637e5e51896d963a2a2252330936332c25e59a8d7453b7140ffaaccf34ed9dd",
+        "certified/history/seals/00000009.json": "38cbced0b444748c1a0480e935abfc9e1ac0511c5881b0a5278b97631bffd191",
+        "certified/history/seals/00000010.json": "2c54e60c06b78347fa6a1c4c28577f14ff5cfd595691f6b0c2bebababe000fe5",
+        "certified/history/seals/00000011.json": "8cedf418b60edc272fffd05e9df6f9f09b09904d27b90cf177a108f7af5a3d88",
+        "certified/history/seals/00000012.json": "dfdd2a59bca4df848d81da8f17f9a10c65d10567b5f9059de8ba3c9eb377dfed",
+        "certified/history/seals/00000013.json": "5d138d59d7cce7efd09a1d2effcae47ced666fe7c2e5bd0c58adb61201258656",
+        "certified/history/seals/00000014.json": "49ec63e0f85c688e3002225a6997b7c2831da2aa56f5fa9ce9c02a5b87e6b497",
+        "certified/history/seals/00000015.json": "3001a1c01e83c2a3e798eae713198d958bcb1a670b69f979163acf73d18d1606",
+        "certified/history/seals/00000016.json": "c5ffbd22151a9c99b8e3b4dc06a537e22f3ab1854e3f71efa342233507e35964",
+        "certified/history/seals/00000017.json": "1f912e21a11e70265a28d0b64275371c895dae402cd5a6396d6ebbac76e6b488",
+        "certified/history/seals/00000018.json": "43ddc1ee3419d3520e7e3ea67bd1cb9c76803fed1306ca942d81ebfbf5334947",
+        "certified/history/seals/00000019.json": "954358ca7fb4572569b37861df529b156806895f79f230a29f0a2839e680af29",
+        "certified/history/seals/00000020.json": "0af5a9bf58d797a5e78e325b792600645b5e27aedfefda686433ff879b80e7e9",
+        "certified/history/seals/00000021.json": "3a143a8169df3cb4b651eea1ed011b4dbaf6a105969472b62446ae6eabced0aa",
+        "certified/history/seals/00000022.json": "77509fe3441f2fa7c77b57efce429d17d77394d9d0c8e19f55a331fa771ee663",
+        "certified/replay-report.json": "187c90748d6439613e6a458afc6887820f6dc81300902af35109acd0becd5361",
+        "producer-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "producer-stdout.json": "b023d4df6644de76286156e97b77de262a50d231a2a50f9ff632e24f81838e50",
+        "retained-head.json": "5842227f473d125819c8f4f2f9d6de6181a4e9486e3a3049a8adac3f7d381120",
+        "witness/asset-description.json": "8507c51491df79303d01e7cbdc8100bc1d84cdf555ac9c17586dcdfedd02099e",
+        "witness/job-1.json": "42d63f5a0624ad02544fee1ec6c61552f7d2bd02b5cbe7a6563a33e2ec1575fc",
+        "witness/job-2.json": "d78e6388dd475da33d88d2301df9e2cb2d2ee66b05c2333d490158b4131128d4",
+        "witness/order-1.json": "b3dd0e3e0de82404895c8ac79565d85a1d585e2994306f273956d2fae0d89406",
+        "witness/order-2.json": "81bf75ac11a52e13a7a05ed61901b64f13e3041a6fc7ce95617d8eacfce15da5",
+        "witness/origin-certificate.json": "2087b2d6b45762625f6efb5ce576f1398c1222af4bd6c01ac6a0b7027e23a64d"
+      },
+      "source": "86b5dbd2a4f0d455a1c33411423fd4a91e31b2aa",
+      "wheelSha256": "42e11f9d8785177619185d01a7aae1ece285920780accd10e08af76060533e39"
+    },
+    "rc13": {
+      "archiveBytes": 5165151,
+      "archiveSha256": "094adb04ded59add14b9d5d29a6547e83137c85608cebd182eec05087afedad0",
+      "captureMethod": "Native return-value observation in an unmodified producer. Portable RC.13 certificate also emitted by normal operator.",
+      "head": {
+        "block_id": "41d784cd9e0c7c97ba2f19bfddd4f34f334606fa9420429b89d339f2b33bc99f389d180e45eb5ebe378b198d455555cf:f19696192852a955f439b1d702efe4ded2047da5c9e6e4d3d613abec84035e70ce9d38161ad0f130d0dabc9c5e8ab4cf",
+        "chain_id": "02599de197cb049b239a11ae0df11942d1d291f56686530e1cda6cdd061c738e9387034ed04f6005d4b0bf2590d230c3:7e0966667d39b3aab4125c12ae3ffdff11a51fd589421b1239a6c0a89c967d25b72293bf01f631cd740e8b6fca1a9048",
+        "height": 22,
+        "state_root": "23f1c73771e4b6beae930c36b612a4b2b83cf369b8f12433fffb9507b3a7be1835b79603f2afbe90c3c0e9701690eef5:59c47671bb4bc467058194cfaa68205e2ab0feed39ca4ee885ee30741bc653426d4f2cd68ec44e6229d82112118eff69"
+      },
+      "members": {
+        "certified/harness-certificate.json": "efa677d4ab510c0e2e1ab678ae4f7c0628280c872ad89b67c931a791f6fc7930",
+        "certified/history/genesis.json": "174b3fe5110d4290a5a68b343894c65024150fba880462cb92fdffa069a4e523",
+        "certified/history/seals/00000001.json": "8cb58d3b5d711971ce2c522f64a534169c88c7a0107a8395be958ef1e31b9a36",
+        "certified/history/seals/00000002.json": "cb29768e8a9812d4c64619082c4b7fd059f24dbf07c08ba2343880f241a2dd57",
+        "certified/history/seals/00000003.json": "bbd1a214fece7c3fcda9fbf72aa7b6f8643c363b0ad57f3864f9791a31cec1aa",
+        "certified/history/seals/00000004.json": "e76e5b01c4856a4bee226f9f1f301a42242c4e64288e8e01c1ffb8c974b53391",
+        "certified/history/seals/00000005.json": "4600fced2d636b07aa08da9956f6266cd0364a3736ed6d500ace1201ea0751e2",
+        "certified/history/seals/00000006.json": "177fc3b37ca953654f214e6412a5a162c77b41f32ad5cc7cafe22f72b2dc11d1",
+        "certified/history/seals/00000007.json": "627340ec0a5c4c76a8472feb29589e18fd311f8466edd5913659ef0ecce7927e",
+        "certified/history/seals/00000008.json": "857e04f06843cf64e54b6f911d9dea2a420c822faea0d0659a84173e1f3156fd",
+        "certified/history/seals/00000009.json": "cd8ae17755bd2d37dd3714dc025e0925fc94345c761e12c408ee335c48a3c7c9",
+        "certified/history/seals/00000010.json": "50b8d598c68389cedc9c2dd63d553dae4ae18e0d4f7f592e6206c771400f5fa8",
+        "certified/history/seals/00000011.json": "ca2451e3a24c54accca62370a686cdbf0409815de94b071773d99ea6e2c0d14a",
+        "certified/history/seals/00000012.json": "e31ee706d4764588ed18e1b3b60da4c268df3e7ed83f1a400be89c4c5989e675",
+        "certified/history/seals/00000013.json": "0647fced027fa1608e1ef51b0dad99960e09a04ded8efcc2749a02951cdfd6e0",
+        "certified/history/seals/00000014.json": "b89208fa661891b2a716ced731da53f03691f32720721db4f5feff258b6427d0",
+        "certified/history/seals/00000015.json": "1d1ff8a6b14253dbdc4bc32cabcd93f5e220fd7b8cd993936428a32de75ebdd2",
+        "certified/history/seals/00000016.json": "2ba4358c36eac979860c451455744f317aced801c987edbfe969634fbaeaad5f",
+        "certified/history/seals/00000017.json": "89ee998b8b21819210a50a37c01d7649b51f14f495f9d9c0968f0cd685a0b585",
+        "certified/history/seals/00000018.json": "19d1743e2328fc535604bc89b37d8c49fa22dabbbb48448fd70480d64c1ec814",
+        "certified/history/seals/00000019.json": "9a1b33c93b7d4947fdb1a3efebc5d287bafc5fa7992abb1ff66b1a12cd440ca9",
+        "certified/history/seals/00000020.json": "3ea8962413e7050da8b078915b7a85439d0f95b02a364a776aa8e4351256c844",
+        "certified/history/seals/00000021.json": "b46710e7934cbeb9c208e9564e0453b647e5d1d99bda900f4b5aaeb7b82eea5e",
+        "certified/history/seals/00000022.json": "6ebfb859082a56f4637eba53d1275c43fbd100afab139a18ab3acb2379898ded",
+        "certified/replay-report.json": "dbbe2d8b0ad0af327540861c49d7fef2de2f14651df0bc7ac35db75fe83db64d",
+        "producer-stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "producer-stdout.json": "5f448c8e85a3311ac5c849b2be71b4cb15645c7b1cb36644f3a03b7c375c722f",
+        "retained-head.json": "13c3348831950bedfe93a00bdc4e31583a323f1b08df0a152f04b1b4024851ca",
+        "witness/asset-description.json": "b92f791cea101077dfc62a1ce00bee6707fafa0c7925f7536947746d61470ad9",
+        "witness/job-1.json": "4ed9d914d98da6e5541375a44aa1daf0ce561caf4c7c57233242a5b58969af52",
+        "witness/job-2.json": "238fd737ed42430cdb7e6789a6255395f5a85544a74337e73ec2707212c036d0",
+        "witness/order-1.json": "a984942c968ded344686bbd7747fe479e59586b895c21dda0e94ec97dc70d1dd",
+        "witness/order-2.json": "abb6f546c8a36592f92d60afa8c11d50f2bcd5c9188edf26e726a43bb212d78c",
+        "witness/origin-certificate.json": "4a7032b2bd6d472b9d58042f8925cad2ff886f96e065f426093c72625d8b8f92"
+      },
+      "source": "8aa36391db8cadd0fc80e74527261f6de66e31f9",
+      "wheelSha256": "546d503338fc85fbc708fac860fb5c3200ec84e320d9cd40a20f8e56439eb5de"
+    }
+  },
+  "node": "v24.22.3",
+  "openssl": "OpenSSL 3.5.9",
+  "schema": "agijobsv0/flywheel-test-wallet-evidence/1",
+  "scope": "Fresh, single-administrator synthetic TEST fixtures on both released distributions. No asset of external value or production authority.",
+  "status": "Executed before the subsequent Manager import-provenance correction; these records describe only the pinned sources below."
+}
