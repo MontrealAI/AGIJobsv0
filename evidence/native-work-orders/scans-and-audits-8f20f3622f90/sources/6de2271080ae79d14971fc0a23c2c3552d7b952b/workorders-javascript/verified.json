@@ -1,0 +1,19 @@
+{
+  "artifactId": 16031979345,
+  "artifactUrl": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808797/artifacts/16031979345",
+  "extractedFiles": 17,
+  "gitBlob": "0cc0d299fc04689a6b4432019d4eb3d6e96af6d5",
+  "jobId": 146418774830,
+  "jobUrl": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808797/job/146418774830",
+  "originalArchiveBytes": 139743,
+  "originalArchiveSha256": "82858e9ef12623482aa602f60767d6a722cb7a3a23ac398e3c5bb4e33af563ac",
+  "rawFindings": [],
+  "requiredFiles": 17,
+  "route": "workorders-javascript",
+  "ruleCount": 201,
+  "runId": 47755808797,
+  "sarifSha256": "fba67b50de381a42fc849321eece672fe3dda43a9650545167b4a043d0b38152",
+  "schema": "agijobsv0/evidence/public-codeql-acquisition/1",
+  "source": "6de2271080ae79d14971fc0a23c2c3552d7b952b",
+  "tree": "ed275cc927061ca13071a0b5a8f92838cfdd7c9b"
+}

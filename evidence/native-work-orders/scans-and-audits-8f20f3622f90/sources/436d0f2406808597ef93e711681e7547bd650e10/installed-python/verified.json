@@ -1,0 +1,65 @@
+{
+  "artifactId": 16031498233,
+  "artifactUrl": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47753608937/artifacts/16031498233",
+  "extractedFiles": 148,
+  "gitBlob": "b0d725811e07ab129b90ff689e687e2b0b239fce",
+  "historicalSource": "4e51d6aee7b901e42115d44380a15caacb44e940",
+  "jobId": 146411865369,
+  "jobUrl": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47753608937/job/146411865369",
+  "originalArchiveBytes": 113605,
+  "originalArchiveSha256": "e54961802ee648f57d5f35f5c3ef74c2c781e7d88e2d5db294adb6c3cd12c7b0",
+  "rawFindings": [
+    {
+      "id": "py/overly-permissive-file",
+      "line": 82,
+      "message": "Overly permissive mask in chmod sets file to world readable.",
+      "path": "scripts/release/test-sovereign-discovery-installed-package.py"
+    },
+    {
+      "id": "py/unused-import",
+      "line": 9,
+      "message": "Import of 'sys' is not used.",
+      "path": "scripts/release/sovereign-integration-package.py"
+    },
+    {
+      "id": "py/unused-import",
+      "line": 11,
+      "message": "Import of 'sys' is not used.",
+      "path": "scripts/release/sovereign-integration-source.py"
+    }
+  ],
+  "requiredFiles": 22,
+  "route": "installed-python",
+  "ruleCount": 172,
+  "runId": 47753608937,
+  "sarifSha256": "ae2a267e21f98a3225df95d05acb6ad3797f2b382d68b8937683fee19cbbff28",
+  "schema": "agijobsv0/evidence/public-codeql-acquisition/1",
+  "source": "436d0f2406808597ef93e711681e7547bd650e10",
+  "sourceProof": {
+    "baseCommit": "fdfd2da848024013941c4fee9f602a84b0a7499a",
+    "baseTree": "5860b783f9cf914c5b103a717c7a832375f1abf7",
+    "executionApproved": false,
+    "generatedFilesOutOfScope": true,
+    "gitAndIndexVerified": true,
+    "holds": [
+      "QUALIFIED_PREREQUISITE_MAIN_REQUIRED",
+      "INSTALLED_ARCHIVE_NATIVE_QUALIFICATION_REQUIRED",
+      "FRESH_FINAL_SOURCE_SCANNER_ACCEPTANCE_REQUIRED",
+      "EIGHT_TRUE_QUALITY_OWNER_DISPOSITIONS_REQUIRED",
+      "EXACT_FINAL_SOURCE_HOSTED_QUALIFICATION_REQUIRED",
+      "EXPLICIT_PUBLICATION_PROFILE_APPROVAL_REQUIRED"
+    ],
+    "inputCount": 5294,
+    "manifestSha256": "d630f20034c846ff1572041e8f55fd54e4b3290109a625c3c3568f166806b5f1",
+    "profile": "jobs-sovereign-integration-v1",
+    "publicationApproved": false,
+    "releaseQualified": false,
+    "scope": "tracked",
+    "settlementApproved": false,
+    "sourceBytes": 212523159,
+    "sourceCommit": "436d0f2406808597ef93e711681e7547bd650e10",
+    "sourceTree": "99e01d85f7101ae6ea27fe9b77f817aec2693bc4",
+    "state": "INTEGRATION_SOURCE_VERIFIED"
+  },
+  "tree": "99e01d85f7101ae6ea27fe9b77f817aec2693bc4"
+}

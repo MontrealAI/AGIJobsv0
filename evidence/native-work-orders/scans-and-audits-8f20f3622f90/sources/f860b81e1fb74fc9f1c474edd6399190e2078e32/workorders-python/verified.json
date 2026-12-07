@@ -1,0 +1,38 @@
+{
+  "artifactId": 16032632039,
+  "artifactUrl": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47754398184/artifacts/16032632039",
+  "extractedFiles": 148,
+  "gitBlob": "84b2bcea820f77f7cb82f2ffb7454096d33dce43",
+  "jobId": 146414346299,
+  "jobUrl": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47754398184/job/146414346299",
+  "originalArchiveBytes": 112168,
+  "originalArchiveSha256": "4488105ea1fb4c75fd9fa91ff531e67456dbfadafa057165b4e46f086de5df66",
+  "rawFindings": [
+    {
+      "id": "py/overly-permissive-file",
+      "line": 82,
+      "message": "Overly permissive mask in chmod sets file to world readable.",
+      "path": "scripts/release/test-sovereign-discovery-installed-package.py"
+    },
+    {
+      "id": "py/unused-import",
+      "line": 11,
+      "message": "Import of 'sys' is not used.",
+      "path": "scripts/release/sovereign-integration-source.py"
+    },
+    {
+      "id": "py/unused-import",
+      "line": 9,
+      "message": "Import of 'sys' is not used.",
+      "path": "scripts/release/sovereign-integration-package.py"
+    }
+  ],
+  "requiredFiles": 22,
+  "route": "workorders-python",
+  "ruleCount": 172,
+  "runId": 47754398184,
+  "sarifSha256": "da0f76af1da6c91c613bade8c4497145b61dec7011435b7a9c09f2341efbd754",
+  "schema": "agijobsv0/evidence/public-codeql-acquisition/1",
+  "source": "f860b81e1fb74fc9f1c474edd6399190e2078e32",
+  "tree": "adc3819d948e07a42e5656e995fde754e635e766"
+}

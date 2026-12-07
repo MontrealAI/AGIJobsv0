@@ -1,0 +1,415 @@
+{
+  "artifactId": 16034307242,
+  "artifactUrl": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320779/artifacts/16034307242",
+  "exits": {
+    "all-locks": 0,
+    "braces-provenance": 0,
+    "production-audit": 0,
+    "source-preservation": 0
+  },
+  "gitBlob": "1133384b15892acb1b322a0d337a5d1f9048e070",
+  "jobConclusion": "success",
+  "jobId": 146433051099,
+  "jobUrl": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320779/job/146433051099",
+  "lockfileAudits": [
+    {
+      "exitCode": 0,
+      "lockfile": "apps/console/package-lock.json",
+      "lockfileSha256": "a38733b3aac27a2be013a49d0c7fc66f18ba3dffc7ba9b5269097b700c8f05c7",
+      "manifestSha256": "b52952ce8526a5258b93ab08549900e2f6f807ffd29d4c9ea71711b1cf656e26",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "apps/enterprise-portal/package-lock.json",
+      "lockfileSha256": "d7d3cff0faf00dce135a6432191ee918ca861de26fd8d5ed8d6d9eb8ce7a9a4a",
+      "manifestSha256": "41ac813389c6d5ff1e34541bfa366167b3f45495cbfb15bd4af03e81bc283c88",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "total": 1
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "apps/onebox/package-lock.json",
+      "lockfileSha256": "93dbf5a90d660162b717e09b636f29335e8741748d938d76fe653a283f082f5a",
+      "manifestSha256": "02fc41b7a89c8e5175803ad0fa82852b383837a0a4dc1f039c56ebe0140e3188",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 2,
+        "moderate": 1,
+        "total": 3
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "apps/validator-ui/package-lock.json",
+      "lockfileSha256": "659c3a740ec9477a07d9374206d6a5aa2c7b98480cf5d82bfcacde5997b864b5",
+      "manifestSha256": "a6892e46f3bbbf519e0b6761a4fe4eaee89f7f2ea4fd0383e26ce01e6935357a",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "total": 1
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/AGI-Alpha-Node-v0/package-lock.json",
+      "lockfileSha256": "1feea9503cffb353b52de071ad1ad7f5744ba3c7dfef2d1955c7e2660a2988c1",
+      "manifestSha256": "359b920274dbb5e67016afa33311e3c0a969dd6cabae9548a13c4a4c92ed8c6e",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/CULTURE-v0/apps/culture-studio/package-lock.json",
+      "lockfileSha256": "105350390cc2fc5cef39fcb0e1d5d9f2cafdf1fc8f44a20dfa0555382fb19694",
+      "manifestSha256": "7eea07c9bd350003c4712662e2174a59442af85754bc9116b7d6c964d24ddf3a",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/CULTURE-v0/backend/arena-orchestrator/package-lock.json",
+      "lockfileSha256": "d7f3326f5d9972eae7c4ecb6124e98ebc7f61bd8bcc431b071ca2aa82861eee0",
+      "manifestSha256": "cd9c5bb3cadd46174516e8d3de8d4586fffdc53e3d3f8b901c0ef0c5abec3282",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "total": 1
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/CULTURE-v0/hardhat/package-lock.json",
+      "lockfileSha256": "deba3ec489df6b2b868dba10975526c1d8e811cdd4d6d6ff1a3e813aceb341c9",
+      "manifestSha256": "34be72428cd7b451ab7e2fea19d10096646cece310ca2b7ca8f55ba08972beac",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/CULTURE-v0/indexers/culture-graph-indexer/package-lock.json",
+      "lockfileSha256": "f9eca95163c9a7b6df7004d3618c147f21a83d27cebd49a9a157e4318b495853",
+      "manifestSha256": "48d4513e1b2ca109a1ce2bf0c45e9fe78ad2fb26dd8bb1d0a81ebfb0f71a5632",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "total": 1
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/CULTURE-v0/pnpm-lock.yaml",
+      "lockfileSha256": "d7859c144b20b8ca1cfac22b3cff39e3e128d37449a49edc2a262e18ffad9f3e",
+      "manifestSha256": "de9478db228dd03a41727902e9406820c8b9589e4d904f47e54447a0343f1da2",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/Economic-Power-v0/package-lock.json",
+      "lockfileSha256": "5e9ce34e8dac307d938ba2ad30b9c8860a0eec90e7032ebf60d7c64e237b6a5b",
+      "manifestSha256": "19323f7ea316bb33eaaf71867bf09c3f7c14ad4006ac6d7bae29aaae41101b29",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/Phase-8-Universal-Value-Dominance/package-lock.json",
+      "lockfileSha256": "dc66955865cde66639d11aeaa90be0df8812906c3c431eae3fe610082f5256dc",
+      "manifestSha256": "4f432036223825a17a87173e8692b13c1b0a5463c83541de38aa4a6b49def62f",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/Validator-Constellation-v0/v2/package-lock.json",
+      "lockfileSha256": "f6788813322bcec502b84d1dbd6939c2de27201849a5ecad8408230416a18323",
+      "manifestSha256": "349ae43613d3203119f1f68c7f4c997ba0572e64cf33a9808f4a6987fe3eee41",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 5,
+        "total": 5
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/sovereign-constellation/app/package-lock.json",
+      "lockfileSha256": "8bc8c2d453a6618a4f1ba93cedbb603297dd5befbc416461a3b6f933073b9cae",
+      "manifestSha256": "f87bb992cfc9b5a20915b6eb1656df41bd998e7d5c8cebda11793f5a45306d42",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/sovereign-constellation/server/package-lock.json",
+      "lockfileSha256": "c00ac99a0a3ecd044e03be8804e9b577d0c4bf923a9efc0378460b7c127a64f0",
+      "manifestSha256": "20a7cd72e964b485f1a8286e084df04d2023411d10031ac77a20a679d105698f",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "total": 1
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/sovereign-mesh/app/package-lock.json",
+      "lockfileSha256": "44b1dbb8ea9d8f5ad4b1776326756783a302d560ae8695223efed43ea1fdc932",
+      "manifestSha256": "dd65a9196c4e338888639fc70d87ca8f975f558c0449df155fbf9ceb3ec652ef",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/sovereign-mesh/server/package-lock.json",
+      "lockfileSha256": "168bb992df792b4877ac6e9ad1f7634dc3bab01aaaacc7271dbd5d3535bd9c75",
+      "manifestSha256": "1d17d8910e60190635cf3d76514e2ac3dc90c5934e9c899027d00dc700c258f0",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "total": 1
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "package-lock.json",
+      "lockfileSha256": "eb39399df7fd4fa784819f49544884fb02ab0e830f4abda33e98945b5b291b65",
+      "manifestSha256": "f724c7ac2b53430c51286188ab51794b098b3b72bc49cdebb4a9f8d7102e4da6",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 19,
+        "moderate": 39,
+        "total": 58
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "packages/onebox-sdk/package-lock.json",
+      "lockfileSha256": "62e3f4e2d65bceb6aa8e42674dcbc7b3a2491eb8b20b9fec383fdfbfeb2401a4",
+      "manifestSha256": "0313cf6fbc3b16cb4d38396097fcef392a58fa126b1e9729a2c3bff485f213c6",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "packages/orchestrator/package-lock.json",
+      "lockfileSha256": "756c7947748162401feadea06f326c6edd56faa7d0ae5e564a45cfadd5591511",
+      "manifestSha256": "966fc530315458ff956a1352233e09a25c7c39843f039ad003b447a51bc5d855",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "services/culture-graph-indexer/package-lock.json",
+      "lockfileSha256": "e0d17bbb4c1d1d7c126672b946cddb5c3501b6db08b38a4340114274081b73aa",
+      "manifestSha256": "0513d39b6e57d750f5d829f1bc4d46c9a1612ee8a628df9f70269b4284247845",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 1,
+        "moderate": 2,
+        "total": 3
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "subgraph/package-lock.json",
+      "lockfileSha256": "b78522dced8bb2784f02987d35e43fb45fd78a4046dd233bb8e3116a43a718d3",
+      "manifestSha256": "a7ebfe5cf0c8eaaf70547ff0fb1c9ebdc6737cb024b18a13b4da6c24621f77ae",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    }
+  ],
+  "memberSha256": {
+    "reports/dependency-repair-production-audit/all-locks.log": "165d269045914c98c89f2d8ef94f78f00da7e41e498242853136525be1d5ee12",
+    "reports/dependency-repair-production-audit/audit-production.json": "7cbb87341699876060a8f22c02b6b301e5c61f7d4fd31f4062cd09fbb6b8a382",
+    "reports/dependency-repair-production-audit/braces-provenance.log": "e4115b794182fad39c6a0b96b659d5487a5d58df52146205e2890b9129da7832",
+    "reports/dependency-repair-production-audit/candidate.txt": "9104af27388ea7ebe1285b0c6c42fec774671309483f50e50d686b74e3ddca3b",
+    "reports/dependency-repair-production-audit/exits.txt": "5f218b82923c949592bdaa778d0a815997d37ee0f56d439b0ccd498c04400e01",
+    "reports/dependency-repair-production-audit/node-version.txt": "33e26f35db6e57ce0c486ddc815fe966867e4f649e418eaf323f75f4720eb8e9",
+    "reports/dependency-repair-production-audit/npm-version.txt": "457af6bcb860725c02c36308c43603dd9dd50fdae02abe4d09b1f85541b6431f",
+    "reports/dependency-repair-production-audit/source-preservation.log": "a0cb53a3cf92be14e6319f477089c1a79986b84fc083d29a6688ac238754a3de",
+    "reports/release/dependency-audit/01.json": "2e882bbd9ea3a5a81135881b00ff78d9b0bfc1aa651f514ab917dc82087aa6b4",
+    "reports/release/dependency-audit/01.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/02.json": "2e82d067bb7ef57a5b0ff84ff2a428f749ee6885f15b2def3287f1ee8134b78a",
+    "reports/release/dependency-audit/02.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/03.json": "091b42ef48c7043bf1ba5672d2a489e7c3d6f2119b8c3b7e56fef4a8db29708a",
+    "reports/release/dependency-audit/03.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/04.json": "cd992e0cf21515337c0f4fd27b1027eb36042669deaf77bbb8acf28ea478c143",
+    "reports/release/dependency-audit/04.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/05.json": "615b57ab7672517dd03fe6b66d1293fe624aa1c2376fb3a84a89f08ffd8ebbbe",
+    "reports/release/dependency-audit/05.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/06.json": "49d34301c332d8d9e4cda58f134fb67261541d6ea90d65f1cd373f8fcd2810fc",
+    "reports/release/dependency-audit/06.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/07.json": "3b45c8f30cb7d946155e77479687a10fc4be303da85db246b532b75134951112",
+    "reports/release/dependency-audit/07.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/08.json": "b7e78aa697a0f6ecbcf23c1e2a0711528425b5d3d3923661af08a410392c22d0",
+    "reports/release/dependency-audit/08.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/09.json": "8d0e1d2d7021af3db7ce8966cca9a0eb70a4adf22c9780e459074278a67703a4",
+    "reports/release/dependency-audit/09.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/10.json": "1dc77a1aef64a3e3b6cdbea3d03829de36bc21acb9be56b97095668d521506e5",
+    "reports/release/dependency-audit/10.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/11.json": "9d34037ec363e2f245689919208bfca97a8eb08c7615052f2b6f970324cbe485",
+    "reports/release/dependency-audit/11.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/12.json": "04a513ff9c344411845193c1b9a9d7691177df3990594edabf0a9aac7209239a",
+    "reports/release/dependency-audit/12.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/13.json": "f5f6b20b05804a4cbdc4b03022f210b1b30b91b87de32527d5c119a7d809577e",
+    "reports/release/dependency-audit/13.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/14.json": "da1684a5fa17f387c451fd3a94e8bbb3b3421221a1fa7c5d31fec9246806a7c4",
+    "reports/release/dependency-audit/14.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/15.json": "72c0b99767a63a5f95f8b1d982f94fc385394a8caf27e8b7c310aa9b6bdbb28a",
+    "reports/release/dependency-audit/15.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/16.json": "da1684a5fa17f387c451fd3a94e8bbb3b3421221a1fa7c5d31fec9246806a7c4",
+    "reports/release/dependency-audit/16.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/17.json": "72c0b99767a63a5f95f8b1d982f94fc385394a8caf27e8b7c310aa9b6bdbb28a",
+    "reports/release/dependency-audit/17.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/18.json": "c4c08ca292cbd1505d4bf283974f5df73835a921b8c4c81f9a04e620303c074b",
+    "reports/release/dependency-audit/18.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/19.json": "a9b4a16d8138922b9267e44eaf3ab6b7e4639393771ed406ab5501d97c117299",
+    "reports/release/dependency-audit/19.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/20.json": "0976fe53f76ce6d717f0e00bd18890a877e9c2ed7f8c708933cae4a4958642e1",
+    "reports/release/dependency-audit/20.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/21.json": "bb62271d34a0fb5d05af2f752ccb65079ac4d7f8bd7a1be9b90523d907e8aa0f",
+    "reports/release/dependency-audit/21.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/22.json": "f74556af8705cf0e2d1debfcb5678559879ac130e5671cc52e0a7b2e7492d0b9",
+    "reports/release/dependency-audit/22.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/summary.json": "e9c389c287d04b14a6f1bfea2ca39064f37836ac39f2ac2afb5ec5b231fb3b20"
+  },
+  "originalArchiveBytes": 34529,
+  "originalArchiveSha256": "d6a9d5601ca7fba32d7b0af11b5486439f94566e128dbd201662351c68e62c7f",
+  "rootVulnerabilities": {
+    "critical": 0,
+    "high": 0,
+    "info": 0,
+    "low": 19,
+    "moderate": 39,
+    "total": 58
+  },
+  "route": "production-audit",
+  "runId": 47760320779,
+  "schema": "agijobsv0/evidence/public-dependency-audit-acquisition/1",
+  "source": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+  "tree": "9d5b3863c8ff2e52aa891b1ed1b2471473650c75"
+}

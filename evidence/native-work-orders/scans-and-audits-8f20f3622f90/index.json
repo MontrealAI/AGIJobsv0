@@ -1,0 +1,675 @@
+{
+  "schema": "agijobsv0/evidence/public-jobs-scans-and-audits/1",
+  "repository": "MontrealAI/AGIJobsv0",
+  "originalArchives": 21,
+  "codeQlArchives": 15,
+  "dependencyAuditArchives": 6,
+  "acquisitionCommits": [
+    "2b21789f505666759aae090226c0abb27567c118",
+    "11012bdcf3da99b6beaf0bc7dbe7dc5c9a9a1487"
+  ],
+  "records": [
+    {
+      "source": "0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2",
+      "tree": "cfd0934195d79d237c1565656fb8fa4e67346107",
+      "route": "full-audit",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47757946766/job/146425527697",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47757946766/artifacts/16034305141",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47762119002/job/146438783206",
+      "originalArchive": "sources/0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2/full-audit/original.zip",
+      "verifiedReceipt": "sources/0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2/full-audit/verified.json",
+      "originalArchiveBytes": 12231,
+      "originalArchiveSha256": "e6e80eeafea60f9c05279a4befab972bda97ba6c737b2bad5f35afe267a0c8c6",
+      "originalArchiveGitBlob": "a2dcc07c55770f0bfbf165a2102d3b22133cf096",
+      "receiptSha256": "10c51fb2323815e000e080b9a00e4ac95483520fcfb5d859a355e0b64bd09fa4",
+      "receiptGitBlob": "f9ed8f09cd81b8b4f5606bbf93a8aff509204a57",
+      "rootVulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 25,
+        "moderate": 86,
+        "total": 111
+      },
+      "exitCodes": {
+        "braces-provenance": 0,
+        "full-audit": 0,
+        "source-preservation": 0
+      },
+      "sourceLockfiles": 0,
+      "failedLockfiles": []
+    },
+    {
+      "source": "0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2",
+      "tree": "cfd0934195d79d237c1565656fb8fa4e67346107",
+      "route": "installed-python",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47757946900/job/146425492272",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47757946900/artifacts/16033256956",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760150378/job/146432501638",
+      "originalArchive": "sources/0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2/installed-python/original.zip",
+      "verifiedReceipt": "sources/0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2/installed-python/verified.json",
+      "originalArchiveBytes": 112029,
+      "originalArchiveSha256": "da9439e5ca392d8b240927a8f5716cd74d9efbb7ddbbd178627c9750ff196394",
+      "originalArchiveGitBlob": "2866fcd22efb3856cbeaade515851bd0d57ef0c7",
+      "receiptSha256": "1f2e06f0c39a1a112e6f6db0b6e381d0eaf4d21414e4570db7d9a54ae2e5968e",
+      "receiptGitBlob": "c6b373a39c35a1856bf2a858a65d25bdbf5a4210",
+      "sarifSha256": "23990a14d793b662dc87a8d04b54157312fa32f7d3c34d94da489e4ed6c1150d",
+      "scopeFiles": 22,
+      "extractionDiagnostics": 148,
+      "rules": 172,
+      "rawFindings": []
+    },
+    {
+      "source": "0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2",
+      "tree": "cfd0934195d79d237c1565656fb8fa4e67346107",
+      "route": "production-audit",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47757946766/job/146425527555",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47757946766/artifacts/16032888302",
+      "originatingJobConclusion": "failure",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47762119002/job/146438783175",
+      "originalArchive": "sources/0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2/production-audit/original.zip",
+      "verifiedReceipt": "sources/0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2/production-audit/verified.json",
+      "originalArchiveBytes": 39907,
+      "originalArchiveSha256": "1e1a40d59587bdc22e4ce53e8c99dbb8e2b433dc00502179fd9962af74ec0d50",
+      "originalArchiveGitBlob": "40647054382a38fd05dcd34e64bc2dbaf6745529",
+      "receiptSha256": "f85d4c843802eb1aa96e070e16917dc05b4389b161a4934f02a84a250709412c",
+      "receiptGitBlob": "9a544ebf872ab095f9c60e1bd4be6a7c93d32ae9",
+      "rootVulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 19,
+        "moderate": 39,
+        "total": 58
+      },
+      "exitCodes": {
+        "all-locks": 1,
+        "braces-provenance": 0,
+        "production-audit": 0,
+        "source-preservation": 0
+      },
+      "sourceLockfiles": 22,
+      "failedLockfiles": [
+        {
+          "lockfile": "demo/CULTURE-v0/pnpm-lock.yaml",
+          "exitCode": 1,
+          "error": "Audit failed despite reporting no high or critical findings"
+        }
+      ]
+    },
+    {
+      "source": "0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2",
+      "tree": "cfd0934195d79d237c1565656fb8fa4e67346107",
+      "route": "workorders-javascript",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47757946607/job/146425491719",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47757946607/artifacts/16032934954",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760150378/job/146432501532",
+      "originalArchive": "sources/0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2/workorders-javascript/original.zip",
+      "verifiedReceipt": "sources/0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2/workorders-javascript/verified.json",
+      "originalArchiveBytes": 140401,
+      "originalArchiveSha256": "8d7d738b952a5c9121a8af7082f1e24eaac2e2c1c736b1bc72500d6696a5f76d",
+      "originalArchiveGitBlob": "c12f60a1425645a80bb403565f1739b83ea06e85",
+      "receiptSha256": "319c826116d9b67dcfddb90972fbb10a939309bc847e2861df5b838cc29062d3",
+      "receiptGitBlob": "71cebc45a1fe8a7cd2c0de9a69a73d0d1be3c43f",
+      "sarifSha256": "b5a28c495e7f6093635ec6a714ab3a9fd407aeffafd9a32777b4cf21095f9a06",
+      "scopeFiles": 17,
+      "extractionDiagnostics": 17,
+      "rules": 201,
+      "rawFindings": []
+    },
+    {
+      "source": "0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2",
+      "tree": "cfd0934195d79d237c1565656fb8fa4e67346107",
+      "route": "workorders-python",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47757946607/job/146425491356",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47757946607/artifacts/16032649349",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760150378/job/146432501869",
+      "originalArchive": "sources/0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2/workorders-python/original.zip",
+      "verifiedReceipt": "sources/0cbcdf68a1cefc1826c271bc1e9c6b1f50f1b2e2/workorders-python/verified.json",
+      "originalArchiveBytes": 111892,
+      "originalArchiveSha256": "f2f6f9a0eb00e673195911634206c401d0e7e6917005f8afda1d8787d22c453b",
+      "originalArchiveGitBlob": "4f2a207bc5a986cbe946a59675000d68b3da6d89",
+      "receiptSha256": "f6cd3ab3386bbff99854dbfc515cb5539c5d97652451ef98b9c3fae7f796f100",
+      "receiptGitBlob": "9b0a4787da3397f421cb30e81658cc9c9cfb96df",
+      "sarifSha256": "449f0cedee1fd055ef067745c70e8643f7fcc5023419bf35c883294009fbbcd5",
+      "scopeFiles": 22,
+      "extractionDiagnostics": 148,
+      "rules": 172,
+      "rawFindings": []
+    },
+    {
+      "source": "436d0f2406808597ef93e711681e7547bd650e10",
+      "tree": "99e01d85f7101ae6ea27fe9b77f817aec2693bc4",
+      "route": "installed-python",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47753608937/job/146411865369",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47753608937/artifacts/16031498233",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760150378/job/146432501710",
+      "originalArchive": "sources/436d0f2406808597ef93e711681e7547bd650e10/installed-python/original.zip",
+      "verifiedReceipt": "sources/436d0f2406808597ef93e711681e7547bd650e10/installed-python/verified.json",
+      "originalArchiveBytes": 113605,
+      "originalArchiveSha256": "e54961802ee648f57d5f35f5c3ef74c2c781e7d88e2d5db294adb6c3cd12c7b0",
+      "originalArchiveGitBlob": "b0d725811e07ab129b90ff689e687e2b0b239fce",
+      "receiptSha256": "7c93af3a423a6acfd587d45f9097cc8e540effa2dd4f4e05a6a60fa2896ab7aa",
+      "receiptGitBlob": "0ab65ca8043931c4e031331fe57309f8989df05a",
+      "sarifSha256": "ae2a267e21f98a3225df95d05acb6ad3797f2b382d68b8937683fee19cbbff28",
+      "scopeFiles": 22,
+      "extractionDiagnostics": 148,
+      "rules": 172,
+      "rawFindings": [
+        {
+          "id": "py/overly-permissive-file",
+          "line": 82,
+          "message": "Overly permissive mask in chmod sets file to world readable.",
+          "path": "scripts/release/test-sovereign-discovery-installed-package.py"
+        },
+        {
+          "id": "py/unused-import",
+          "line": 9,
+          "message": "Import of 'sys' is not used.",
+          "path": "scripts/release/sovereign-integration-package.py"
+        },
+        {
+          "id": "py/unused-import",
+          "line": 11,
+          "message": "Import of 'sys' is not used.",
+          "path": "scripts/release/sovereign-integration-source.py"
+        }
+      ]
+    },
+    {
+      "source": "436d0f2406808597ef93e711681e7547bd650e10",
+      "tree": "99e01d85f7101ae6ea27fe9b77f817aec2693bc4",
+      "route": "workorders-javascript",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47753609432/job/146411867235",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47753609432/artifacts/16032390017",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760150378/job/146432501777",
+      "originalArchive": "sources/436d0f2406808597ef93e711681e7547bd650e10/workorders-javascript/original.zip",
+      "verifiedReceipt": "sources/436d0f2406808597ef93e711681e7547bd650e10/workorders-javascript/verified.json",
+      "originalArchiveBytes": 140410,
+      "originalArchiveSha256": "1718c5d646e41f4bf8f58249494ab916b881435b20b4caef2fb5b01062d88dc3",
+      "originalArchiveGitBlob": "78ff3e15c63cd8fdb2061b8c264cad7af00af6ea",
+      "receiptSha256": "8cdc9d023ea88fd09d8768140add7bd578b007cc9cb14a54795f549e61a61857",
+      "receiptGitBlob": "31f76b19aaac57bfcb567daa0ac130a4e1e51a42",
+      "sarifSha256": "6e62d2017f4ce8397b813ab6d238f3e3cc824209ea5fc86cf138f5b8b9cfc5bf",
+      "scopeFiles": 17,
+      "extractionDiagnostics": 17,
+      "rules": 201,
+      "rawFindings": []
+    },
+    {
+      "source": "436d0f2406808597ef93e711681e7547bd650e10",
+      "tree": "99e01d85f7101ae6ea27fe9b77f817aec2693bc4",
+      "route": "workorders-python",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47753609432/job/146411866890",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47753609432/artifacts/16031462905",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760150378/job/146432501541",
+      "originalArchive": "sources/436d0f2406808597ef93e711681e7547bd650e10/workorders-python/original.zip",
+      "verifiedReceipt": "sources/436d0f2406808597ef93e711681e7547bd650e10/workorders-python/verified.json",
+      "originalArchiveBytes": 113480,
+      "originalArchiveSha256": "e839d392843e322b30c262f5335fe500f9cbb0f5da1601636ef8af38947fb6da",
+      "originalArchiveGitBlob": "0656fe58c42ee73cab717146960b1ce3a1c9345e",
+      "receiptSha256": "f4d18f48146f49a5232b0a5beda6cf93650ce3a7aa8e199082ad1b27cbe94a6c",
+      "receiptGitBlob": "d8683366384309966e287b24425bec19684c3556",
+      "sarifSha256": "1c0b809a879e259b4c8616d98a5cc1a83347467faedcd00948d55899e9689c24",
+      "scopeFiles": 22,
+      "extractionDiagnostics": 148,
+      "rules": 172,
+      "rawFindings": [
+        {
+          "id": "py/overly-permissive-file",
+          "line": 82,
+          "message": "Overly permissive mask in chmod sets file to world readable.",
+          "path": "scripts/release/test-sovereign-discovery-installed-package.py"
+        },
+        {
+          "id": "py/unused-import",
+          "line": 9,
+          "message": "Import of 'sys' is not used.",
+          "path": "scripts/release/sovereign-integration-package.py"
+        },
+        {
+          "id": "py/unused-import",
+          "line": 11,
+          "message": "Import of 'sys' is not used.",
+          "path": "scripts/release/sovereign-integration-source.py"
+        }
+      ]
+    },
+    {
+      "source": "6de2271080ae79d14971fc0a23c2c3552d7b952b",
+      "tree": "ed275cc927061ca13071a0b5a8f92838cfdd7c9b",
+      "route": "full-audit",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808851/job/146418779873",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808851/artifacts/16031977879",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47762119002/job/146438783219",
+      "originalArchive": "sources/6de2271080ae79d14971fc0a23c2c3552d7b952b/full-audit/original.zip",
+      "verifiedReceipt": "sources/6de2271080ae79d14971fc0a23c2c3552d7b952b/full-audit/verified.json",
+      "originalArchiveBytes": 12238,
+      "originalArchiveSha256": "db51cb4c890bd2bf67b37fc0682f312632f02d94867cbaac9c1f27ddecc8d7d5",
+      "originalArchiveGitBlob": "c602522750bd8625dee1ff0bab8ed417236d99e6",
+      "receiptSha256": "05f48cf6a079c45fed2bf95c0d7fac47541ce085199daeebc3a64f1d1725c77e",
+      "receiptGitBlob": "a45085eefcee00ecca4c9ac1e4ed407c59c81763",
+      "rootVulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 25,
+        "moderate": 86,
+        "total": 111
+      },
+      "exitCodes": {
+        "braces-provenance": 0,
+        "full-audit": 0,
+        "source-preservation": 0
+      },
+      "sourceLockfiles": 0,
+      "failedLockfiles": []
+    },
+    {
+      "source": "6de2271080ae79d14971fc0a23c2c3552d7b952b",
+      "tree": "ed275cc927061ca13071a0b5a8f92838cfdd7c9b",
+      "route": "installed-python",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808547/job/146418773763",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808547/artifacts/16033415507",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760150378/job/146432501588",
+      "originalArchive": "sources/6de2271080ae79d14971fc0a23c2c3552d7b952b/installed-python/original.zip",
+      "verifiedReceipt": "sources/6de2271080ae79d14971fc0a23c2c3552d7b952b/installed-python/verified.json",
+      "originalArchiveBytes": 113358,
+      "originalArchiveSha256": "07995f976f997aeb2a6ebdb5b31f8d16d2ef1a570887cd1af4bf0477d71c85bc",
+      "originalArchiveGitBlob": "73ee06547003fadfe89f452f403a4a636fcc0d5b",
+      "receiptSha256": "cda349410f64d9aa51b36f103ebc74dc8acd09bfbbd4697e73106e7ea0868741",
+      "receiptGitBlob": "299026ac5ba1d306f4e26db6a2686c28e381a07a",
+      "sarifSha256": "e37ef10044809d32d3a29cad6bbe6e3366f715578f00e8fd5f0b1edd6fc40ee9",
+      "scopeFiles": 22,
+      "extractionDiagnostics": 148,
+      "rules": 172,
+      "rawFindings": []
+    },
+    {
+      "source": "6de2271080ae79d14971fc0a23c2c3552d7b952b",
+      "tree": "ed275cc927061ca13071a0b5a8f92838cfdd7c9b",
+      "route": "production-audit",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808851/job/146418779568",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808851/artifacts/16031284624",
+      "originatingJobConclusion": "failure",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47762119002/job/146438783198",
+      "originalArchive": "sources/6de2271080ae79d14971fc0a23c2c3552d7b952b/production-audit/original.zip",
+      "verifiedReceipt": "sources/6de2271080ae79d14971fc0a23c2c3552d7b952b/production-audit/verified.json",
+      "originalArchiveBytes": 47682,
+      "originalArchiveSha256": "006c99b9d9e335c74c5183c763d62fa3f36a01f262ef79aa0274d0162a91937b",
+      "originalArchiveGitBlob": "a62329442f64c0c2ee706d7c1afb473cbabcde9b",
+      "receiptSha256": "72133f356ee69d839399be0ac4c74f1aabf2ed33fdf7eb3eadcdf092a8c5f289",
+      "receiptGitBlob": "bd7d968c9b1de1eb5f069c2144f64e5115a4864f",
+      "rootVulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 19,
+        "moderate": 39,
+        "total": 58
+      },
+      "exitCodes": {
+        "all-locks": 1,
+        "braces-provenance": 0,
+        "production-audit": 0,
+        "source-preservation": 0
+      },
+      "sourceLockfiles": 22,
+      "failedLockfiles": [
+        {
+          "lockfile": "apps/onebox/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 1 high findings"
+        },
+        {
+          "lockfile": "apps/validator-ui/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 2 high findings"
+        },
+        {
+          "lockfile": "demo/CULTURE-v0/backend/arena-orchestrator/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 3 high findings"
+        },
+        {
+          "lockfile": "demo/CULTURE-v0/indexers/culture-graph-indexer/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 5 high findings"
+        },
+        {
+          "lockfile": "demo/CULTURE-v0/pnpm-lock.yaml",
+          "exitCode": 1,
+          "error": "0 critical / 2 high findings"
+        },
+        {
+          "lockfile": "demo/Economic-Power-v0/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 2 high findings"
+        },
+        {
+          "lockfile": "demo/Phase-8-Universal-Value-Dominance/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 2 high findings"
+        },
+        {
+          "lockfile": "demo/Validator-Constellation-v0/v2/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 2 high findings"
+        },
+        {
+          "lockfile": "demo/sovereign-constellation/app/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 2 high findings"
+        },
+        {
+          "lockfile": "demo/sovereign-constellation/server/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 2 high findings"
+        },
+        {
+          "lockfile": "demo/sovereign-mesh/app/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 2 high findings"
+        },
+        {
+          "lockfile": "demo/sovereign-mesh/server/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 2 high findings"
+        },
+        {
+          "lockfile": "packages/onebox-sdk/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 2 high findings"
+        },
+        {
+          "lockfile": "packages/orchestrator/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 2 high findings"
+        },
+        {
+          "lockfile": "services/culture-graph-indexer/package-lock.json",
+          "exitCode": 1,
+          "error": "0 critical / 5 high findings"
+        }
+      ]
+    },
+    {
+      "source": "6de2271080ae79d14971fc0a23c2c3552d7b952b",
+      "tree": "ed275cc927061ca13071a0b5a8f92838cfdd7c9b",
+      "route": "workorders-javascript",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808797/job/146418774830",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808797/artifacts/16031979345",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760150378/job/146432501694",
+      "originalArchive": "sources/6de2271080ae79d14971fc0a23c2c3552d7b952b/workorders-javascript/original.zip",
+      "verifiedReceipt": "sources/6de2271080ae79d14971fc0a23c2c3552d7b952b/workorders-javascript/verified.json",
+      "originalArchiveBytes": 139743,
+      "originalArchiveSha256": "82858e9ef12623482aa602f60767d6a722cb7a3a23ac398e3c5bb4e33af563ac",
+      "originalArchiveGitBlob": "0cc0d299fc04689a6b4432019d4eb3d6e96af6d5",
+      "receiptSha256": "71eb50b8ad21bd0020b89c4380d147e6d1819273fc5ad9c6823a9089530633cc",
+      "receiptGitBlob": "0fef83de1a7acefe8cc8b30b28816c961073c8f7",
+      "sarifSha256": "fba67b50de381a42fc849321eece672fe3dda43a9650545167b4a043d0b38152",
+      "scopeFiles": 17,
+      "extractionDiagnostics": 17,
+      "rules": 201,
+      "rawFindings": []
+    },
+    {
+      "source": "6de2271080ae79d14971fc0a23c2c3552d7b952b",
+      "tree": "ed275cc927061ca13071a0b5a8f92838cfdd7c9b",
+      "route": "workorders-python",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808797/job/146418774529",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808797/artifacts/16032846621",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760150378/job/146432501562",
+      "originalArchive": "sources/6de2271080ae79d14971fc0a23c2c3552d7b952b/workorders-python/original.zip",
+      "verifiedReceipt": "sources/6de2271080ae79d14971fc0a23c2c3552d7b952b/workorders-python/verified.json",
+      "originalArchiveBytes": 113193,
+      "originalArchiveSha256": "a29d9925416481d752fa1b8fe511d631a4df3db10d5a5e7034ed63aad7a96769",
+      "originalArchiveGitBlob": "a142980a90c40a1ffe0f574cff6a64e1b235f90c",
+      "receiptSha256": "cc3af83eb72a43e6f128b8153bf85c48ef4dde70e1f5d679e7f2e7433c907a61",
+      "receiptGitBlob": "cbf8dcfa54507bf0d706103bad938b3c16f7a2fd",
+      "sarifSha256": "cf8dd5264944aaf7da54b541def36efe496f52350a675772df9910db5ccc1904",
+      "scopeFiles": 22,
+      "extractionDiagnostics": 148,
+      "rules": 172,
+      "rawFindings": []
+    },
+    {
+      "source": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+      "tree": "9d5b3863c8ff2e52aa891b1ed1b2471473650c75",
+      "route": "full-audit",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320779/job/146433051188",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320779/artifacts/16034172259",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47762119002/job/146438783220",
+      "originalArchive": "sources/8f20f3622f909754c117db35a077d4fbe9c3efd5/full-audit/original.zip",
+      "verifiedReceipt": "sources/8f20f3622f909754c117db35a077d4fbe9c3efd5/full-audit/verified.json",
+      "originalArchiveBytes": 12235,
+      "originalArchiveSha256": "7346fc5bf67ce1d747f2c426186b2c60439c64797862855cf2903c23829c62c6",
+      "originalArchiveGitBlob": "3d2c4127db3770062c11aaae8c93f06c3fadb9a8",
+      "receiptSha256": "0f45712aa346f9db3a8a2bf92b8d27083c0c27ea8782281e54a44ef799609600",
+      "receiptGitBlob": "bb710b2c85cd7ed51006c1c9a0c6f6ad1ee87fe0",
+      "rootVulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 25,
+        "moderate": 86,
+        "total": 111
+      },
+      "exitCodes": {
+        "braces-provenance": 0,
+        "full-audit": 0,
+        "source-preservation": 0
+      },
+      "sourceLockfiles": 0,
+      "failedLockfiles": []
+    },
+    {
+      "source": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+      "tree": "9d5b3863c8ff2e52aa891b1ed1b2471473650c75",
+      "route": "installed-python",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320877/job/146433051621",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320877/artifacts/16033789867",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47762119002/job/146438783287",
+      "originalArchive": "sources/8f20f3622f909754c117db35a077d4fbe9c3efd5/installed-python/original.zip",
+      "verifiedReceipt": "sources/8f20f3622f909754c117db35a077d4fbe9c3efd5/installed-python/verified.json",
+      "originalArchiveBytes": 112045,
+      "originalArchiveSha256": "23a5f80058301e2be12e02158d1da35b213ddd08ac63f594efefb67d9727e5ce",
+      "originalArchiveGitBlob": "bc2b0dfeb81ed6ee73da981df0bb1aa1d23d44e4",
+      "receiptSha256": "ab03c741c0326d52f2cf4613b746bb17c9ce3776c24bafeaaee278cf98253314",
+      "receiptGitBlob": "ea45da0f008a0c702dab3dbdf248d16df793baab",
+      "sarifSha256": "366da82ef3146c1261528e169b09583798ea248f4651609e561b6a711086aa37",
+      "scopeFiles": 22,
+      "extractionDiagnostics": 148,
+      "rules": 172,
+      "rawFindings": []
+    },
+    {
+      "source": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+      "tree": "9d5b3863c8ff2e52aa891b1ed1b2471473650c75",
+      "route": "production-audit",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320779/job/146433051099",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320779/artifacts/16034307242",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47762119002/job/146438783223",
+      "originalArchive": "sources/8f20f3622f909754c117db35a077d4fbe9c3efd5/production-audit/original.zip",
+      "verifiedReceipt": "sources/8f20f3622f909754c117db35a077d4fbe9c3efd5/production-audit/verified.json",
+      "originalArchiveBytes": 34529,
+      "originalArchiveSha256": "d6a9d5601ca7fba32d7b0af11b5486439f94566e128dbd201662351c68e62c7f",
+      "originalArchiveGitBlob": "1133384b15892acb1b322a0d337a5d1f9048e070",
+      "receiptSha256": "58ceb5f736bea64324aba63a12c8caf0c811d854317660a04fc85f712ceedac7",
+      "receiptGitBlob": "d627266cc666a072a9daba74d71d768a05a7f269",
+      "rootVulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 19,
+        "moderate": 39,
+        "total": 58
+      },
+      "exitCodes": {
+        "all-locks": 0,
+        "braces-provenance": 0,
+        "production-audit": 0,
+        "source-preservation": 0
+      },
+      "sourceLockfiles": 22,
+      "failedLockfiles": []
+    },
+    {
+      "source": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+      "tree": "9d5b3863c8ff2e52aa891b1ed1b2471473650c75",
+      "route": "workorders-javascript",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320911/job/146433051211",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320911/artifacts/16034392685",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47762119002/job/146438782907",
+      "originalArchive": "sources/8f20f3622f909754c117db35a077d4fbe9c3efd5/workorders-javascript/original.zip",
+      "verifiedReceipt": "sources/8f20f3622f909754c117db35a077d4fbe9c3efd5/workorders-javascript/verified.json",
+      "originalArchiveBytes": 139747,
+      "originalArchiveSha256": "8d3785d9b35ed6c22fa30949a8af05b91a0828c531b346722fd565cdb20849ad",
+      "originalArchiveGitBlob": "39950bab9acda460ecade9afe25841548a418d3b",
+      "receiptSha256": "2af59b8bd67b95aa5c4ad0081b1c11c5536d91ec787a5bd3edd0b48a91f5d9ae",
+      "receiptGitBlob": "90914539ba2b8bd1508d600346a6832fd15ec8d9",
+      "sarifSha256": "7f54c46079e2c76240a47c1ad218808cca334f7d12fae23de33acf1f8048b952",
+      "scopeFiles": 17,
+      "extractionDiagnostics": 17,
+      "rules": 201,
+      "rawFindings": []
+    },
+    {
+      "source": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+      "tree": "9d5b3863c8ff2e52aa891b1ed1b2471473650c75",
+      "route": "workorders-python",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320911/job/146433051703",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320911/artifacts/16033409723",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47762119002/job/146438783278",
+      "originalArchive": "sources/8f20f3622f909754c117db35a077d4fbe9c3efd5/workorders-python/original.zip",
+      "verifiedReceipt": "sources/8f20f3622f909754c117db35a077d4fbe9c3efd5/workorders-python/verified.json",
+      "originalArchiveBytes": 111904,
+      "originalArchiveSha256": "35b0acece6e68b3d8cfa73e28be72cb3170b7dbe8423bd2cfffc95cbbce734cd",
+      "originalArchiveGitBlob": "1644797c9fdf45d4b09d4259f8d5b82425a04faf",
+      "receiptSha256": "a671728ccda9d483fb04326d2dabdab2d4d25f2f3c6dd316c0efba52efc38799",
+      "receiptGitBlob": "693e63d239c2194df56b8934e911ac25189b9083",
+      "sarifSha256": "0b31356bfd9874010cbed69b6a1dbc88df1a5fc48333bad70da5312ad0357fee",
+      "scopeFiles": 22,
+      "extractionDiagnostics": 148,
+      "rules": 172,
+      "rawFindings": []
+    },
+    {
+      "source": "f860b81e1fb74fc9f1c474edd6399190e2078e32",
+      "tree": "adc3819d948e07a42e5656e995fde754e635e766",
+      "route": "installed-python",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47754399711/job/146414350789",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47754399711/artifacts/16031808776",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760150378/job/146432501651",
+      "originalArchive": "sources/f860b81e1fb74fc9f1c474edd6399190e2078e32/installed-python/original.zip",
+      "verifiedReceipt": "sources/f860b81e1fb74fc9f1c474edd6399190e2078e32/installed-python/verified.json",
+      "originalArchiveBytes": 113598,
+      "originalArchiveSha256": "1d8fdbed94aaa4edfb983b657888cc2d9900bd8ade85925f2c1879dbaa3e5def",
+      "originalArchiveGitBlob": "1da48653c4ea0abbde57d58ca2c0e1288e95b272",
+      "receiptSha256": "d8ec810f5a91cedcbd63030617bd53930e12bfc63f0b39e6f535d997760f01c5",
+      "receiptGitBlob": "4b616db4a25e9f3072eb9eb7b403919caef414bb",
+      "sarifSha256": "6e10dee8fe91ddefe6c802973116ec525c74d3ecf7c31adf60f61beb7618c655",
+      "scopeFiles": 22,
+      "extractionDiagnostics": 148,
+      "rules": 172,
+      "rawFindings": [
+        {
+          "id": "py/overly-permissive-file",
+          "line": 82,
+          "message": "Overly permissive mask in chmod sets file to world readable.",
+          "path": "scripts/release/test-sovereign-discovery-installed-package.py"
+        },
+        {
+          "id": "py/unused-import",
+          "line": 9,
+          "message": "Import of 'sys' is not used.",
+          "path": "scripts/release/sovereign-integration-package.py"
+        },
+        {
+          "id": "py/unused-import",
+          "line": 11,
+          "message": "Import of 'sys' is not used.",
+          "path": "scripts/release/sovereign-integration-source.py"
+        }
+      ]
+    },
+    {
+      "source": "f860b81e1fb74fc9f1c474edd6399190e2078e32",
+      "tree": "adc3819d948e07a42e5656e995fde754e635e766",
+      "route": "workorders-javascript",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47754398184/job/146414346012",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47754398184/artifacts/16032333362",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760150378/job/146432501291",
+      "originalArchive": "sources/f860b81e1fb74fc9f1c474edd6399190e2078e32/workorders-javascript/original.zip",
+      "verifiedReceipt": "sources/f860b81e1fb74fc9f1c474edd6399190e2078e32/workorders-javascript/verified.json",
+      "originalArchiveBytes": 139751,
+      "originalArchiveSha256": "b3537c530bd2eaf139e9c767928a4b505a8a8a7275d9e035b8913ffefb01ef03",
+      "originalArchiveGitBlob": "2e66716520a73aeafaba9db1ce2ab08dde4870da",
+      "receiptSha256": "624cd425e8d6e1b17b64a4f0ca20afef51bd250fa82fb3acdb7d998f7fe4960e",
+      "receiptGitBlob": "6e091fcbcb057afc2f6ba5a134600f0549a5a674",
+      "sarifSha256": "0a81ffb95d50d0a23d7101c22404c92b349703266349cca9e95fcb1a39856e27",
+      "scopeFiles": 17,
+      "extractionDiagnostics": 17,
+      "rules": 201,
+      "rawFindings": []
+    },
+    {
+      "source": "f860b81e1fb74fc9f1c474edd6399190e2078e32",
+      "tree": "adc3819d948e07a42e5656e995fde754e635e766",
+      "route": "workorders-python",
+      "producerJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47754398184/job/146414346299",
+      "producerArtifact": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47754398184/artifacts/16032632039",
+      "originatingJobConclusion": "success",
+      "acquisitionJob": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760150378/job/146432501640",
+      "originalArchive": "sources/f860b81e1fb74fc9f1c474edd6399190e2078e32/workorders-python/original.zip",
+      "verifiedReceipt": "sources/f860b81e1fb74fc9f1c474edd6399190e2078e32/workorders-python/verified.json",
+      "originalArchiveBytes": 112168,
+      "originalArchiveSha256": "4488105ea1fb4c75fd9fa91ff531e67456dbfadafa057165b4e46f086de5df66",
+      "originalArchiveGitBlob": "84b2bcea820f77f7cb82f2ffb7454096d33dce43",
+      "receiptSha256": "3d223c43b8fa7ae84ec20b3187cc1b2838723387a81832af1b2cdc3d15015e03",
+      "receiptGitBlob": "ee01b97fe0d64531781a57205ccc53e529936f4c",
+      "sarifSha256": "da0f76af1da6c91c613bade8c4497145b61dec7011435b7a9c09f2341efbd754",
+      "scopeFiles": 22,
+      "extractionDiagnostics": 148,
+      "rules": 172,
+      "rawFindings": [
+        {
+          "id": "py/overly-permissive-file",
+          "line": 82,
+          "message": "Overly permissive mask in chmod sets file to world readable.",
+          "path": "scripts/release/test-sovereign-discovery-installed-package.py"
+        },
+        {
+          "id": "py/unused-import",
+          "line": 11,
+          "message": "Import of 'sys' is not used.",
+          "path": "scripts/release/sovereign-integration-source.py"
+        },
+        {
+          "id": "py/unused-import",
+          "line": 9,
+          "message": "Import of 'sys' is not used.",
+          "path": "scripts/release/sovereign-integration-package.py"
+        }
+      ]
+    }
+  ]
+}

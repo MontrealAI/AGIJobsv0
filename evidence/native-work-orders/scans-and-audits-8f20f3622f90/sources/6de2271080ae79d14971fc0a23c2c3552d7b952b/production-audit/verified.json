@@ -1,0 +1,311 @@
+{
+  "artifactId": 16031284624,
+  "artifactUrl": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808851/artifacts/16031284624",
+  "exits": {
+    "all-locks": 1,
+    "braces-provenance": 0,
+    "production-audit": 0,
+    "source-preservation": 0
+  },
+  "gitBlob": "a62329442f64c0c2ee706d7c1afb473cbabcde9b",
+  "jobConclusion": "failure",
+  "jobId": 146418779568,
+  "jobUrl": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47755808851/job/146418779568",
+  "lockfileAudits": [
+    {
+      "exitCode": 0,
+      "lockfile": "apps/console/package-lock.json",
+      "lockfileSha256": "a38733b3aac27a2be013a49d0c7fc66f18ba3dffc7ba9b5269097b700c8f05c7",
+      "manifestSha256": "b52952ce8526a5258b93ab08549900e2f6f807ffd29d4c9ea71711b1cf656e26",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "apps/enterprise-portal/package-lock.json",
+      "lockfileSha256": "d7d3cff0faf00dce135a6432191ee918ca861de26fd8d5ed8d6d9eb8ce7a9a4a",
+      "manifestSha256": "41ac813389c6d5ff1e34541bfa366167b3f45495cbfb15bd4af03e81bc283c88",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "total": 1
+      }
+    },
+    {
+      "error": "0 critical / 1 high findings",
+      "exitCode": 1,
+      "lockfile": "apps/onebox/package-lock.json",
+      "lockfileSha256": "ff427a1942f91f3d65fe2eeb5f5ec4fdbda2ec8bd992d76ae5b8aefcba4e4bf7",
+      "manifestSha256": "02fc41b7a89c8e5175803ad0fa82852b383837a0a4dc1f039c56ebe0140e3188",
+      "status": "failed"
+    },
+    {
+      "error": "0 critical / 2 high findings",
+      "exitCode": 1,
+      "lockfile": "apps/validator-ui/package-lock.json",
+      "lockfileSha256": "4a24b40c41f884a98c863fc908b5ee1f9f22301994f29652cf5d45cab6c58363",
+      "manifestSha256": "bde0a9c7113c0c85a731fca975eb610353da82f8eb3dbac4a093ea9402d50a11",
+      "status": "failed"
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/AGI-Alpha-Node-v0/package-lock.json",
+      "lockfileSha256": "1feea9503cffb353b52de071ad1ad7f5744ba3c7dfef2d1955c7e2660a2988c1",
+      "manifestSha256": "359b920274dbb5e67016afa33311e3c0a969dd6cabae9548a13c4a4c92ed8c6e",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/CULTURE-v0/apps/culture-studio/package-lock.json",
+      "lockfileSha256": "105350390cc2fc5cef39fcb0e1d5d9f2cafdf1fc8f44a20dfa0555382fb19694",
+      "manifestSha256": "7eea07c9bd350003c4712662e2174a59442af85754bc9116b7d6c964d24ddf3a",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "error": "0 critical / 3 high findings",
+      "exitCode": 1,
+      "lockfile": "demo/CULTURE-v0/backend/arena-orchestrator/package-lock.json",
+      "lockfileSha256": "d63ce18a6a5594f5bfb77e24f021a043e4f2f756f131e258b8e10917c7843dd8",
+      "manifestSha256": "ffaf6bb0dae1342d61834b600daf846d38b0e0abad01a7d4870091064db58bf0",
+      "status": "failed"
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "demo/CULTURE-v0/hardhat/package-lock.json",
+      "lockfileSha256": "deba3ec489df6b2b868dba10975526c1d8e811cdd4d6d6ff1a3e813aceb341c9",
+      "manifestSha256": "34be72428cd7b451ab7e2fea19d10096646cece310ca2b7ca8f55ba08972beac",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    },
+    {
+      "error": "0 critical / 5 high findings",
+      "exitCode": 1,
+      "lockfile": "demo/CULTURE-v0/indexers/culture-graph-indexer/package-lock.json",
+      "lockfileSha256": "bada386dbbd23f4e507ccfe7b95eba6a7fbc5fcf12fe1339e977e3f703750c51",
+      "manifestSha256": "36e9ec14321418062c09f6df476f528aca21a869df3f574e91496fc6c97d7fb7",
+      "status": "failed"
+    },
+    {
+      "error": "0 critical / 2 high findings",
+      "exitCode": 1,
+      "lockfile": "demo/CULTURE-v0/pnpm-lock.yaml",
+      "lockfileSha256": "9f5b3c4b9c4cd9f44c92e11d234139d8b9d13665ea24df18a878a5af223ccfd9",
+      "manifestSha256": "ebed3eb0a66604b146c46719dac6040200b0b9dcac2ece9dd7858c5e710e9473",
+      "status": "failed"
+    },
+    {
+      "error": "0 critical / 2 high findings",
+      "exitCode": 1,
+      "lockfile": "demo/Economic-Power-v0/package-lock.json",
+      "lockfileSha256": "6463ce55754cac47647e41777201564073ef13fce8e4cbdc8fd0bff574b38c46",
+      "manifestSha256": "9d3298dc18cb8b85ef3a69055655d9b9696931e01d68cc4e96e7dd91850a5fd7",
+      "status": "failed"
+    },
+    {
+      "error": "0 critical / 2 high findings",
+      "exitCode": 1,
+      "lockfile": "demo/Phase-8-Universal-Value-Dominance/package-lock.json",
+      "lockfileSha256": "e9ab88ea1c141dc064359809a0c12262fafa5b5a96faac7f050f56ed0050d223",
+      "manifestSha256": "1d729964ab485b468981cf6395793a4de6ee44ff0b83214c99cc17323399d83c",
+      "status": "failed"
+    },
+    {
+      "error": "0 critical / 2 high findings",
+      "exitCode": 1,
+      "lockfile": "demo/Validator-Constellation-v0/v2/package-lock.json",
+      "lockfileSha256": "4ee557fffb7f818709c8963a5c199899c828dba7c7240d78d7d19548c32f0a20",
+      "manifestSha256": "ba41e83416860be52102352aacc9929a74f919a5c149ba4ff0fdb7f1ad26fa02",
+      "status": "failed"
+    },
+    {
+      "error": "0 critical / 2 high findings",
+      "exitCode": 1,
+      "lockfile": "demo/sovereign-constellation/app/package-lock.json",
+      "lockfileSha256": "244b9a5636bb5d540c773237feb99c7f907b684ecbffdfa167e7e38729c565b8",
+      "manifestSha256": "91d2b5b7ab2dc603ec0783e2f4f48fd57eb8deb16edd15459240f9b2163fa694",
+      "status": "failed"
+    },
+    {
+      "error": "0 critical / 2 high findings",
+      "exitCode": 1,
+      "lockfile": "demo/sovereign-constellation/server/package-lock.json",
+      "lockfileSha256": "4b89e11752da53dcceb5c4c25b6e47ad2227d8583b43b441618a8f89a9269728",
+      "manifestSha256": "17240e47f5216d718ed03cd0dee10dbcd8852bfb8fc9b40cd73b546a47292ce9",
+      "status": "failed"
+    },
+    {
+      "error": "0 critical / 2 high findings",
+      "exitCode": 1,
+      "lockfile": "demo/sovereign-mesh/app/package-lock.json",
+      "lockfileSha256": "75bc239fa97df44cbeebcde2ad921141e4dfffb5c390b1130323b067fd19e189",
+      "manifestSha256": "508a36536767490810a016f257b1c2baec2a03dfa6101a111bf206940c730899",
+      "status": "failed"
+    },
+    {
+      "error": "0 critical / 2 high findings",
+      "exitCode": 1,
+      "lockfile": "demo/sovereign-mesh/server/package-lock.json",
+      "lockfileSha256": "c60661935f616fae98ddad047b8f2726e8ee4296bdac8c3e8fb7383d3985af0d",
+      "manifestSha256": "1b5092f85584adc497307ac11416c1260ac0129d0c1b9d8e700b150f5c409211",
+      "status": "failed"
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "package-lock.json",
+      "lockfileSha256": "eb39399df7fd4fa784819f49544884fb02ab0e830f4abda33e98945b5b291b65",
+      "manifestSha256": "f724c7ac2b53430c51286188ab51794b098b3b72bc49cdebb4a9f8d7102e4da6",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 19,
+        "moderate": 39,
+        "total": 58
+      }
+    },
+    {
+      "error": "0 critical / 2 high findings",
+      "exitCode": 1,
+      "lockfile": "packages/onebox-sdk/package-lock.json",
+      "lockfileSha256": "637988bb6e28ce878f8758621b35eea6845d60ee2d2352c0069f925c17512a3b",
+      "manifestSha256": "5a0daa9ff47ad54e55b1e707008a967c1e8ffe07afda9cf05944d6211f2749cf",
+      "status": "failed"
+    },
+    {
+      "error": "0 critical / 2 high findings",
+      "exitCode": 1,
+      "lockfile": "packages/orchestrator/package-lock.json",
+      "lockfileSha256": "5ee1d0f8ef2a1064659b7257a6630131c8e0aefea234a7237f21206b8c41d208",
+      "manifestSha256": "b054390f48c1fafa88a5444cce6159c52cc611cedb1f1a65257546570b5742c8",
+      "status": "failed"
+    },
+    {
+      "error": "0 critical / 5 high findings",
+      "exitCode": 1,
+      "lockfile": "services/culture-graph-indexer/package-lock.json",
+      "lockfileSha256": "ff1cfb68136306323ad6b8cf7b7ab071574c5785580016c08f515a1c364f47e0",
+      "manifestSha256": "ceea39c24608e9fcf178b99f354c52491fd41e6e866af2bb0ebeea2f731fee25",
+      "status": "failed"
+    },
+    {
+      "exitCode": 0,
+      "lockfile": "subgraph/package-lock.json",
+      "lockfileSha256": "b78522dced8bb2784f02987d35e43fb45fd78a4046dd233bb8e3116a43a718d3",
+      "manifestSha256": "a7ebfe5cf0c8eaaf70547ff0fb1c9ebdc6737cb024b18a13b4da6c24621f77ae",
+      "status": "passed",
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 0,
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "total": 0
+      }
+    }
+  ],
+  "memberSha256": {
+    "reports/dependency-repair-production-audit/all-locks.log": "925b42d30b95056aec45275058c375cfd2abfa0bf2d29df28d526539b04dfe75",
+    "reports/dependency-repair-production-audit/audit-production.json": "c4c08ca292cbd1505d4bf283974f5df73835a921b8c4c81f9a04e620303c074b",
+    "reports/dependency-repair-production-audit/braces-provenance.log": "e4115b794182fad39c6a0b96b659d5487a5d58df52146205e2890b9129da7832",
+    "reports/dependency-repair-production-audit/candidate.txt": "ea143a4a1a4a68331e285e0ede44319cce231547512842060cde94ee4edc76bc",
+    "reports/dependency-repair-production-audit/exits.txt": "67158ce1652c9c8380736c640b14d245efcb6dd6f73dfbbfd1720c91e9c62b6e",
+    "reports/dependency-repair-production-audit/node-version.txt": "33e26f35db6e57ce0c486ddc815fe966867e4f649e418eaf323f75f4720eb8e9",
+    "reports/dependency-repair-production-audit/npm-version.txt": "457af6bcb860725c02c36308c43603dd9dd50fdae02abe4d09b1f85541b6431f",
+    "reports/dependency-repair-production-audit/source-preservation.log": "b5e2915d6189b3687a97505bb27f86892ee1ce51a9ddde1595603ad094825c10",
+    "reports/release/dependency-audit/01.json": "2e882bbd9ea3a5a81135881b00ff78d9b0bfc1aa651f514ab917dc82087aa6b4",
+    "reports/release/dependency-audit/01.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/02.json": "2e82d067bb7ef57a5b0ff84ff2a428f749ee6885f15b2def3287f1ee8134b78a",
+    "reports/release/dependency-audit/02.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/03.json": "986b8ed9d6dd04460600b12aca6d372f6376bcdd04621ed8b73cc26ffe764275",
+    "reports/release/dependency-audit/03.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/04.json": "34fd9fa3cb79c65de3481dd25e85ef0de0472c33fd4eaeef5f3ac70aeec7da3a",
+    "reports/release/dependency-audit/04.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/05.json": "615b57ab7672517dd03fe6b66d1293fe624aa1c2376fb3a84a89f08ffd8ebbbe",
+    "reports/release/dependency-audit/05.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/06.json": "49d34301c332d8d9e4cda58f134fb67261541d6ea90d65f1cd373f8fcd2810fc",
+    "reports/release/dependency-audit/06.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/07.json": "9168529ff72c2b5b3096a13b78ba0ba5ba9aa9f2dddc106292c43c6dc86a9a63",
+    "reports/release/dependency-audit/07.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/08.json": "b7e78aa697a0f6ecbcf23c1e2a0711528425b5d3d3923661af08a410392c22d0",
+    "reports/release/dependency-audit/08.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/09.json": "959e0b0b7c0238541344764a67ac295a0e5537abae07e75c0a9748cb95e8b385",
+    "reports/release/dependency-audit/09.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/10.json": "0110e6cccb2bba9474051da9a88f6c0d6a7c16d3a88bc0c32865082c60f43044",
+    "reports/release/dependency-audit/10.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/11.json": "5be00afb6bd12300732c55b90f8dfc86fddd547833265ba3a9f606f6a3f6c5bd",
+    "reports/release/dependency-audit/11.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/12.json": "c32a28cb8624329107b8f91739aec83917a5d9bec50b61a370caa9166d04bf87",
+    "reports/release/dependency-audit/12.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/13.json": "a52aba5fa8367cd0ef88078d869461d9e3d304125702ab53f41a5e59663a0b9d",
+    "reports/release/dependency-audit/13.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/14.json": "5839d8296339ef53219a00fdfde9f363f1b30aa618e3e285c6d8a1af6f25da1b",
+    "reports/release/dependency-audit/14.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/15.json": "410c3cc13a6a952ea6be9c81e8b8ac0ae7fcc81de3dbd8328b3ab3309ad8ac5e",
+    "reports/release/dependency-audit/15.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/16.json": "5839d8296339ef53219a00fdfde9f363f1b30aa618e3e285c6d8a1af6f25da1b",
+    "reports/release/dependency-audit/16.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/17.json": "410c3cc13a6a952ea6be9c81e8b8ac0ae7fcc81de3dbd8328b3ab3309ad8ac5e",
+    "reports/release/dependency-audit/17.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/18.json": "7cbb87341699876060a8f22c02b6b301e5c61f7d4fd31f4062cd09fbb6b8a382",
+    "reports/release/dependency-audit/18.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/19.json": "946054f0db1e9ad24b553e0418cf10cd7321ae8652a276c547a67e412e201ba7",
+    "reports/release/dependency-audit/19.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/20.json": "e1873be316086a6354979c07fc4f30dcdd4e845201cc9374bd746ce89c77e226",
+    "reports/release/dependency-audit/20.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/21.json": "6df968f790d9f1b9e07a4d768c45854c6dd3ec584c74aeeb2d82683624fb1e9b",
+    "reports/release/dependency-audit/21.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/22.json": "f74556af8705cf0e2d1debfcb5678559879ac130e5671cc52e0a7b2e7492d0b9",
+    "reports/release/dependency-audit/22.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/release/dependency-audit/summary.json": "4a43c4d10bb2d1f135b82f36985b109f374fa025c22503acacd7203ae9ceea1d"
+  },
+  "originalArchiveBytes": 47682,
+  "originalArchiveSha256": "006c99b9d9e335c74c5183c763d62fa3f36a01f262ef79aa0274d0162a91937b",
+  "rootVulnerabilities": {
+    "critical": 0,
+    "high": 0,
+    "info": 0,
+    "low": 19,
+    "moderate": 39,
+    "total": 58
+  },
+  "route": "production-audit",
+  "runId": 47755808851,
+  "schema": "agijobsv0/evidence/public-dependency-audit-acquisition/1",
+  "source": "6de2271080ae79d14971fc0a23c2c3552d7b952b",
+  "tree": "ed275cc927061ca13071a0b5a8f92838cfdd7c9b"
+}

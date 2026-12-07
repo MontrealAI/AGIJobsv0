@@ -1,0 +1,38 @@
+{
+  "artifactId": 16034172259,
+  "artifactUrl": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320779/artifacts/16034172259",
+  "exits": {
+    "braces-provenance": 0,
+    "full-audit": 0,
+    "source-preservation": 0
+  },
+  "gitBlob": "3d2c4127db3770062c11aaae8c93f06c3fadb9a8",
+  "jobConclusion": "success",
+  "jobId": 146433051188,
+  "jobUrl": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320779/job/146433051188",
+  "lockfileAudits": [],
+  "memberSha256": {
+    "reports/dependency-repair-full-audit/audit-full.json": "6c5898fea7507fd5096b38a19a8de3b446d2022bd0017351d8e0727544f75267",
+    "reports/dependency-repair-full-audit/braces-provenance.log": "e4115b794182fad39c6a0b96b659d5487a5d58df52146205e2890b9129da7832",
+    "reports/dependency-repair-full-audit/candidate.txt": "9104af27388ea7ebe1285b0c6c42fec774671309483f50e50d686b74e3ddca3b",
+    "reports/dependency-repair-full-audit/exits.txt": "32782e7b56828361a5117b1a78bd617936725b175176ad5431c3212083781fbd",
+    "reports/dependency-repair-full-audit/node-version.txt": "33e26f35db6e57ce0c486ddc815fe966867e4f649e418eaf323f75f4720eb8e9",
+    "reports/dependency-repair-full-audit/npm-version.txt": "457af6bcb860725c02c36308c43603dd9dd50fdae02abe4d09b1f85541b6431f",
+    "reports/dependency-repair-full-audit/source-preservation.log": "a0cb53a3cf92be14e6319f477089c1a79986b84fc083d29a6688ac238754a3de"
+  },
+  "originalArchiveBytes": 12235,
+  "originalArchiveSha256": "7346fc5bf67ce1d747f2c426186b2c60439c64797862855cf2903c23829c62c6",
+  "rootVulnerabilities": {
+    "critical": 0,
+    "high": 0,
+    "info": 0,
+    "low": 25,
+    "moderate": 86,
+    "total": 111
+  },
+  "route": "full-audit",
+  "runId": 47760320779,
+  "schema": "agijobsv0/evidence/public-dependency-audit-acquisition/1",
+  "source": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+  "tree": "9d5b3863c8ff2e52aa891b1ed1b2471473650c75"
+}
