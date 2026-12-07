@@ -1,0 +1,37 @@
+name: Recover exact independently replayed public TEST evidence
+
+on:
+  push:
+    branches: [evidence/sovereign-codeql-acquisition-v1]
+    paths:
+      - '.github/workflows/recover-native-public-archive.yml'
+      - 'evidence-tools/recover_original_native.py'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  transfer:
+    if: github.repository == 'MontrealAI/AGIJobsv0' && github.ref == 'refs/heads/evidence/sovereign-codeql-acquisition-v1'
+    name: Verified original native section ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify the original hosted archive and transfer its public section
+        env:
+          PART: ${{ matrix.part }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          script=evidence-tools/recover_original_native.py
+          printf '%s  %s\n' '16c7fcf8b46bc97063ee802ec78eb90d6cd7cec31f48305c5fc408026253d835' "$script" | sha256sum --check --strict -
+          python3 -I "$script" "$PART"
