@@ -1,0 +1,41 @@
+{
+  "ethers_version": "6.17.0",
+  "finish": "2026-12-07T05:03:09.387103+00:00",
+  "fleet_lock_sha256": "2a50c4ebbe6dae4f3a7b52e6236fd5763e4c106793478b77d2be9dbf9b61b3c2",
+  "git_trees": {
+    "alpha": "7b956fcceea2cd94c304739062f29cba209e1154",
+    "fleet": "337421f12c1d1ed84f8b466311d73c15fc198aff",
+    "flywheel": "f6925a15ac431f8dff1a34cdcf7a0fceccefda91",
+    "manager": "d1686799dfda0d6e152e5362dd3347c1b1da4d1a"
+  },
+  "jobs_compiler_sha256": "5423e01da0b2cda1262c286d204f57f8ff03b5f0e71f0ccca41d40f31d901dd8",
+  "jobs_sha256": "984b1fb3dd4bcfe8b1daae793eabce7913f325fb4b9fd098fbed3a0a18ba8f1d",
+  "node": "v22.23.3",
+  "pins": {
+    "alpha": "1e1119a5d5ebfe31dda76c70d5d3310e8d6800dc",
+    "fleet": "ba4a94d40caa2fc0b498097fe7f0fe5ffbeb674b",
+    "flywheel": "48fe892346f933b6c86695ac05f2d694c92fa09d",
+    "manager": "bd57283213a352bcdd0108356afbb3752d2e78a5"
+  },
+  "producer_tools": {
+    "Flywheel": "products/alpha-genesis-harness/scripts/qualify_sovereign_ecosystem.py",
+    "Manager": "scripts/integrations/qualify_sovereign_work.py"
+  },
+  "python": "Python 3.12.16",
+  "rc12": {
+    "release_id": 470867218,
+    "repository": "MontrealAI/CRYPTOGENESIS",
+    "source": "86b5dbd2a4f0d455a1c33411423fd4a91e31b2aa",
+    "tag": "sovereign-testnet-v0.1.0-rc.12",
+    "wheel_asset_id": 839317197
+  },
+  "rc12_wheel_sha256": "42e11f9d8785177619185d01a7aae1ece285920780accd10e08af76060533e39",
+  "scope": "single-administrator valueless TEST replay with fresh disposable keys",
+  "start": "2026-12-07T05:02:29.396592+00:00",
+  "subject": "436d0f2406808597ef93e711681e7547bd650e10",
+  "verified_wheel_members": 709,
+  "wheel_compute_extra": {
+    "name": "wasmtime",
+    "version": "51.0.0"
+  }
+}
