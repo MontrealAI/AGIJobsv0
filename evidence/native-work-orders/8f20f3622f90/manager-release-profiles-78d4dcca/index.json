@@ -1,0 +1,69 @@
+{
+  "aggregate": {
+    "certifiedBlocks": 24,
+    "finalJobEscrowTest": 0,
+    "foundations": 2,
+    "independentChains": 6,
+    "nativeFeesTest": 72,
+    "paidTest": 44,
+    "refundedTest": 22,
+    "totalOperatingCosts": "unmeasured"
+  },
+  "alpha": "1e1119a5d5ebfe31dda76c70d5d3310e8d6800dc",
+  "context": "fresh single-administrator valueless local TEST",
+  "files": {
+    "README.md": {
+      "bytes": 2198,
+      "sha256": "08dfe4bee4777544332c0a643c968a4c3b9f624d76fcb0401d5958e343f4d939"
+    },
+    "default.json": {
+      "bytes": 637,
+      "sha256": "204c4db3e4c4158a31915966d02e97fd161de5a420dda426b9ef17f5c077a5a9"
+    },
+    "rc12-readback.json": {
+      "bytes": 4754,
+      "sha256": "11dc5c84c9a8f45f8ace888d276243619fd61bee43eddd2457e7feb69234215d"
+    },
+    "rc12.json": {
+      "bytes": 1061,
+      "sha256": "954077ffaa687c76c46a94a5c2bee8d433f55597a415e343464f4ef5afe22575"
+    },
+    "rc12.zip": {
+      "bytes": 2916456,
+      "sha256": "5a83aa75c58a9c289a746225c71da8c33cfa8b3e1a51f64e7aca82c85d765293"
+    },
+    "rc13-readback.json": {
+      "bytes": 4754,
+      "sha256": "5cc06fbb3c1627dfe3db6e97491cf3aea1ec08853759be479c69d6ea509c18c7"
+    },
+    "rc13.json": {
+      "bytes": 1125,
+      "sha256": "1067c42907915830e6cd54cacf6c46d9f1d5b49186ca0bb82172ca9011d7f863"
+    },
+    "rc13.zip": {
+      "bytes": 2916537,
+      "sha256": "beb00072d59d8c1ccf3f48e81211223be553202ffb7739c7241be4157864fdb1"
+    },
+    "verify_native_receipt.py": {
+      "bytes": 5930,
+      "sha256": "090c128fe54845e80a0437662fca0c4a1c961419660c66b72679b4219a8bce56"
+    }
+  },
+  "fleet": "ba4a94d40caa2fc0b498097fe7f0fe5ffbeb674b",
+  "jobs": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+  "jobsDistributionSha256": "9173b3e4f68d4dfaee77ed3db55e463325def257669345ccc6fbfcf2cc953d36",
+  "legacyRuntimeCompatibilityArchiveSha256": "0352979be8a727d258bdcce7127ffa5c9f73d63d6e277b5c03d86d6ba4b0defe",
+  "manager": "78d4dcca8fce86241123556d9598ddc4fecc164d",
+  "managerPr": "https://github.com/MontrealAI/AGIJobManager/pull/1632",
+  "managerTree": "f0260529c45007be834828b97b0c79c80f8c1c23",
+  "releases": {
+    "rc12": {
+      "source": "86b5dbd2a4f0d455a1c33411423fd4a91e31b2aa",
+      "wheelSha256": "42e11f9d8785177619185d01a7aae1ece285920780accd10e08af76060533e39"
+    },
+    "rc13": {
+      "source": "8aa36391db8cadd0fc80e74527261f6de66e31f9",
+      "wheelSha256": "546d503338fc85fbc708fac860fb5c3200ec84e320d9cd40a20f8e56439eb5de"
+    }
+  }
+}
