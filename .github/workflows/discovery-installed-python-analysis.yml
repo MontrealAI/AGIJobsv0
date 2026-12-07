@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      JOBS_SOVEREIGN_MANIFEST_SHA256: 7e8c5ee83c35dbf8966f73bf1d8708f36f5f6fd63c42f3d1e9f38f32cde41717
+      JOBS_SOVEREIGN_MANIFEST_SHA256: bd7bfbd1bd15264410be55f55c392ee604eb94e2bee7bd3e0e28f8ef22190f89
       EXECUTING_WORKFLOW_SHA: ${{ github.workflow_sha }}
     steps:
       - name: Harden runner

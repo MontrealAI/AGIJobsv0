@@ -38,6 +38,12 @@
     "vitest": "^3.2.7"
   },
   "overrides": {
-    "deepmerge-ts": "^8.0.2"
+    "deepmerge-ts": "^8.0.2",
+    "ethers": {
+      "ws": "8.23.1"
+    },
+    "@prisma/config": {
+      "effect": "3.22.2"
+    }
   }
 }

@@ -19,5 +19,10 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "overrides": {
+    "ethers": {
+      "ws": "8.23.1"
+    }
   }
 }
