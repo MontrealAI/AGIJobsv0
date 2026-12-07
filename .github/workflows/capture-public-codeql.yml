@@ -1,0 +1,65 @@
+name: Capture pinned public SOVEREIGN CodeQL artifacts
+
+on:
+  push:
+    branches:
+      - evidence/sovereign-codeql-acquisition-v1
+    paths:
+      - '.github/workflows/capture-public-codeql.yml'
+      - 'evidence-tools/capture_public_codeql.py'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  capture:
+    if: github.repository == 'MontrealAI/AGIJobsv0' && github.ref == 'refs/heads/evidence/sovereign-codeql-acquisition-v1'
+    name: Capture original ${{ matrix.artifact_id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        artifact_id:
+          - '16032390017'
+          - '16031462905'
+          - '16031498233'
+          - '16032632039'
+          - '16032333362'
+          - '16031808776'
+          - '16032846621'
+          - '16031979345'
+          - '16033415507'
+          - '16032934954'
+          - '16032649349'
+          - '16033256956'
+    env:
+      ARTIFACT_ID: ${{ matrix.artifact_id }}
+    steps:
+      - name: Read the acquisition source
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify the acquisition program and fetch the original Git objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          tool=evidence-tools/capture_public_codeql.py
+          test "$(git hash-object -- "$tool")" = f287ebd1a029fb155989e8753766e51794ca34f8
+          printf '%s  %s\n' 'acc7fd97779f9fe57f25fabf2ef51eef2e13a3b5f24a16acb36f7ac916a9a245' "$tool" | sha256sum --check --strict
+          source=$(python3 -I "$tool" source "$ARTIFACT_ID")
+          git remote add original-source https://github.com/MontrealAI/AGIJobsv0.git
+          git config remote.original-source.promisor true
+          git config remote.original-source.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --quiet --no-tags --filter=blob:none --depth=1 original-source "$source"
+          test "$(git rev-parse --verify "$source")" = "$source"
+      - name: Read back the verified public ZIP and its complete SARIF
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I evidence-tools/capture_public_codeql.py capture "$ARTIFACT_ID"
