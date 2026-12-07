@@ -1,0 +1,60 @@
+[
+  {
+    "description": "initial source-qualified implementation",
+    "flywheel": "2ed1a31a144ecdc25f103a735fe57176bb6ab476",
+    "manager": "78d4dcca8fce86241123556d9598ddc4fecc164d",
+    "jobs": "4727c64efccf0461cbc04c6f28e501f80de69566",
+    "localPublicArchives": {
+      "rc12": {
+        "bytes": 5139570,
+        "sha256": "4a1000785422e85fb7101b8438150df7bf55c8b3de7a0c63eaac602ea259a054",
+        "receiptSha256": "187c90748d6439613e6a458afc6887820f6dc81300902af35109acd0becd5361"
+      },
+      "rc13": {
+        "bytes": 5165151,
+        "sha256": "094adb04ded59add14b9d5d29a6547e83137c85608cebd182eec05087afedad0",
+        "receiptSha256": "dbbe2d8b0ad0af327540861c49d7fef2de2f14651df0bc7ac35db75fe83db64d"
+      }
+    },
+    "phase": "separately retained earlier exercises",
+    "publicEvidence": "https://github.com/MontrealAI/AGIJobsv0/tree/30574d12a4febdb668fc457089b6f81e4cb95a7c/evidence/native-work-orders/4727c64efccf/flywheel-release-profiles-2ed1a31a"
+  },
+  {
+    "description": "source-only imports with explicit interpreter restart",
+    "flywheel": "52324cf1abddf59ea9c92c296e3b1d41409bc339",
+    "manager": "6f9ec0bb33b6dcb3042e8ae95188bd5c5e6cd96e",
+    "jobs": "4727c64efccf0461cbc04c6f28e501f80de69566",
+    "localPublicArchives": {
+      "rc12": {
+        "bytes": 5139417,
+        "sha256": "41b7ac16ecd19e4414fad9698d54c16e610f7b78ddc592ca355132a04db8dc28",
+        "receiptSha256": "c152c6b88e83782d2f3d464e2717a0abaa29bf4e6b15e2988a07be21a89eb29c"
+      },
+      "rc13": {
+        "bytes": 5165229,
+        "sha256": "d74ed6d048948feb4805a96f9522e1ec17cfe1f095bc7d0f08f083532350988a",
+        "receiptSha256": "bce530303c75573612c29b3b79b4839333a2829d29360a64c918c5dccb927aac"
+      }
+    },
+    "phase": "separately retained earlier exercises"
+  },
+  {
+    "description": "caller isolation preserved, before the hosted attachment update",
+    "flywheel": "c70dad8993a8292efce1a5e5e35c0af3ed8cf9dd",
+    "manager": "6f9ec0bb33b6dcb3042e8ae95188bd5c5e6cd96e",
+    "jobs": "4727c64efccf0461cbc04c6f28e501f80de69566",
+    "localPublicArchives": {
+      "rc12": {
+        "bytes": 5139518,
+        "sha256": "09d11a46f47ebda1bc68c11e7b3824dd9e0a3bb33f25f7ff14192f8e49e11353",
+        "receiptSha256": "88a71efa14a81f5f9eef5249b3073b61f9442a0ed2185faff21add11627b2051"
+      },
+      "rc13": {
+        "bytes": 5165075,
+        "sha256": "addb11bce5c636feeb8bba12fe13debb40334a3efecf1cf1c70cb68641e783fe",
+        "receiptSha256": "6bef8a439d4f57ba38e7c5433626bb36f66a36aa6c09265beecb4f7d7d265cf3"
+      }
+    },
+    "phase": "separately retained earlier exercises"
+  }
+]

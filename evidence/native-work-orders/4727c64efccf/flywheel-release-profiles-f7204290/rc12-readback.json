@@ -1,0 +1,24 @@
+{
+  "archiveSha256": "f62f2e9fa3e64c91f791c4a828e6fac9fbed2a874201d625a2d23b2557424b26",
+  "certifiedBlocks": 22,
+  "eachSuccessorPaidTestUnits": 3200,
+  "externalValidation": false,
+  "head": {
+    "block_id": "0bc8917d4c2dd46e4b350bbb4f0860e7f892ca1546a8c791d24b91caea8998957092dcf98aecf2af6af0f49ab056234b:6d2152f2e0527f2b48b934cff9ded533c5c218bb5102f45b845213072fc5cc15f750c6741fbf5e4f5a4eb36cedd28645",
+    "chain_id": "dc4d4927955ece68f39292302de6b0c1d76b73ae29e0422a63e05513b9808f7421d4deda30b824c93ffb0a638e9466b1:3fb0e5f249970ecaccbf27b1c206b8ad84d7d4962d2d2eba0483d2dba92d152d46c8c6e2763075cdbb54aa3ab2a7abf7",
+    "height": 22,
+    "state_root": "d63d9e2101acb08de7ad1f22f00130a3365a909d3d92a826905b66326f281880e56605ea6ab2a5fdca64380bedf77e05:5ed64a359967e4893ec3511c4110eb0a3b7f85a334070a492b08d6fbb2ee75666610e9f0ed8fa5b341c7df8c9a0621ac"
+  },
+  "jobEscrowTestUnits": "0",
+  "licencePriceTestUnits": 12000,
+  "licences": 2,
+  "oppositeSourceRejected": true,
+  "originJob": "@fc.36fje2y5u7j5onuddhvdce5ejsv2eilh7tji6plf523eauwjny2a",
+  "originPaidTestUnits": 11,
+  "profile": "rc12",
+  "source": "86b5dbd2a4f0d455a1c33411423fd4a91e31b2aa",
+  "successorJobs": 2,
+  "totalTestUnits": "260544",
+  "verifiedWalletMembers": 709,
+  "wheelSha256": "42e11f9d8785177619185d01a7aae1ece285920780accd10e08af76060533e39"
+}

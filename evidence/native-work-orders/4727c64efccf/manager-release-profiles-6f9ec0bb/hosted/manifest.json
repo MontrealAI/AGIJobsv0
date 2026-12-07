@@ -1,0 +1,65 @@
+{
+  "scope": "Single-administrator valueless TEST. Each profile executes two five-block settlements and a two-block cancellation/refund on fresh independent histories. The original released wallet verifies the signed public histories, native balances and cancellation certificate without any private signing material.",
+  "repository": "MontrealAI/AGIJobManager",
+  "commit": "6f9ec0bb33b6dcb3042e8ae95188bd5c5e6cd96e",
+  "workflowRun": 47767986910,
+  "workflowRunUrl": "https://github.com/MontrealAI/AGIJobManager/actions/runs/47767986910",
+  "attempt": 1,
+  "workflowGitBlob": "e5eb8699af4373306d3ec4783cbc4d0c4ca1c1a4",
+  "managerSourceInventorySha256": "934adf15e83399fc0382cf0d0634fd70c33da14e915b75e5a296981a8b1eff14",
+  "installedJobs": {
+    "commit": "4727c64efccf0461cbc04c6f28e501f80de69566",
+    "archiveSha256": "010e984cd292827f85137204aefa3d20b7b78b988a34302edbc9531d4aecc3fd"
+  },
+  "independentReaderSha256": "090c128fe54845e80a0437662fca0c4a1c961419660c66b72679b4219a8bce56",
+  "records": [
+    {
+      "archiveSha256": "0a819567200f61ea3b82566a4bb9edaebc65a7b540db761803ed0c7500485c1d",
+      "archivedReplayReportSha256": "954077ffaa687c76c46a94a5c2bee8d433f55597a415e343464f4ef5afe22575",
+      "artifactBytes": 2912615,
+      "artifactSha256": "9d26cd062ee45121be84095dbfb2548a71ebf7661602abc319866d745c1e7405",
+      "certifiedBlocks": 12,
+      "commit": "6f9ec0bb33b6dcb3042e8ae95188bd5c5e6cd96e",
+      "keylessReadbackSha256": "48f7cb7d69e206ca3fa523ea4107e32795f490012fe3f3174703ddf9e523a257",
+      "missingOuterMembers": [
+        "manager-report.json",
+        "provenance.json"
+      ],
+      "notes": "GitHub archived only the public proof ZIP. Its inner replay report is present; the two other intended outer files were not delivered. Workflow run and source bindings are supplied by the GitHub artifact record.",
+      "outerCatalogComplete": false,
+      "profile": "rc12",
+      "publicMembers": 27,
+      "run": "47767986910",
+      "artifactId": 16037368452,
+      "artifactName": "manager-native-work-rc12-6f9ec0bb33b6dcb3042e8ae95188bd5c5e6cd96e",
+      "githubArtifactBlob": "79339129031996d3b7a23f3c4e832b3510ac5185",
+      "independentKeylessReadbackBlob": "707cc2882f4b8ec0c1f8d7c2f146abcd387d4567",
+      "githubAction": "https://github.com/MontrealAI/AGIJobManager/actions/runs/47767986910/artifacts/16037368452",
+      "keylessReadbackCommand": "python -I -B -X pycache_prefix=/dev/null verify-native-receipt.py EXTRACTED_PUBLIC_PROOFS.zip --release rc12"
+    },
+    {
+      "archiveSha256": "d98f2f0dae5b530c5b766afed3625a59746a6b5126f32beac7b97fad7fc575cc",
+      "archivedReplayReportSha256": "1067c42907915830e6cd54cacf6c46d9f1d5b49186ca0bb82172ca9011d7f863",
+      "artifactBytes": 2913338,
+      "artifactSha256": "c203d9d39e3ab4eccffd0970c306b0820ebc3cba6215cfa679a5b31d9378b89b",
+      "certifiedBlocks": 12,
+      "commit": "6f9ec0bb33b6dcb3042e8ae95188bd5c5e6cd96e",
+      "keylessReadbackSha256": "0a98d433f89c098e9b9afd9a7c8641fff892eee6c9ffb199ca022273ec19ef90",
+      "missingOuterMembers": [
+        "manager-report.json",
+        "provenance.json"
+      ],
+      "notes": "GitHub archived only the public proof ZIP. Its inner replay report is present; the two other intended outer files were not delivered. Workflow run and source bindings are supplied by the GitHub artifact record.",
+      "outerCatalogComplete": false,
+      "profile": "rc13",
+      "publicMembers": 27,
+      "run": "47767986910",
+      "artifactId": 16037284799,
+      "artifactName": "manager-native-work-rc13-6f9ec0bb33b6dcb3042e8ae95188bd5c5e6cd96e",
+      "githubArtifactBlob": "e0fd5f5b3f4ce6cc62e81d053e8b15b7b2f8e528",
+      "independentKeylessReadbackBlob": "846b5c90f958adf1996f572f7a189d74075374d4",
+      "githubAction": "https://github.com/MontrealAI/AGIJobManager/actions/runs/47767986910/artifacts/16037284799",
+      "keylessReadbackCommand": "python -I -B -X pycache_prefix=/dev/null verify-native-receipt.py EXTRACTED_PUBLIC_PROOFS.zip --release rc13"
+    }
+  ]
+}
