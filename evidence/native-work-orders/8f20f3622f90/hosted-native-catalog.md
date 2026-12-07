@@ -1,0 +1,5 @@
+# Hosted catalog settlement and successor replay
+
+The exact [GitHub Actions artifact](https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320345/artifacts/16034896670) is preserved as `hosted-native-catalog-16034896670.zip` (5,079,967 bytes, SHA-256 `3e6ef037527309372132477e6e60a86c7b76094f98e181ed5a78a1c8e803a3a6`). The source is `8f20f3622f909754c117db35a077d4fbe9c3efd5`. The downloaded outer digest and all 25 public member SHA-256 digests verified. The archive includes the public genesis, all 22 certified Flywheel seals, both original application reports and the producer's machine-readable evidence record.
+
+The installed Jobs package was consumed by both normal application entry points. Across three Manager histories, two 11-unit jobs settled and one refunded 11 units. The separate Flywheel history executed two 12,000 TEST licence purchases and two 3,200 TEST successor payments, and closed with zero job escrow. The fixture measured no productive advantage over direct normalization. All transfers used valueless local TEST units.
