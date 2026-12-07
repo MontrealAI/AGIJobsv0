@@ -30,7 +30,7 @@ export function selectLedgerSource(readGit) {
   return {commit, tree, installed, packageIdentity: {mode: match[1], blob: match[2], declaredBytes: bytes}};
 }
 
-export function verifyInstalledLedgerPrefix({ledgerBaseline, commit, tree, scope, readGit, protectedPath}) {
+export function verifyInstalledLedgerPrefix({ledgerBaseline, commit, tree, scope, readGit, protectedPath, nativeEdition = false}) {
   assert.equal(typeof readGit, 'function');
   assert.equal(typeof protectedPath, 'function');
   assert.equal(ledgerBaseline.commit, HISTORICAL_COMMIT);
@@ -69,7 +69,8 @@ export function verifyInstalledLedgerPrefix({ledgerBaseline, commit, tree, scope
   for (const [name, identity] of additions)
     assert.ok(identity.mode === '100644' || identity.mode === '100755', 'Installed protected addition is not regular: ' + name);
   const added = additions.map(([name]) => name);
-  assert.equal(scope.schema, 'agijobsv0/discovery-installed-protected-scope/v1');
+  assert.equal(scope.schema, nativeEdition ? 'agijobsv0/sovereign-integration-protected-scope/v1'
+    : 'agijobsv0/discovery-installed-protected-scope/v1');
   assert.equal(scope.sourceCommit, commit);
   assert.equal(scope.sourceTree, tree);
   assert.ok(Number.isSafeInteger(scope.inputCount) && scope.inputCount === current.size,

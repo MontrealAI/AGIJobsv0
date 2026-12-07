@@ -6,6 +6,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 const ROOT = path.resolve(__dirname, '../..');
+const sovereignScope = require('../../tools/security/sovereign-integration-protected-scope.cjs');
 const protectedPath = (name) =>
   name.endsWith('.sol') ||
   /(^|\/)hardhat\.config\.[cm]?[jt]s$/.test(name) ||
@@ -133,6 +134,10 @@ function boundedInstalledInput(root,name) {
   return captureInstalledFile(root,name,{maximum:2_000_000}).raw;
 }
 function installedSourceProof(root,changes,metadataOnly=false) {
+  const readGit=(...args)=>git(args,root,GIT_SECURITY_CONTEXT.installed);
+  const source=readGit('rev-parse','HEAD').trim();
+  const nativeEdition=!metadataOnly && sovereignScope.selected(readGit,source);
+  const auditOnly=metadataOnly || nativeEdition;
   const name='tools/security/discovery-installed-protected-scope.mjs';
   const captured=captureInstalledFile(root,name,{maximum:2_000_000,expectedMode:'100644'});
   assert.equal(captured.blob,git(['rev-parse','HEAD:'+name],root).trim(),
@@ -142,13 +147,16 @@ function installedSourceProof(root,changes,metadataOnly=false) {
     "const raw=fs.readFileSync(0);assert.ok(raw.length<=2000000);",
     "const control=await import('data:text/javascript;base64,'+raw.toString('base64'));",
     "const root=process.argv[1];control.auditInstalledGitRoot(root);",
-    metadataOnly?"const result={gitMetadataVerified:true};":
+    auditOnly?"const result={gitMetadataVerified:true};":
       "const result=control.validateInstalledProtectedScope(root,control.INSTALLED_PROTECTED_BASELINE,JSON.parse(process.argv[2]));",
-    metadataOnly?'':"assert.equal(result.scopeVerifierSha256,createHash('sha256').update(raw).digest('hex'));",
+    auditOnly?'':"assert.equal(result.scopeVerifierSha256,createHash('sha256').update(raw).digest('hex'));",
     "console.log(JSON.stringify(result));",
   ].join('\n');
-  return JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',script,root,JSON.stringify(changes)],
+  const result=JSON.parse(execFileSync(process.execPath,['--input-type=module','-e',script,root,JSON.stringify(changes)],
     {input:captured.raw,env:cleanEnv(),encoding:'utf8',timeout:90_000,maxBuffer:2_000_000}));
+  if(!nativeEdition)return result;
+  assert.equal(result.gitMetadataVerified,true);
+  return sovereignScope.verify(root,source,readGit,changes);
 }
 function captureCommittedSource(root,snapshot,head,baseTip,readGit=git) {
   assert.match(head,/^[a-f0-9]{40}$/);assert.match(baseTip,/^[a-f0-9]{40}$/);
@@ -186,7 +194,10 @@ function assertSourceCommitAndIndex(root,head,readGit=git) {
 }
 function independentInstalledCases(root,scope,head,readGit=git) {
   assertSourceCommitAndIndex(root,head,readGit);
-  assert.equal(scope.schema,'agijobsv0/discovery-installed-protected-scope/v1');
+  const nativeEdition=scope.schema===sovereignScope.schema;
+  if(nativeEdition)assert.equal(sovereignScope.selected((...args)=>readGit(args,root,GIT_SECURITY_CONTEXT.installed),head),true,
+    'SOVEREIGN proof must belong to the selected committed integration edition');
+  else assert.equal(scope.schema,'agijobsv0/discovery-installed-protected-scope/v1');
   assert.ok(Array.isArray(scope.admitted)&&scope.admitted.every(name=>typeof name==='string'));
   assert.match(scope.sourceCommit,/^[a-f0-9]{40}$/);assert.match(scope.sourceTree,/^[a-f0-9]{40}$/);
   for(const key of ['manifestSha256','verifierSha256','scopeVerifierSha256'])assert.match(scope[key],/^[a-f0-9]{64}$/);
@@ -221,13 +232,14 @@ function independentInstalledCases(root,scope,head,readGit=git) {
     assert.equal(captured.blob,item.after.blob,'Installed transition differs from immutable HEAD: '+item.path);
     return {...item,after:{mode:captured.mode,blob:captured.blob,bytes:captured.bytes,sha256:captured.sha256}};
   });
-  const controls={manifestSha256:'config/discovery-installed-candidate-v1.json',
+  const controls=nativeEdition?sovereignScope.controls:{manifestSha256:'config/discovery-installed-candidate-v1.json',
     verifierSha256:'scripts/release/discovery-installed-profile.py',
     scopeVerifierSha256:'tools/security/discovery-installed-protected-scope.mjs'};
   for(const[key,name]of Object.entries(controls))
     assert.equal(sha256(boundedInstalledInput(root,name)),scope[key],'Installed selected control changed: '+name);
   assertSourceCommitAndIndex(root,head,readGit);
   return {cases,sourceCommit:scope.sourceCommit,sourceTree:scope.sourceTree,
+    ...(nativeEdition?{scopeSchema:scope.schema}:{}),
     ...Object.fromEntries(Object.keys(controls).map(key=>[key,scope[key]])),
     sourceReviewed:false,nativeQualified:false,publicationApproved:false};
 }
@@ -247,11 +259,12 @@ function verifyInstalledAfterGeneration(root,proof) {
     assert.equal(captured.sha256,item.after.sha256,'Generation changed admitted installed source: '+item.path);
     assert.equal(captured.blob,item.after.blob,item.path);
   }
-  for(const [key,name] of [
+  const controls=proof.scopeSchema===sovereignScope.schema?Object.entries(sovereignScope.controls):[
     ['manifestSha256','config/discovery-installed-candidate-v1.json'],
     ['verifierSha256','scripts/release/discovery-installed-profile.py'],
     ['scopeVerifierSha256','tools/security/discovery-installed-protected-scope.mjs'],
-  ])assert.equal(sha256(boundedInstalledInput(root,name)),proof[key],'Generation changed selected installed control');
+  ];
+  for(const [key,name] of controls)assert.equal(sha256(boundedInstalledInput(root,name)),proof[key],'Generation changed selected installed control');
 }
 function verifySelectedDependencyIdentities(before,after) {
   const preserved = {};
@@ -466,6 +479,8 @@ function checkSourceImpl(
     reviewedReachable &&
     (baseline === record.dependencyBaseline || baselineWithinFreeze);
   const installedEdition = installedEditionForCommit(root,git,head);
+  if(!installedEdition)assert.equal(sovereignScope.selected((...args)=>git(args,root,GIT_SECURITY_CONTEXT.installed),head),
+    false,'SOVEREIGN source cannot downgrade the installed dependency edition');
   let installedSourceScope = null, installedProtectedSource = null;
   if (installedEdition) {
     const installedChanges=names(git(['diff','--name-only','-z',INSTALLED_BASE,head],root)).filter(protectedPath);

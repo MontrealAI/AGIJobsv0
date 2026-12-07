@@ -12,6 +12,15 @@ on:
       - 'scripts/release/sovereign-work-order*.py'
       - 'scripts/security/test/native-dependency-adapters.test.cjs'
       - 'vendor/native-adapters/**'
+      - 'scripts/security/check-dependency-preservation.cjs'
+      - 'tools/security/validate-codeql-remediation.mjs'
+      - 'tools/security/discovery-installed-ledger-prefix.mjs'
+      - 'tools/security/sovereign-integration-protected-scope.cjs'
+      - 'tools/security/sovereign-integration-protected-scope.test.cjs'
+      - 'scripts/release/sovereign-integration-source.py'
+      - 'scripts/release/sovereign-integration-package.py'
+      - 'scripts/release/sovereign-discovery-installed-package.py'
+      - 'scripts/release/test-sovereign-discovery-installed-package.py'
   push:
     branches: [main]
     paths:
@@ -24,6 +33,15 @@ on:
       - 'scripts/release/sovereign-work-order*.py'
       - 'scripts/security/test/native-dependency-adapters.test.cjs'
       - 'vendor/native-adapters/**'
+      - 'scripts/security/check-dependency-preservation.cjs'
+      - 'tools/security/validate-codeql-remediation.mjs'
+      - 'tools/security/discovery-installed-ledger-prefix.mjs'
+      - 'tools/security/sovereign-integration-protected-scope.cjs'
+      - 'tools/security/sovereign-integration-protected-scope.test.cjs'
+      - 'scripts/release/sovereign-integration-source.py'
+      - 'scripts/release/sovereign-integration-package.py'
+      - 'scripts/release/sovereign-discovery-installed-package.py'
+      - 'scripts/release/test-sovereign-discovery-installed-package.py'
   workflow_dispatch:
 
 permissions:

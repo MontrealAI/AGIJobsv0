@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import sovereignScope from './sovereign-integration-protected-scope.cjs';
 import { validateDiscoveryProtectedScope } from './discovery-protected-scope.mjs';
 import {auditInstalledGitRoot,installedGit,validateInstalledProtectedScope,INSTALLED_PROTECTED_BASELINE} from './discovery-installed-protected-scope.mjs';
 
@@ -62,16 +63,19 @@ const protectedFiles = git('ls-tree', '-r', '--name-only', ledger.baseline.commi
 if (installedEdition) assert.equal(INSTALLED_PROTECTED_BASELINE, '83065adf18a6ee987f8fa479a496a052d35db682');
 const scopeBaseline = installedEdition ? INSTALLED_PROTECTED_BASELINE : ledger.baseline.commit;
 const changes = git('diff', '--name-only', scopeBaseline, commit).split('\n').filter(Boolean);
-const discoveryScope = installedEdition
-  ? validateInstalledProtectedScope(root,scopeBaseline,changes.filter(protectedPath))
-  : validateDiscoveryProtectedScope(root, ledger.baseline.commit, changes.filter(protectedPath));
+const nativeEdition = sovereignScope.selected(git, commit);
+assert.ok(!nativeEdition || installedEdition, 'SOVEREIGN source cannot downgrade the installed ledger edition');
+let protectedScope;
+if (nativeEdition) protectedScope = sovereignScope.verify(root, commit, git, changes.filter(protectedPath));
+else if (installedEdition) protectedScope = validateInstalledProtectedScope(root, scopeBaseline, changes.filter(protectedPath));
+else protectedScope = validateDiscoveryProtectedScope(root, ledger.baseline.commit, changes.filter(protectedPath));
 const historicalProtectedPrefix = installedEdition
-  ? verifyInstalledLedgerPrefix({ledgerBaseline:ledger.baseline,commit,tree,scope:discoveryScope,readGit:git,protectedPath})
+  ? verifyInstalledLedgerPrefix({ledgerBaseline:ledger.baseline,commit,tree,scope:protectedScope,readGit:git,protectedPath,nativeEdition})
   : null;
 assert.equal(git('diff', '--name-only', commit), '', 'uncommitted tracked changes cannot be bound to HEAD qualification');
 verifyLedgerSourceClosure({commit,installed:installedEdition,readGit:git});
 assert.equal(ledger.qualification.productionApproved, false);
-const result = { commit, tree, baselineResults: 96, counts, protectedFiles: protectedFiles.length, unchangedQueryConfiguration: true, discoveryScope, historicalProtectedPrefix, sourceReviewed: false, nativeQualified: false, releaseQualified: false, publicationApproved: false, productionApproved: false };
+const result = { commit, tree, baselineResults: 96, counts, protectedFiles: protectedFiles.length, unchangedQueryConfiguration: true, ...(nativeEdition ? {sovereignIntegrationScope:protectedScope} : {discoveryScope:protectedScope}), historicalProtectedPrefix, sourceReviewed: false, nativeQualified: false, releaseQualified: false, publicationApproved: false, productionApproved: false };
 const out = path.join(root, 'reports/security/remediation'); fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'ledger-validation.json'), JSON.stringify(result, null, 2) + '\n');
 console.log(JSON.stringify(result));

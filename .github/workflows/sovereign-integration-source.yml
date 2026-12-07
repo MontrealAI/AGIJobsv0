@@ -1,0 +1,305 @@
+name: SOVEREIGN integration source and installed Work Orders 1.2.0
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+env:
+  SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+  JOBS_SOVEREIGN_MANIFEST_SHA256: d630f20034c846ff1572041e8f55fd54e4b3290109a625c3c3568f166806b5f1
+  ORIGINAL: f62363af2a3ebd1cb8ec0f46f728e6a4ea7cb122
+  ORIGINAL_MANIFEST: a166778496d86ac6cabf6f677d94dc7780a5b67fe3bd49d8644d9d16bfbfa50d
+  ORIGINAL_ARCHIVE: 985136bc296c03269e2ae77d8fb064ae0e1f61df9203ca6f7228e75d828d339e
+  PREDECESSOR: fdfd2da848024013941c4fee9f602a84b0a7499a
+  PREDECESSOR_MANIFEST: f46c02da59cf629dcbaabfe4c00425baf426931e975c7777daf65e507be5fc96
+  PREDECESSOR_ARCHIVE: e87905a922a98ee358721375b5af63d17f88ee19f05960e6319db41661bc147d
+  PACKAGE: AGIJobs-SOVEREIGN-Work-Orders-1.2.0.zip
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    outputs:
+      archive_sha256: ${{ steps.build.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate qualification code before execution and verify the entire checkout
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          from hashlib import sha256
+          import json, os
+          from pathlib import Path
+          def check(condition, message):
+              if not condition: raise ValueError(message)
+          with Path('config/sovereign-integration-source-v1.json').open('rb') as f:
+              raw = f.read(2_000_001)
+          check(len(raw) <= 2_000_000 and sha256(raw).hexdigest() == os.environ['JOBS_SOVEREIGN_MANIFEST_SHA256'], 'Incorrect integration manifest')
+          selection = json.loads(raw)['changes']
+          for path in ('scripts/release/sovereign-integration-source.py', 'scripts/release/sovereign-integration-package.py'):
+              with Path(path).open('rb') as f: candidate = f.read(2_000_001)
+              check(len(candidate) <= 2_000_000 and selection[path]['workflowPin'] is False and
+                    sha256(candidate).hexdigest() == selection[path]['sha256'], 'Incorrect qualification code: ' + path)
+          PY
+          mkdir "$RUNNER_TEMP/current-products"
+          python3 -I scripts/release/sovereign-integration-source.py --source "$SOURCE" \
+            --manifest-sha256 "$JOBS_SOVEREIGN_MANIFEST_SHA256" --mode installed > "$RUNNER_TEMP/current-products/source.json"
+      - name: Require rejection of unreviewed, staged and modified source
+        run: |
+          set -euo pipefail
+          checker=(python3 -I scripts/release/sovereign-integration-source.py --source "$SOURCE" --manifest-sha256 "$JOBS_SOVEREIGN_MANIFEST_SHA256")
+          extra=.qualification-unexpected-input
+          test ! -e "$extra"
+          printf 'unreviewed\n' > "$extra"
+          if "${checker[@]}" --mode installed >"$RUNNER_TEMP/denied" 2>&1; then exit 1; fi
+          grep -E 'Unexpected path|Unreviewed' "$RUNNER_TEMP/denied"
+          "${checker[@]}" --mode tracked >/dev/null
+          git add -- "$extra"
+          if "${checker[@]}" --mode tracked >"$RUNNER_TEMP/denied" 2>&1; then exit 1; fi
+          grep -F 'Git index differs' "$RUNNER_TEMP/denied"
+          git restore --staged -- "$extra"
+          rm -- "$extra"
+          printf '\n' >> LICENSE
+          if "${checker[@]}" --mode tracked >"$RUNNER_TEMP/denied" 2>&1; then exit 1; fi
+          grep -F 'Tracked working bytes or mode differ' "$RUNNER_TEMP/denied"
+          git restore -- LICENSE
+      - name: Rebuild original editions and the current installed distribution
+        id: build
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/current-products"
+          old="$RUNNER_TEMP/work-orders-1.0"
+          prev="$RUNNER_TEMP/work-orders-1.1"
+          git worktree add --no-checkout --detach "$old" "$ORIGINAL"
+          git -C "$old" checkout HEAD -- scripts/release/sovereign-work-order-profile.py
+          git worktree add --no-checkout --detach "$prev" "$PREDECESSOR"
+          git -C "$prev" checkout HEAD -- scripts/release/sovereign-work-order-successor.py
+          original=(python3 -I "$old/scripts/release/sovereign-work-order-profile.py" --source "$ORIGINAL" --manifest-sha256 "$ORIGINAL_MANIFEST")
+          predecessor=(python3 -I "$prev/scripts/release/sovereign-work-order-successor.py" --source "$PREDECESSOR" --manifest-sha256 "$PREDECESSOR_MANIFEST" --historical-archive "$out/AGIJobs-SOVEREIGN-Work-Orders-1.0.0.zip")
+          "${original[@]}" build "$out/AGIJobs-SOVEREIGN-Work-Orders-1.0.0.zip"
+          "${original[@]}" verify "$out/AGIJobs-SOVEREIGN-Work-Orders-1.0.0.zip" --archive-sha256 "$ORIGINAL_ARCHIVE"
+          "${predecessor[@]}" build "$out/AGIJobs-SOVEREIGN-Work-Orders-1.1.0.zip"
+          "${predecessor[@]}" verify "$out/AGIJobs-SOVEREIGN-Work-Orders-1.1.0.zip" --archive-sha256 "$PREDECESSOR_ARCHIVE"
+          current=(python3 -I scripts/release/sovereign-integration-package.py --source "$SOURCE" --manifest-sha256 "$JOBS_SOVEREIGN_MANIFEST_SHA256" --predecessor "$out/AGIJobs-SOVEREIGN-Work-Orders-1.1.0.zip")
+          "${current[@]}" build "$out/$PACKAGE" > "$out/receipt.json"
+          "${current[@]}" build "$RUNNER_TEMP/rebuilt.zip"
+          cmp "$out/$PACKAGE" "$RUNNER_TEMP/rebuilt.zip"
+          pin=$(sha256sum "$out/$PACKAGE" | cut -d' ' -f1)
+          "${current[@]}" verify "$out/$PACKAGE" --archive-sha256 "$pin"
+          if "${current[@]}" verify "$out/$PACKAGE" --archive-sha256 "$PREDECESSOR_ARCHIVE" > "$RUNNER_TEMP/substituted" 2>&1; then exit 1; fi
+          grep -F 'Package differs' "$RUNNER_TEMP/substituted"
+          echo "sha256=$pin" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: sovereign-integration-work-orders-1.2.0
+          path: ${{ runner.temp }}/current-products/
+          if-no-files-found: error
+  installed:
+    runs-on: ubuntu-24.04
+    needs: qualify
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.23.3', '24.22.3']
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: sovereign-integration-work-orders-1.2.0
+          path: ${{ runner.temp }}/products
+      - name: Install the three authenticated distributions and run their shipped compiler tests
+        env:
+          PIN: ${{ needs.qualify.outputs.archive_sha256 }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/products"
+          printf '%s  %s\n' "$ORIGINAL_ARCHIVE" AGIJobs-SOVEREIGN-Work-Orders-1.0.0.zip "$PREDECESSOR_ARCHIVE" AGIJobs-SOVEREIGN-Work-Orders-1.1.0.zip "$PIN" "$PACKAGE" | sha256sum -c -
+          for file in *.zip; do
+            python3 -m zipfile -e "$file" "$RUNNER_TEMP/installed/$file"
+            (cd "$RUNNER_TEMP/installed/$file" && node --test packages/successor-core/test/sovereign-work-order.test.mjs)
+          done
+  native-catalog:
+    name: Native catalog settlement and successor replay on RC.12 TEST
+    needs: [qualify, installed]
+    runs-on: ubuntu-24.04
+    container: python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      ARCHIVE_SHA256: ${{ needs.qualify.outputs.archive_sha256 }}
+      ALPHA_SOURCE: 1e1119a5d5ebfe31dda76c70d5d3310e8d6800dc
+      FLEET_SOURCE: ba4a94d40caa2fc0b498097fe7f0fe5ffbeb674b
+      MANAGER_SOURCE: bd57283213a352bcdd0108356afbb3752d2e78a5
+      FLYWHEEL_SOURCE: 48fe892346f933b6c86695ac05f2d694c92fa09d
+      RC12_SOURCE: 86b5dbd2a4f0d455a1c33411423fd4a91e31b2aa
+      RC12_WHEEL: cryptogenesis_omega-0.1.0-py3-none-any.whl
+      RC12_WHEEL_SHA256: 42e11f9d8785177619185d01a7aae1ece285920780accd10e08af76060533e39
+    steps:
+      - name: Provision the frozen foundation qualification runtime
+        run: |
+          set -eu
+          apt-get update -qq
+          apt-get install -y --no-install-recommends git ca-certificates curl libseccomp2 libsodium23 openssl
+          openssl list -signature-algorithms > "$RUNNER_TEMP/available-algorithms"
+          grep -iF ML-DSA-65 "$RUNNER_TEMP/available-algorithms"
+          grep -iF SLH-DSA-SHA2-128f "$RUNNER_TEMP/available-algorithms"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: MontrealAI/AGI-Alpha-Agent-v0
+          ref: ${{ env.ALPHA_SOURCE }}
+          path: alpha
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: MontrealAI/AGI-Fleet-Linux
+          ref: ${{ env.FLEET_SOURCE }}
+          path: fleet
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: MontrealAI/AGIJobManager
+          ref: ${{ env.MANAGER_SOURCE }}
+          path: manager
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: MontrealAI/AGI-Alpha-Invention-Flywheel-Lab
+          ref: ${{ env.FLYWHEEL_SOURCE }}
+          path: flywheel
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: sovereign-integration-work-orders-1.2.0
+          path: ${{ runner.temp }}/products
+      - name: Install the selected sources, same-run Jobs package and released wallet
+        run: |
+          set -eu
+          verify_checkout() {
+            dir="$GITHUB_WORKSPACE/$1"
+            test "$(git -c safe.directory="$dir" -C "$dir" rev-parse HEAD)" = "$2"
+            test -z "$(git -c safe.directory="$dir" -C "$dir" status --porcelain)"
+          }
+          verify_checkout alpha "$ALPHA_SOURCE"
+          verify_checkout fleet "$FLEET_SOURCE"
+          verify_checkout manager "$MANAGER_SOURCE"
+          verify_checkout flywheel "$FLYWHEEL_SOURCE"
+          cd "$RUNNER_TEMP/products"
+          printf '%s  %s\n' "$ARCHIVE_SHA256" "$PACKAGE" | sha256sum --check --strict -
+          python -I -m zipfile -e "$PACKAGE" "$RUNNER_TEMP/installed-jobs"
+          python -I - <<'PY'
+          import json, os
+          from pathlib import Path
+          base = Path(os.environ["RUNNER_TEMP"])
+          installed = json.loads((base / "installed-jobs/SOURCE.json").read_bytes())
+          receipt = json.loads((base / "products/receipt.json").read_bytes())
+          source = json.loads((base / "products/source.json").read_bytes())
+          if (installed != {k: v for k, v in receipt.items() if k not in ("archive_bytes", "archive_sha256")}
+                  or installed["version"] != "1.2.0" or installed["authority"] != "none"
+                  or receipt["archive_sha256"] != os.environ["ARCHIVE_SHA256"]
+                  or installed["source"] != source["sourceCommit"] or installed["source"] != os.environ["SOURCE"]
+                  or installed["tree"] != source["sourceTree"] or source["gitAndIndexVerified"] is not True
+                  or installed["manifest_sha256"] != source["manifestSha256"]
+                  or installed["manifest_sha256"] != os.environ["JOBS_SOVEREIGN_MANIFEST_SHA256"]):
+              raise ValueError("Installed Work Orders and full-source qualification receipts disagree")
+          PY
+          npm ci --prefix "$GITHUB_WORKSPACE/fleet/fleet" --omit=dev --ignore-scripts --no-audit --no-fund
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-redir '=https' \
+            "https://github.com/MontrealAI/CRYPTOGENESIS/releases/download/sovereign-testnet-v0.1.0-rc.12/$RC12_WHEEL" -o "$RC12_WHEEL"
+          printf '%s  %s\n' "$RC12_WHEEL_SHA256" "$RC12_WHEEL" | sha256sum --check --strict -
+          python -m venv "$RUNNER_TEMP/catalog-venv"
+          py="$RUNNER_TEMP/catalog-venv/bin/python"
+          printf '%s\n' 'wasmtime==51.0.0 --hash=sha256:cb4a48bae3de3c0ca99a67e05debbe4bfe48bea7f25ac71ee42fb3fd681ef93c' > wasmtime.lock
+          "$py" -m pip install --disable-pip-version-check --no-deps --only-binary=:all: --require-hashes -r wasmtime.lock
+          "$py" -m pip install --disable-pip-version-check --no-index --no-deps "./$RC12_WHEEL"
+          "$py" -m pip check
+      - name: Run the authenticated Manager and Flywheel fixtures with the installed Work Orders
+        run: |
+          set -eu
+          umask 077
+          py="$RUNNER_TEMP/catalog-venv/bin/python"
+          mkdir "$RUNNER_TEMP/catalog-public"
+          (cd "$GITHUB_WORKSPACE/manager" && "$py" -B scripts/integrations/qualify_sovereign_work.py \
+            --alpha "$GITHUB_WORKSPACE/alpha" --jobs "$RUNNER_TEMP/installed-jobs" --fleet "$GITHUB_WORKSPACE/fleet") \
+            > "$RUNNER_TEMP/catalog-public/manager-replay-report.json"
+          (cd "$GITHUB_WORKSPACE/flywheel/products/alpha-genesis-harness" && "$py" -B scripts/qualify_sovereign_ecosystem.py \
+            --alpha "$GITHUB_WORKSPACE/alpha" --jobs "$RUNNER_TEMP/installed-jobs" --fleet "$GITHUB_WORKSPACE/fleet" \
+            --manager "$GITHUB_WORKSPACE/manager" --output "$RUNNER_TEMP/catalog-public/flywheel") \
+            > "$RUNNER_TEMP/flywheel-stdout.json"
+      - name: Independently replay the public certificates and bind evidence to this run
+        run: |
+          set -eu
+          "$RUNNER_TEMP/catalog-venv/bin/python" -I - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from qualification.frontier_capture_campaign import campaign_history
+          from sovereign_compute.frontier_capture import ROUTE, BOUND_ROUTE
+          base = Path(os.environ["RUNNER_TEMP"])
+          out = base / "catalog-public"
+          flywheel = out / "flywheel"
+          seals = [f"flywheel/history/seals/{height:08d}.json" for height in range(1, 23)]
+          public = {"manager-replay-report.json", "flywheel/history/genesis.json", "flywheel/replay-report.json", *seals}
+          entries = list(out.rglob("*"))
+          if any(p.is_symlink() or not (p.is_file() or p.is_dir()) for p in entries) or public != {
+                  p.relative_to(out).as_posix() for p in entries if p.is_file()}:
+              raise ValueError("Unexpected files in the public replay evidence")
+          manager = json.loads((out / "manager-replay-report.json").read_bytes())
+          results = manager["results"]
+          expected = [(ROUTE, "settled", 5, 11, None), (BOUND_ROUTE, "settled", 5, 11, None),
+                      (BOUND_ROUTE, "refunded", 2, None, 11)]
+          if [(r["route"], r["result"], r["blocks"], r.get("paid"), r.get("refund")) for r in results] != expected:
+              raise ValueError("Manager certificates or TEST settlement/refund differ from the fixture")
+          record = json.loads((flywheel / "replay-report.json").read_bytes())
+          if (record != json.loads((base / "flywheel-stdout.json").read_bytes())
+                  or record["rc12_source"] != os.environ["RC12_SOURCE"] or record["head"]["height"] != len(seals)
+                  or len(record["successors"]) != 2 or record["native_supply"]["job_escrow"] != "0"
+                  or any((s["paid_test_units"], s["sale_test_units"], s["escrow_test_units"]) != (3200, 12000, 0)
+                         for s in record["successors"])):
+              raise ValueError("Flywheel certificates, successor receipts or TEST escrow differ from the fixture")
+          history = campaign_history(flywheel / "history", record["head"])
+          history.close()
+          build = json.loads((base / "installed-jobs/SOURCE.json").read_bytes())
+          sources = {key: os.environ[key.upper() + "_SOURCE"] for key in ("alpha", "fleet", "flywheel", "manager")}
+          sources.update(jobs=build["source"], foundation=os.environ["RC12_SOURCE"])
+          summary = {"schema": "sovereign-jobs-native-catalog-evidence-v1", "github_repository": os.environ["GITHUB_REPOSITORY"],
+                     "github_run_id": os.environ["GITHUB_RUN_ID"], "github_run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                     "sources": sources, "jobs_tree": build["tree"], "integration_manifest_sha256": build["manifest_sha256"],
+                     "jobs_archive_sha256": os.environ["ARCHIVE_SHA256"], "rc12_wallet_wheel_sha256": os.environ["RC12_WHEEL_SHA256"],
+                     "manager_scope": manager["scope"], "manager_certified_blocks_across_three_histories": sum(r["blocks"] for r in results),
+                     "flywheel_scope": record["scope"], "flywheel_public_history_height": record["head"]["height"],
+                     "compounding_result": record["compounding"], "release_authority": "none",
+                     "files_sha256": {p: hashlib.sha256((out / p).read_bytes()).hexdigest() for p in sorted(public)}}
+          (out / "native-catalog-evidence.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: sovereign-native-catalog-test-evidence
+          path: ${{ runner.temp }}/catalog-public/
+          if-no-files-found: error
+  attest:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [qualify, installed, native-catalog]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: sovereign-integration-work-orders-1.2.0
+          path: ${{ runner.temp }}/products
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/products/AGIJobs-SOVEREIGN-Work-Orders-1.2.0.zip

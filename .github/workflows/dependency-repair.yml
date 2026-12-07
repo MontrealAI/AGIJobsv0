@@ -21,6 +21,9 @@ on:
 permissions:
   contents: read
 
+env:
+  JOBS_SOVEREIGN_MANIFEST_SHA256: d630f20034c846ff1572041e8f55fd54e4b3290109a625c3c3568f166806b5f1
+
 concurrency:
   group: dependency-repair-${{ github.event.pull_request.number }}
   cancel-in-progress: true

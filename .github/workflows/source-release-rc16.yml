@@ -84,6 +84,9 @@ on:
 permissions:
   contents: read
 
+env:
+  JOBS_SOVEREIGN_MANIFEST_SHA256: d630f20034c846ff1572041e8f55fd54e4b3290109a625c3c3568f166806b5f1
+
 concurrency:
   group: source-release-rc16-${{ github.ref }}
   cancel-in-progress: false
@@ -94,14 +97,27 @@ jobs:
     timeout-minutes: 10
     outputs:
       selected: ${{ steps.release-version.outputs.selected }}
+    defaults:
+      run:
+        working-directory: edition
     steps:
-      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+      - name: Read the applicability of the exact event source
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
         with:
+          path: candidate
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the complete source owned by the original edition
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          path: edition
+          ref: ${{ hashFiles('candidate/config/sovereign-integration-source-v1.json') != '' && '4e51d6aee7b901e42115d44380a15caacb44e940' || github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version-file: '.nvmrc'
+          node-version-file: 'edition/.nvmrc'
       - name: Select exact rc.17 or Discovery rc.18 applicability
         id: release-version
         run: node scripts/release/discovery-installed-release-dispatch.cjs
@@ -206,3 +222,57 @@ jobs:
           overwrite: true
       - name: Publish only after complete semantic producer and remote-asset verification
         run: node scripts/release/publish-source-release-rc16.cjs
+
+  integration:
+    name: Verify current SOVEREIGN integration release controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: '.nvmrc'
+      - name: Authenticate the current source and exercise its installed release semantics
+        if: hashFiles('config/sovereign-integration-source-v1.json') != ''
+        env:
+          SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          from hashlib import sha256
+          import json
+          import os
+          from pathlib import Path
+          root = Path.cwd()
+          manifest = root / 'config/sovereign-integration-source-v1.json'
+          raw = manifest.read_bytes()
+          if manifest.resolve() != manifest or sha256(raw).hexdigest() != os.environ['JOBS_SOVEREIGN_MANIFEST_SHA256']:
+              raise ValueError('The selected source manifest differs from its external digest')
+          changes = json.loads(raw)['changes']
+          for name in ('scripts/release/sovereign-integration-source.py', 'scripts/release/sovereign-discovery-installed-package.py'):
+              path = root / name
+              if not path.is_file() or path.resolve() != path or sha256(path.read_bytes()).hexdigest() != changes[name]['sha256']:
+                  raise ValueError('Source bootstrap differs from the selected manifest: ' + name)
+          PY
+          python3 -I scripts/release/sovereign-integration-source.py --source "$SOURCE" \
+            --manifest-sha256 "$JOBS_SOVEREIGN_MANIFEST_SHA256" --mode installed > "$RUNNER_TEMP/current-source.json"
+          mkdir "$RUNNER_TEMP/current-release"
+          python3 -IB scripts/release/test-sovereign-discovery-installed-package.py > "$RUNNER_TEMP/current-release/producer-tests.log" 2>&1
+          cp "$RUNNER_TEMP/current-source.json" "$RUNNER_TEMP/current-release/source.json"
+          node --test scripts/release/discovery-installed-release.test.cjs \
+            integrations/alpha-agent/discovery-installed-module-graph.test.mjs \
+            integrations/alpha-agent/discovery-installed-native.test.mjs \
+            integrations/alpha-agent/discovery-installed-runtime.test.mjs \
+            scripts/release/capture-discovery-browser-input.test.cjs > "$RUNNER_TEMP/current-release/runtime.tap"
+          python3 -IB scripts/release/test-discovery-installed-archive.py > "$RUNNER_TEMP/current-release/archive.log" 2>&1
+      - name: Retain current source, archive and runtime evidence
+        if: ${{ !cancelled() && hashFiles('config/sovereign-integration-source-v1.json') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: current-sovereign-release-controls-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/current-release/
+          if-no-files-found: error

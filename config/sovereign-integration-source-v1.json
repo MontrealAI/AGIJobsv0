@@ -1,0 +1,178 @@
+{
+  "schema": "jobs-sovereign-integration-v1",
+  "base": "fdfd2da848024013941c4fee9f602a84b0a7499a",
+  "baseTree": "5860b783f9cf914c5b103a717c7a832375f1abf7",
+  "changes": {
+    ".github/codeql/sovereign-work-order-successor.yml": {
+      "before": {
+        "blob": "6454750a4fd148225d2712305973429c1fb2a91d",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "861be958e366286a45337bb4f4bca270f2257bdd667ec8bc28c1e53bf12f2008",
+      "workflowPin": false
+    },
+    ".github/workflows/dependency-repair.yml": {
+      "before": {
+        "blob": "355c69c29d67a069e62f42d4d3a50ac3226bd2e6",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "071b81d17cd39163b39200ebe01eb05983e0fe24ee015005937bce787253bc76",
+      "workflowPin": true
+    },
+    ".github/workflows/discovery-installed-python-analysis.yml": {
+      "before": {
+        "blob": "1003f946fcb93e3659fd5e140ac51cb754fa268a",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "f35ac844163752460ff190f8481e840ac0c8f68803ac406a7ef4b4c729d56e8b",
+      "workflowPin": true
+    },
+    ".github/workflows/discovery-installed-release.yml": {
+      "before": {
+        "blob": "4952c419e7d5cf43e6d3e7a4e6c73b4dead13bbc",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "163ac44264b4e2c38648a058362f6683adb23a1aabe786ce033c6126fc9f5c37",
+      "workflowPin": true
+    },
+    ".github/workflows/discovery-lab-receiver.yml": {
+      "before": {
+        "blob": "788ddde97cbe8909aa5d475424a8907bfec63b57",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "f2182b250298a90172eb6a4e66348462a96a5ba6adfe9d64c4b9894973e00255",
+      "workflowPin": true
+    },
+    ".github/workflows/security-remediation.yml": {
+      "before": {
+        "blob": "9ca686792487a564837e2ac531ba6bf5ed6f2b3a",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "2b521b871078d5e8a1d434e1327d1856f3b3802ba933014eae39c7fb829be851",
+      "workflowPin": true
+    },
+    ".github/workflows/source-release-rc16.yml": {
+      "before": {
+        "blob": "9e04f4fcf0f5632999117b941b94cbdba096a97a",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "67d4b6f3f460fa7d20799bd3d7c8bbb65acdbc7ed56c27f6090f71bf9144d606",
+      "workflowPin": true
+    },
+    ".github/workflows/sovereign-integration-source.yml": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "b816812fa667361ca4f7b25e991e4de9872d47161a29611ccc672c6a7ba27e96",
+      "workflowPin": true
+    },
+    ".github/workflows/sovereign-work-order-successor-scan.yml": {
+      "before": {
+        "blob": "e4ca75e0bb7f96d54ba10bbae3a55f87514da8ee",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "ce4ffb8644b78bac37d8e3585d3e67fc2846a6006431bebebe10606aefd9d286",
+      "workflowPin": false
+    },
+    ".github/workflows/sovereign-work-order-successor.yml": {
+      "before": {
+        "blob": "f039cd6438b44d2621739974100cfe3c35446475",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "cda5cc258cd4f2a09e19e814afe298972b25571e3848e1411a1c285c52194f43",
+      "workflowPin": false
+    },
+    ".github/workflows/sovereign-work-orders.yml": {
+      "before": {
+        "blob": "c0900fb7e86a91d9e4adbef998c2387eaf252e45",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "da44e3a06e9fbceb030e1f5c149b7428d06274209cfb78052ea12ae663eeaefe",
+      "workflowPin": false
+    },
+    "docs/sovereign-integration/README.fr.md": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "509365ce26a2858be33ca17ba0ad72f7380fa78443dc7806cd08150da3e80b26",
+      "workflowPin": false
+    },
+    "docs/sovereign-integration/README.md": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "db06dce385e9019b423e1b73c0cd3c6e1809879cbcb5166f92d36dc3632043be",
+      "workflowPin": false
+    },
+    "scripts/release/sovereign-discovery-installed-package.py": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "49d59dcbe457ee86f112bd8e3508716758bf1db5a38a097891ed477af292a2b5",
+      "workflowPin": false
+    },
+    "scripts/release/sovereign-integration-package.py": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "95cd9bed70516f93c28ebe278693e723419abf7e1e7b6d19d25a47e506f8254f",
+      "workflowPin": false
+    },
+    "scripts/release/sovereign-integration-source.py": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "932d29c7f78f8b3daad6945bd3c12ca1d567de7887665ce4794740fa40485786",
+      "workflowPin": false
+    },
+    "scripts/release/test-sovereign-discovery-installed-package.py": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "622e1ddd1d19418f31a6e6497223ca575cdfdb3ef5e07308da490005d0c86aef",
+      "workflowPin": false
+    },
+    "scripts/security/check-dependency-preservation.cjs": {
+      "before": {
+        "blob": "3ad9c2b4d14aa09cfc655d106b054a571d3263ee",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "115cbf9144ea4b6670fdc7ca6ab709432acabd0d5c2f50083b88c97878e37ece",
+      "workflowPin": false
+    },
+    "tools/security/discovery-installed-ledger-prefix.mjs": {
+      "before": {
+        "blob": "d827c2c91eab119565c338491d097ac19211e5b7",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "5138446cb17ab9f5abf311bc94bb2291043a59de63d6410750b31c6d307122c5",
+      "workflowPin": false
+    },
+    "tools/security/sovereign-integration-protected-scope.cjs": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "c958f21274956e077fbc1ad47a609be3455d7d82ea667fc6904d84527755498c",
+      "workflowPin": false
+    },
+    "tools/security/sovereign-integration-protected-scope.test.cjs": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "eab27812bfeccb14092d9f3e563f0309a1576a180159c6a81bc8913a948f9476",
+      "workflowPin": false
+    },
+    "tools/security/validate-codeql-remediation.mjs": {
+      "before": {
+        "blob": "a86e2fef92fdc1090a5b4cfaa9dc5a25ad3c419a",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "0fc50c2723cf788f22e8be452287d9987d5ae332f32c7dbbb2d6e68d0578f1fe",
+      "workflowPin": false
+    }
+  }
+}

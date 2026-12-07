@@ -1,4 +1,4 @@
-name: Qualify combined SOVEREIGN TEST work orders 1.1.0
+name: Verify historical SOVEREIGN TEST work orders 1.1.0
 
 on:
   pull_request:
@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+  SOURCE: fdfd2da848024013941c4fee9f602a84b0a7499a
   MANIFEST: f46c02da59cf629dcbaabfe4c00425baf426931e975c7777daf65e507be5fc96
   ORIGINAL_SOURCE: f62363af2a3ebd1cb8ec0f46f728e6a4ea7cb122
   ORIGINAL_MANIFEST: a166778496d86ac6cabf6f677d94dc7780a5b67fe3bd49d8644d9d16bfbfa50d
@@ -135,7 +135,7 @@ jobs:
           done
 
   attest:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.sha == 'fdfd2da848024013941c4fee9f602a84b0a7499a'
     needs: [package, installed, historical-discovery]
     runs-on: ubuntu-24.04
     permissions:

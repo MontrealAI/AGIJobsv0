@@ -10,11 +10,41 @@ on:
 permissions:
   contents: read
 
+env:
+  JOBS_SOVEREIGN_MANIFEST_SHA256: d630f20034c846ff1572041e8f55fd54e4b3290109a625c3c3568f166806b5f1
+
 concurrency:
   group: security-regressions-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  historical-source:
+    name: Verify the original inherited ledger and dependency source on their frozen edition
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          ref: 4e51d6aee7b901e42115d44380a15caacb44e940
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: '.nvmrc'
+      - name: Validate the complete historical scope with its original programs
+        env:
+          DEPENDENCY_PRESERVATION_BASE_SHA: 4e51d6aee7b901e42115d44380a15caacb44e940
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$DEPENDENCY_PRESERVATION_BASE_SHA"
+          mkdir -p "$RUNNER_TEMP/previous-controls"
+          node tools/security/validate-codeql-remediation.mjs --require-closed > "$RUNNER_TEMP/previous-controls/original-ledger.json"
+          node scripts/security/check-dependency-preservation.cjs source > "$RUNNER_TEMP/previous-controls/original-dependency-source.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: preserved-security-and-dependency-controls-4e51d6a
+          path: ${{ runner.temp }}/previous-controls/
+          if-no-files-found: error
+
   regressions:
     name: Inherited security boundaries and browser regressions
     runs-on: ubuntu-24.04
@@ -27,6 +57,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Setup Node
@@ -67,6 +98,11 @@ jobs:
         run: |
           set -eo pipefail
           node test/security/browser-regressions.mjs 2>&1 | tee reports/security/remediation/browser-tests.log
+      - name: Reject absent, incomplete and substituted SOVEREIGN source selections
+        if: hashFiles('config/sovereign-integration-source-v1.json') != ''
+        env:
+          DEPENDENCY_PRESERVATION_BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+        run: node --test tools/security/sovereign-integration-protected-scope.test.cjs
       - name: Validate all-result ledger and protected records
         run: node tools/security/validate-codeql-remediation.mjs --require-closed
       - name: Retain source-bound qualification
