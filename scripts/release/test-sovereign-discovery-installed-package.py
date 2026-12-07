@@ -79,7 +79,7 @@ class CurrentDiscoverySource(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "differ from Git"):
             PACKAGE.capture_jobs(self.policy, receipt)
         name.write_bytes(b"inert fixture\n")
-        os.chmod(name, 0o755)
+        os.chmod(name, 0o700)
         with self.assertRaisesRegex(ValueError, "differ from Git"):
             PACKAGE.capture_jobs(self.policy, receipt)
 

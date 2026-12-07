@@ -6,7 +6,6 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
-import sys
 from zipfile import BadZipFile, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[2]

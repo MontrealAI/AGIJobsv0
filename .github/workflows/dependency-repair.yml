@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 env:
-  JOBS_SOVEREIGN_MANIFEST_SHA256: 5e4cc6c73fa943586c674a845e7b1dbcba9d1ff47347c38b0acf9f8856cfdf93
+  JOBS_SOVEREIGN_MANIFEST_SHA256: 7e8c5ee83c35dbf8966f73bf1d8708f36f5f6fd63c42f3d1e9f38f32cde41717
 
 concurrency:
   group: dependency-repair-${{ github.event.pull_request.number }}

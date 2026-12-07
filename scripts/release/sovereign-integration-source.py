@@ -8,7 +8,6 @@ from pathlib import Path
 import re
 import stat
 import subprocess
-import sys
 
 BASE = "fdfd2da848024013941c4fee9f602a84b0a7499a"
 BASE_TREE = "5860b783f9cf914c5b103a717c7a832375f1abf7"

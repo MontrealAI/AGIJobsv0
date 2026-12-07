@@ -120,19 +120,19 @@
     "scripts/release/sovereign-integration-package.py": {
       "before": null,
       "mode": "100644",
-      "sha256": "95cd9bed70516f93c28ebe278693e723419abf7e1e7b6d19d25a47e506f8254f",
+      "sha256": "c5b7d769490b51168db790c8966b1d8b7a52802f6fec1f178bc2ee54e27f514b",
       "workflowPin": false
     },
     "scripts/release/sovereign-integration-source.py": {
       "before": null,
       "mode": "100644",
-      "sha256": "932d29c7f78f8b3daad6945bd3c12ca1d567de7887665ce4794740fa40485786",
+      "sha256": "4de7d1c6d3de86ccf76ac24f4cd522a163f3d941bb03adc51171a37f49e01f7c",
       "workflowPin": false
     },
     "scripts/release/test-sovereign-discovery-installed-package.py": {
       "before": null,
       "mode": "100644",
-      "sha256": "622e1ddd1d19418f31a6e6497223ca575cdfdb3ef5e07308da490005d0c86aef",
+      "sha256": "770ae2f93901e874d72df4abb8056ac6e8e0e554e6a1f029b4683536ce5df7fa",
       "workflowPin": false
     },
     "scripts/security/check-dependency-preservation.cjs": {
