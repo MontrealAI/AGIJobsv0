@@ -1,0 +1,100 @@
+{
+  "schema": "agijobsv0/public-native-exact-transfer-verification/1",
+  "qualifiedApplication": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+  "generatingWorkflow": 47761784978,
+  "generatingJob": 146437689929,
+  "sourceArtifact": 16034732452,
+  "originalProducerEnvelopeSha256": "00b3a86add53dca8f979434aa31be560e3aecfff9385e1b54599a22716fbbf63",
+  "recoveryWorkflow": 47763141803,
+  "recoverySource": "af826672dbf4fa70d830ab05a1326bc51b671529",
+  "nativeArchiveGitBlob": "dd1e71b16a75e20bb8f2c5be843ace8690a26259",
+  "nativeArchiveSha256": "d9f58d8ddf9fe8ea1da119cb1be402c1908f2700d940c9a7bf50fcf1bcc6142e",
+  "nativeArchiveBytes": 8055291,
+  "allSectionsReadBack": true,
+  "sections": [
+    {
+      "part": 0,
+      "start": 0,
+      "end": 671277,
+      "sha256": "7843ed47a91a7b71d54690566855a3b0ed7fb734328ab9721ab28818f4f342ea",
+      "job": 146442093636
+    },
+    {
+      "part": 1,
+      "start": 671277,
+      "end": 1342554,
+      "sha256": "4fbef6e97ee1fc609c9c49afbdf80d992c810a84f34f21f72b39bcbf17fcd361",
+      "job": 146442093734
+    },
+    {
+      "part": 2,
+      "start": 1342554,
+      "end": 2013831,
+      "sha256": "1d9be603f54e263e97f34b524e1c5f2ec59cd0bb49e70e350079f3389af5862c",
+      "job": 146442093523
+    },
+    {
+      "part": 3,
+      "start": 2013831,
+      "end": 2685108,
+      "sha256": "7575ff758ba43305aa9b0678c288102ecfb523529730ccb401f70b6436736aef",
+      "job": 146442093343
+    },
+    {
+      "part": 4,
+      "start": 2685108,
+      "end": 3356385,
+      "sha256": "b9500a8fedbba92323efd79a8b498ff84e83076d495df3530afefe277f42a400",
+      "job": 146442093678
+    },
+    {
+      "part": 5,
+      "start": 3356385,
+      "end": 4027662,
+      "sha256": "8dc8b8489fd987e8b70973cb415df09a5bcf541c0e0253a64693d1ffa1531bde",
+      "job": 146442093730
+    },
+    {
+      "part": 6,
+      "start": 4027662,
+      "end": 4698939,
+      "sha256": "a9d9d8056d554f7ad04073134a94fa0c15b7a967e9d79a0cc10808e2cb530307",
+      "job": 146442093662
+    },
+    {
+      "part": 7,
+      "start": 4698939,
+      "end": 5370216,
+      "sha256": "10fdef5e39f53fa41f370dae49c1a3669b8430768bb32eafc993ab90accef7ca",
+      "job": 146442093629
+    },
+    {
+      "part": 8,
+      "start": 5370216,
+      "end": 6041493,
+      "sha256": "37d15d6ba84ac997990a0a498255e44e7016b62cf1159aa82f4157a864fe5cd8",
+      "job": 146442093559
+    },
+    {
+      "part": 9,
+      "start": 6041493,
+      "end": 6712770,
+      "sha256": "b8ed356cd7315cd8c6d0b28b0da91ebfe988bfba1506eda089e9f1388d31e725",
+      "job": 146442093755
+    },
+    {
+      "part": 10,
+      "start": 6712770,
+      "end": 7384047,
+      "sha256": "b42ef653deae9952919cdc88659b761acaf70e3ef6614b1d28631f32fe506999",
+      "job": 146442093625
+    },
+    {
+      "part": 11,
+      "start": 7384047,
+      "end": 8055291,
+      "sha256": "822ed1abd2f53c689efbea04c0ab452c626ea7ac9310ff30b5a7d15549dedbf2",
+      "job": 146442093619
+    }
+  ]
+}
