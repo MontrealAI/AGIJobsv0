@@ -1,0 +1,33 @@
+(node:257) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> phase-8-universal-value-dominance@0.1.0 postinstall
+> node scripts/patch-playwright-download.js
+
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/lib/server/registry/oopDownloadBrowserMain.js'
+    at Object.readFileSync (node:fs:440:20)
+    at patchPlaywrightDownloader (/tmp/jobs-app-runtime-rqktvidb/demo/Phase-8-Universal-Value-Dominance/scripts/patch-playwright-download.js:33:29)
+    at Object.<anonymous> (/tmp/jobs-app-runtime-rqktvidb/demo/Phase-8-Universal-Value-Dominance/scripts/patch-playwright-download.js:153:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/lib/server/registry/oopDownloadBrowserMain.js'
+}
+
+Node.js v22.23.3
+npm error code 1
+npm error path /tmp/jobs-app-runtime-rqktvidb/demo/Phase-8-Universal-Value-Dominance
+npm error command failed
+npm error command sh -c node scripts/patch-playwright-download.js
+npm error A complete log of this run can be found in: /tmp/jobs-8f20-tools/npm-cache/_logs/2026-12-07T06_28_22_036Z-debug-0.log

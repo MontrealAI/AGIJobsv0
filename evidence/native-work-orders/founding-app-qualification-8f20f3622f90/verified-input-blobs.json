@@ -1,0 +1,23 @@
+{
+  "apps/onebox/package-lock.json": "2a558272ccbe563465f4674190cb76876e50fecd",
+  "apps/validator-ui/package-lock.json": "08a9a9c6b35d8d833a5068499c72bc438e6a218f",
+  "apps/validator-ui/package.json": "c55226ca93fb1de7ab22cb101307fe8c5d4c738a",
+  "demo/Economic-Power-v0/package-lock.json": "fd6f39477d22d502330ab1384d10867e48110d1d",
+  "demo/Economic-Power-v0/package.json": "bab3ab6e321795ad0fe6cfac7af57ddc4978fe65",
+  "demo/Phase-8-Universal-Value-Dominance/package-lock.json": "7d0ee955d3a1be138431780126831bc222b03fd7",
+  "demo/Phase-8-Universal-Value-Dominance/package.json": "7dfbdb8557601937af376051560153ffbe21794c",
+  "demo/Validator-Constellation-v0/v2/package-lock.json": "3afe5d47369fe5969eb0663a4d227db52d03a3e9",
+  "demo/Validator-Constellation-v0/v2/package.json": "834049e9a6185b625becb103db1122985b72434d",
+  "demo/sovereign-constellation/app/package-lock.json": "b674a2681f0990694a0a96c236444e05b69a910b",
+  "demo/sovereign-constellation/app/package.json": "ab1c61127446f1f08a6a0f566b90f8bcfee0089e",
+  "demo/sovereign-constellation/server/package-lock.json": "abad38a65ea401a833001de7537c3f90a7e8ee85",
+  "demo/sovereign-constellation/server/package.json": "526d07e6366bb6e7fdc8349af4f64418c3311272",
+  "demo/sovereign-mesh/app/package-lock.json": "09068b539796628985bbee93893c6839cde15fe7",
+  "demo/sovereign-mesh/app/package.json": "0f528d53c4826a6ae5d6e2a3904a5e02834bb439",
+  "demo/sovereign-mesh/server/package-lock.json": "cbcaa58d0fee6b0cfbb562b037042df53a19ffab",
+  "demo/sovereign-mesh/server/package.json": "efb78ee9e569d7a30f65090fee10eb081a33ec67",
+  "packages/onebox-sdk/package-lock.json": "5e54206a2d04467ca21063469d209aae2ea25f28",
+  "packages/onebox-sdk/package.json": "03b9a639ce70d77103b7fed21c93fc57fac08e28",
+  "packages/orchestrator/package-lock.json": "f6728e30f7bda7e2d93835374397718a00ae0a9b",
+  "packages/orchestrator/package.json": "056320b8851b71e8af6c412399573b78315199a1"
+}

@@ -1,0 +1,28 @@
+(node:258) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> phase-8-universal-value-dominance@0.1.0 postinstall
+> node scripts/patch-playwright-download.js
+
+Playwright core was not found; skipping downloader patch. Error: Cannot find module 'playwright-core/package.json'
+Require stack:
+- /tmp/jobs-app-runtime-fion0vot/demo/Phase-8-Universal-Value-Dominance/scripts/patch-playwright-download.js
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at Function.resolve (node:internal/modules/helpers:157:19)
+    at patchPlaywrightDownloader (/tmp/jobs-app-runtime-fion0vot/demo/Phase-8-Universal-Value-Dominance/scripts/patch-playwright-download.js:19:15)
+    at Object.<anonymous> (/tmp/jobs-app-runtime-fion0vot/demo/Phase-8-Universal-Value-Dominance/scripts/patch-playwright-download.js:153:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/tmp/jobs-app-runtime-fion0vot/demo/Phase-8-Universal-Value-Dominance/scripts/patch-playwright-download.js'
+  ]
+}
+(node:271) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+added 14 packages in 1s

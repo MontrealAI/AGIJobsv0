@@ -1,0 +1,94 @@
+(node:156) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> economic-power-v0@0.1.0 test
+> node --test --import tsx test/*.test.ts
+
+(node:169) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:176) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:176) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:176) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:176) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: owner program catalog covers every operational surface
+ok 1 - owner program catalog covers every operational surface
+  ---
+  duration_ms: 23.578241
+  type: 'test'
+  ...
+# Subtest: renderProgram produces a non-empty operator briefing
+ok 2 - renderProgram produces a non-empty operator briefing
+  ---
+  duration_ms: 1.951869
+  type: 'test'
+  ...
+# Subtest: economic power simulation produces deterministic metrics
+not ok 3 - economic power simulation produces deterministic metrics
+  ---
+  duration_ms: 40.723477
+  type: 'test'
+  location: '/tmp/jobs-app-runtime-auwtxv_p/demo/Economic-Power-v0/test/economic_power_demo.test.ts:2:1188'
+  failureType: 'testCodeFailure'
+  error: |-
+    Deployment integrity classification should confirm immutable dominion
+    + actual - expected
+    
+    + 'fortified'
+    - 'immutable-dominion'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'immutable-dominion'
+  actual: 'fortified'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/jobs-app-runtime-auwtxv_p/demo/Economic-Power-v0/test/economic_power_demo.test.ts:182:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: mainnet dominion scenario preset saturates owner supremacy
+ok 4 - mainnet dominion scenario preset saturates owner supremacy
+  ---
+  duration_ms: 9.075062
+  type: 'test'
+  ...
+# Subtest: owner autopilot briefing surfaces guardrails and command cadence
+ok 5 - owner autopilot briefing surfaces guardrails and command cadence
+  ---
+  duration_ms: 5.891047
+  type: 'test'
+  ...
+# (node:177) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:177) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:177) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:177) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: owner program catalog covers every operational surface
+ok 6 - owner program catalog covers every operational surface
+  ---
+  duration_ms: 28.158606
+  type: 'test'
+  ...
+# Subtest: renderProgram produces a non-empty operator briefing
+ok 7 - renderProgram produces a non-empty operator briefing
+  ---
+  duration_ms: 2.206463
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 861.448515

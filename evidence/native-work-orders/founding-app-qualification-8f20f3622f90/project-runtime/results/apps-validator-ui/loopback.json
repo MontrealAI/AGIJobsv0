@@ -1,0 +1,1 @@
+{"nodeVersion":"v22.23.3","library":"ethers","libraryVersion":"6.17.0","resolvedWebSocketVersion":"8.23.1","connection":"127.0.0.1","rpcMethods":["eth_chainId","eth_blockNumber","eth_call"],"chainId":31337,"blockNumber":42,"validatedEthCallSelector":"0x3fa4f245","decodedContractReturn":"42","transactionCount":0}

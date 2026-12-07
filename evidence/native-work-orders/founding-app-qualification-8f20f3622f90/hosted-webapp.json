@@ -1,0 +1,16 @@
+{
+  "workflow": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320818",
+  "job": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47760320818/job/146433051267",
+  "sourceCommit": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+  "testedGithubMergeCommit": "5f8589941c783440c472a7e5c3353df5d60edd89",
+  "githubCompareStatus": "ahead",
+  "githubChangedFiles": [],
+  "selectedOriginalLines": [
+    "2026-12-07T06:02:46.9108497Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +5f8589941c783440c472a7e5c3353df5d60edd89:refs/remotes/pull/4039/merge",
+    "2026-12-07T06:02:51.6440287Z  * [new ref]           5f8589941c783440c472a7e5c3353df5d60edd89 -> pull/4039/merge",
+    "2026-12-07T06:02:52.0409135Z 5f8589941c783440c472a7e5c3353df5d60edd89",
+    "2026-12-07T06:04:49.1018105Z  Test Files  2 passed (2)",
+    "2026-12-07T06:04:49.1018800Z       Tests  6 passed (6)",
+    "2026-12-07T06:04:57.6977624Z  ✓ Generating static pages (4/4)"
+  ]
+}

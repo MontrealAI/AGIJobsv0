@@ -1,0 +1,18 @@
+{
+  "version": "0.1.0",
+  "name": "@agi/onebox",
+  "dependencies": {
+    "mermaid": {
+      "version": "10.9.8",
+      "resolved": "https://registry.npmjs.org/mermaid/-/mermaid-10.9.8.tgz",
+      "overridden": false,
+      "dependencies": {
+        "dompurify": {
+          "version": "3.5.0",
+          "resolved": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.0.tgz",
+          "overridden": false
+        }
+      }
+    }
+  }
+}

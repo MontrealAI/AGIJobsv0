@@ -1,0 +1,52 @@
+[
+  {
+    "lockfile": "apps/validator-ui/package-lock.json",
+    "manifestSha256": "a6892e46f3bbbf519e0b6761a4fe4eaee89f7f2ea4fd0383e26ce01e6935357a",
+    "lockfileSha256": "659c3a740ec9477a07d9374206d6a5aa2c7b98480cf5d82bfcacde5997b864b5"
+  },
+  {
+    "lockfile": "demo/Economic-Power-v0/package-lock.json",
+    "manifestSha256": "19323f7ea316bb33eaaf71867bf09c3f7c14ad4006ac6d7bae29aaae41101b29",
+    "lockfileSha256": "5e9ce34e8dac307d938ba2ad30b9c8860a0eec90e7032ebf60d7c64e237b6a5b"
+  },
+  {
+    "lockfile": "demo/Phase-8-Universal-Value-Dominance/package-lock.json",
+    "manifestSha256": "4f432036223825a17a87173e8692b13c1b0a5463c83541de38aa4a6b49def62f",
+    "lockfileSha256": "dc66955865cde66639d11aeaa90be0df8812906c3c431eae3fe610082f5256dc"
+  },
+  {
+    "lockfile": "demo/Validator-Constellation-v0/v2/package-lock.json",
+    "manifestSha256": "349ae43613d3203119f1f68c7f4c997ba0572e64cf33a9808f4a6987fe3eee41",
+    "lockfileSha256": "f6788813322bcec502b84d1dbd6939c2de27201849a5ecad8408230416a18323"
+  },
+  {
+    "lockfile": "demo/sovereign-constellation/app/package-lock.json",
+    "manifestSha256": "f87bb992cfc9b5a20915b6eb1656df41bd998e7d5c8cebda11793f5a45306d42",
+    "lockfileSha256": "8bc8c2d453a6618a4f1ba93cedbb603297dd5befbc416461a3b6f933073b9cae"
+  },
+  {
+    "lockfile": "demo/sovereign-constellation/server/package-lock.json",
+    "manifestSha256": "20a7cd72e964b485f1a8286e084df04d2023411d10031ac77a20a679d105698f",
+    "lockfileSha256": "c00ac99a0a3ecd044e03be8804e9b577d0c4bf923a9efc0378460b7c127a64f0"
+  },
+  {
+    "lockfile": "demo/sovereign-mesh/app/package-lock.json",
+    "manifestSha256": "dd65a9196c4e338888639fc70d87ca8f975f558c0449df155fbf9ceb3ec652ef",
+    "lockfileSha256": "44b1dbb8ea9d8f5ad4b1776326756783a302d560ae8695223efed43ea1fdc932"
+  },
+  {
+    "lockfile": "demo/sovereign-mesh/server/package-lock.json",
+    "manifestSha256": "1d17d8910e60190635cf3d76514e2ac3dc90c5934e9c899027d00dc700c258f0",
+    "lockfileSha256": "168bb992df792b4877ac6e9ad1f7634dc3bab01aaaacc7271dbd5d3535bd9c75"
+  },
+  {
+    "lockfile": "packages/onebox-sdk/package-lock.json",
+    "manifestSha256": "0313cf6fbc3b16cb4d38396097fcef392a58fa126b1e9729a2c3bff485f213c6",
+    "lockfileSha256": "62e3f4e2d65bceb6aa8e42674dcbc7b3a2491eb8b20b9fec383fdfbfeb2401a4"
+  },
+  {
+    "lockfile": "packages/orchestrator/package-lock.json",
+    "manifestSha256": "966fc530315458ff956a1352233e09a25c7c39843f039ad003b447a51bc5d855",
+    "lockfileSha256": "756c7947748162401feadea06f326c6edd56faa7d0ae5e564a45cfadd5591511"
+  }
+]

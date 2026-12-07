@@ -1,0 +1,80 @@
+{
+  "sourceCommit": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+  "installations": 10,
+  "clients": {
+    "ethers": 9,
+    "viem": 1
+  },
+  "projects": [
+    {
+      "project": "apps/validator-ui",
+      "client": "ethers",
+      "version": "6.17.0",
+      "originalTests": null,
+      "receiptSha256": "290ea95d66deddf4f7b870e95ac99f535e4fcc243d179bebcd9ee680a1676252"
+    },
+    {
+      "project": "demo/Economic-Power-v0",
+      "client": "ethers",
+      "version": "6.17.0",
+      "originalTests": "# pass 7",
+      "receiptSha256": "fa97a869599167b7c2c3316f83777235de86b7a42ba84b7755b29f6a55091731"
+    },
+    {
+      "project": "demo/Phase-8-Universal-Value-Dominance",
+      "client": "ethers",
+      "version": "6.17.0",
+      "originalTests": null,
+      "receiptSha256": "535f9cb94f4411696f2395433e5ec16b091e688d2031c7698d6709fe255ab1c3"
+    },
+    {
+      "project": "demo/Validator-Constellation-v0/v2",
+      "client": "viem",
+      "version": "2.57.2",
+      "originalTests": "17 passed",
+      "receiptSha256": "9fc7e32ee115ebd38078135f131874296d1c79496a6243adcfcd0198b51c5e8b"
+    },
+    {
+      "project": "demo/sovereign-constellation/app",
+      "client": "ethers",
+      "version": "6.17.0",
+      "originalTests": null,
+      "receiptSha256": "59effea2584670ac2366e89589f3a1934db509559366357d3ccfc57280607993"
+    },
+    {
+      "project": "demo/sovereign-constellation/server",
+      "client": "ethers",
+      "version": "6.17.0",
+      "originalTests": null,
+      "receiptSha256": "a87446efb0160a86f55527f486ea9ce4a65e195226b345c2983539af1f745761"
+    },
+    {
+      "project": "demo/sovereign-mesh/app",
+      "client": "ethers",
+      "version": "6.17.0",
+      "originalTests": null,
+      "receiptSha256": "a5b9f7f512702d15c24101ed8c4625549445f8ec7d37548a6fdcbd06f56a946b"
+    },
+    {
+      "project": "demo/sovereign-mesh/server",
+      "client": "ethers",
+      "version": "6.17.0",
+      "originalTests": null,
+      "receiptSha256": "8ebf9a9ca955562ddf1f7d2eb14bb794f17128866118fde6fcb592d2829910e9"
+    },
+    {
+      "project": "packages/onebox-sdk",
+      "client": "ethers",
+      "version": "6.17.0",
+      "originalTests": null,
+      "receiptSha256": "fb87fab796232a19e5f96afd0cfa194a0346dfc38cc308bf6259e2a1c09ddab8"
+    },
+    {
+      "project": "packages/orchestrator",
+      "client": "ethers",
+      "version": "6.17.0",
+      "originalTests": null,
+      "receiptSha256": "d7d1ff6c64dda14a5ceea35d9abca7d2df24c12d2d0dadf810b6f2bb4f5f3c4e"
+    }
+  ]
+}

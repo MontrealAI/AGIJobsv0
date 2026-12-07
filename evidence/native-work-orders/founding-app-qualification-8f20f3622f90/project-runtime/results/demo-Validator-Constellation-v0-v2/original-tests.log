@@ -1,0 +1,26 @@
+(node:57) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:65) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:65) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+
+ RUN  v3.2.7 /tmp/jobs-app-runtime-jqnknml0/demo/Validator-Constellation-v0/v2
+
+(node:65) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:65) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+ ✓ tests/orchestrator.test.ts (2 tests) 10ms
+ ✓ tests/ens.test.ts (6 tests) 2ms
+ ✓ tests/commit-reveal.test.ts (3 tests) 2ms
+ ✓ tests/sentinel.test.ts (2 tests) 1ms
+ ✓ tests/zk-batcher.test.ts (2 tests) 1ms
+ ✓ tests/vrf.test.ts (2 tests) 1ms
+
+ Test Files  6 passed (6)
+      Tests  17 passed (17)
+   Start at  01:29:36
+   Duration  519ms (transform 116ms, setup 0ms, collect 288ms, tests 17ms, environment 0ms, prepare 78ms)
+
+(node:65) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:65) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.

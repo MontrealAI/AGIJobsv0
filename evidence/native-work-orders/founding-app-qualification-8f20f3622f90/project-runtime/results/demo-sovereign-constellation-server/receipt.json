@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+  "project": "demo/sovereign-constellation/server",
+  "npmVersion": "10.8.2",
+  "manifestSha256": "20a7cd72e964b485f1a8286e084df04d2023411d10031ac77a20a679d105698f",
+  "lockSha256": "c00ac99a0a3ecd044e03be8804e9b577d0c4bf923a9efc0378460b7c127a64f0",
+  "install": {
+    "command": [
+      "npm",
+      "ci",
+      "--no-audit",
+      "--no-fund",
+      "--prefer-offline",
+      "--omit=dev"
+    ],
+    "exitCode": 0
+  },
+  "runtime": {
+    "nodeVersion": "v22.23.3",
+    "library": "ethers",
+    "libraryVersion": "6.17.0",
+    "resolvedWebSocketVersion": "8.23.1",
+    "connection": "127.0.0.1",
+    "rpcMethods": [
+      "eth_chainId",
+      "eth_blockNumber",
+      "eth_call"
+    ],
+    "chainId": 31337,
+    "blockNumber": 42,
+    "validatedEthCallSelector": "0x3fa4f245",
+    "decodedContractReturn": "42",
+    "transactionCount": 0
+  },
+  "originalProjectTests": null
+}

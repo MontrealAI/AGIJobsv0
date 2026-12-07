@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+  "project": "apps/validator-ui",
+  "npmVersion": "10.8.2",
+  "manifestSha256": "a6892e46f3bbbf519e0b6761a4fe4eaee89f7f2ea4fd0383e26ce01e6935357a",
+  "lockSha256": "659c3a740ec9477a07d9374206d6a5aa2c7b98480cf5d82bfcacde5997b864b5",
+  "install": {
+    "command": [
+      "npm",
+      "ci",
+      "--no-audit",
+      "--no-fund",
+      "--prefer-offline",
+      "--omit=dev"
+    ],
+    "exitCode": 0
+  },
+  "runtime": {
+    "nodeVersion": "v22.23.3",
+    "library": "ethers",
+    "libraryVersion": "6.17.0",
+    "resolvedWebSocketVersion": "8.23.1",
+    "connection": "127.0.0.1",
+    "rpcMethods": [
+      "eth_chainId",
+      "eth_blockNumber",
+      "eth_call"
+    ],
+    "chainId": 31337,
+    "blockNumber": 42,
+    "validatedEthCallSelector": "0x3fa4f245",
+    "decodedContractReturn": "42",
+    "transactionCount": 0
+  },
+  "originalProjectTests": null
+}

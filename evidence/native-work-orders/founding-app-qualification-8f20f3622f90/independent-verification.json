@@ -1,0 +1,48 @@
+{
+  "sourceCommit": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+  "sourceTree": "9d5b3863c8ff2e52aa891b1ed1b2471473650c75",
+  "sourceManifestSha256": "7f5c43b1aec6b23d8f23d52fed4e6b5a69c8131fb8f2b1884bc50beba1693ea7",
+  "originalPublicCapsuleArtifactId": 16034570358,
+  "archiveBytes": 522906,
+  "archiveSha256": "f08153488f1cf93dcc586ea5827717e1e67fe57ef33d6b0b01727fed8ddd7918",
+  "installedManifestSha256": "61a971cec15275918f01ab0c6a7c299cf942883c1ae3bddd486567c719aadf43",
+  "trackedFiles": 5294,
+  "trackedSourceBytes": 212533059,
+  "embeddedSourceFilesVerifiedIndependently": 79,
+  "nativeReceipts": [
+    {
+      "node": "v22.23.3",
+      "artifactId": 16034051690,
+      "reportSha256": "3f0dd82679e25063d6b09f18c707cc8d82866aafd00242fff615bd694bfba0f5",
+      "sidecarsVerified": 40,
+      "originalMissionReceiptCount": 1,
+      "scope": "primary-original-exported-mission-return"
+    },
+    {
+      "node": "v24.21.0",
+      "artifactId": 16034521360,
+      "reportSha256": "f2af0002a5f963345bc3611c5f719376530c455640f330e5d9333fc5f5db64b2",
+      "sidecarsVerified": 40,
+      "originalMissionReceiptCount": 1,
+      "scope": "primary-original-exported-mission-return"
+    }
+  ],
+  "sourceRuntimeCases": 162,
+  "receiverPolicyCases": 115,
+  "historicalInventoryCases": 29,
+  "allProductionLocksPassed": 22,
+  "individuallyMatchedNonCultureAudits": 11,
+  "retainedPublicationHolds": [
+    "QUALIFIED_PREREQUISITE_MAIN_REQUIRED",
+    "INSTALLED_ARCHIVE_NATIVE_QUALIFICATION_REQUIRED",
+    "FRESH_FINAL_SOURCE_SCANNER_ACCEPTANCE_REQUIRED",
+    "EIGHT_TRUE_QUALITY_OWNER_DISPOSITIONS_REQUIRED",
+    "EXACT_FINAL_SOURCE_HOSTED_QUALIFICATION_REQUIRED",
+    "EXPLICIT_PUBLICATION_PROFILE_APPROVAL_REQUIRED"
+  ],
+  "authority": {
+    "execution": false,
+    "publication": false,
+    "settlement": false
+  }
+}

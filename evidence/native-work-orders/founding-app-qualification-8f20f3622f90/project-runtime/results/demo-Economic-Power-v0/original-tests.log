@@ -1,0 +1,76 @@
+(node:97) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> economic-power-v0@0.1.0 test
+> node --test --import tsx test/*.test.ts
+
+(node:110) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:117) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:117) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:117) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:117) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: owner program catalog covers every operational surface
+ok 1 - owner program catalog covers every operational surface
+  ---
+  duration_ms: 33.971699
+  type: 'test'
+  ...
+# Subtest: renderProgram produces a non-empty operator briefing
+ok 2 - renderProgram produces a non-empty operator briefing
+  ---
+  duration_ms: 2.372448
+  type: 'test'
+  ...
+# Subtest: economic power simulation produces deterministic metrics
+ok 3 - economic power simulation produces deterministic metrics
+  ---
+  duration_ms: 61.846705
+  type: 'test'
+  ...
+# Subtest: mainnet dominion scenario preset saturates owner supremacy
+ok 4 - mainnet dominion scenario preset saturates owner supremacy
+  ---
+  duration_ms: 8.62506
+  type: 'test'
+  ...
+# Subtest: owner autopilot briefing surfaces guardrails and command cadence
+ok 5 - owner autopilot briefing surfaces guardrails and command cadence
+  ---
+  duration_ms: 5.730253
+  type: 'test'
+  ...
+# (node:118) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:118) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:118) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:118) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: owner program catalog covers every operational surface
+ok 6 - owner program catalog covers every operational surface
+  ---
+  duration_ms: 32.943604
+  type: 'test'
+  ...
+# Subtest: renderProgram produces a non-empty operator briefing
+ok 7 - renderProgram produces a non-empty operator briefing
+  ---
+  duration_ms: 2.714648
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 791.751113

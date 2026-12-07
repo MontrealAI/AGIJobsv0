@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+  "project": "demo/Validator-Constellation-v0/v2",
+  "npmVersion": "10.8.2",
+  "manifestSha256": "349ae43613d3203119f1f68c7f4c997ba0572e64cf33a9808f4a6987fe3eee41",
+  "lockSha256": "f6788813322bcec502b84d1dbd6939c2de27201849a5ecad8408230416a18323",
+  "install": {
+    "command": [
+      "npm",
+      "ci",
+      "--no-audit",
+      "--no-fund",
+      "--prefer-offline"
+    ],
+    "exitCode": 0
+  },
+  "runtime": {
+    "nodeVersion": "v22.23.3",
+    "library": "viem",
+    "libraryVersion": "2.57.2",
+    "resolvedWebSocketVersion": "8.23.1",
+    "connection": "127.0.0.1",
+    "rpcMethods": [
+      "eth_chainId",
+      "eth_blockNumber",
+      "eth_call"
+    ],
+    "chainId": 31337,
+    "blockNumber": 42,
+    "validatedEthCallSelector": "0x3fa4f245",
+    "decodedContractReturn": "42",
+    "transactionCount": 0
+  },
+  "originalProjectTests": {
+    "command": [
+      "node",
+      "scripts/run-tests.js",
+      "--runInBand"
+    ],
+    "expectedPassLine": "17 passed",
+    "exitCode": 0
+  }
+}

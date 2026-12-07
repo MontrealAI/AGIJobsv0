@@ -1,0 +1,88 @@
+(node:349) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:357) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:357) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+▲ [WARNING] Cannot find base config file "../../../tsconfig.json" [tsconfig.json]
+
+    tsconfig.json:2:13:
+      2 │   "extends": "../../../tsconfig.json",
+        ╵              ~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+ RUN  v3.2.7 /tmp/jobs-app-runtime-mbg0grj1/demo/Validator-Constellation-v0/v2
+
+(node:357) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:357) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/commit-reveal.test.ts [ tests/commit-reveal.test.ts ]
+ FAIL  tests/ens.test.ts [ tests/ens.test.ts ]
+ FAIL  tests/sentinel.test.ts [ tests/sentinel.test.ts ]
+ FAIL  tests/vrf.test.ts [ tests/vrf.test.ts ]
+ FAIL  tests/zk-batcher.test.ts [ tests/zk-batcher.test.ts ]
+TSConfckParseError: failed to resolve "extends":"../../../tsconfig.json" in /tmp/jobs-app-runtime-mbg0grj1/demo/Validator-Constellation-v0/v2/tsconfig.json
+  Plugin: vite:esbuild
+  File: /tmp/jobs-app-runtime-mbg0grj1/demo/Validator-Constellation-v0/v2/tests/ens.test.ts
+ ❯ resolveExtends node_modules/vite/dist/node/chunks/config.js:5809:8
+ ❯ parseExtends node_modules/vite/dist/node/chunks/config.js:5775:71
+ ❯ getParsedDeep node_modules/vite/dist/node/chunks/config.js:5696:32
+ ❯ parse$13 node_modules/vite/dist/node/chunks/config.js:5674:84
+ ❯ loadTsconfigJsonForFile node_modules/vite/dist/node/chunks/config.js:6302:37
+ ❯ transformWithEsbuild node_modules/vite/dist/node/chunks/config.js:6086:55
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/config.js:6172:20
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/config.js:28877:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/config.js:22746:26
+
+Caused by: Error: Cannot find module '../../../tsconfig.json'
+Require stack:
+- /tmp/jobs-app-runtime-mbg0grj1/demo/Validator-Constellation-v0/v2/tsconfig.json
+ ❯ resolveExtends node_modules/vite/dist/node/chunks/config.js:5800:16
+ ❯ parseExtends node_modules/vite/dist/node/chunks/config.js:5775:71
+ ❯ getParsedDeep node_modules/vite/dist/node/chunks/config.js:5696:32
+ ❯ parse$13 node_modules/vite/dist/node/chunks/config.js:5674:84
+ ❯ loadTsconfigJsonForFile node_modules/vite/dist/node/chunks/config.js:6302:37
+ ❯ transformWithEsbuild node_modules/vite/dist/node/chunks/config.js:6086:55
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/config.js:6172:20
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/config.js:28877:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/orchestrator.test.ts [ tests/orchestrator.test.ts ]
+TSConfckParseError: failed to resolve "extends":"../../../tsconfig.json" in /tmp/jobs-app-runtime-mbg0grj1/demo/Validator-Constellation-v0/v2/tsconfig.json
+  Plugin: vite:esbuild
+  File: /tmp/jobs-app-runtime-mbg0grj1/demo/Validator-Constellation-v0/v2/tests/orchestrator.test.ts
+ ❯ resolveExtends node_modules/vite/dist/node/chunks/config.js:5809:8
+ ❯ parseExtends node_modules/vite/dist/node/chunks/config.js:5775:71
+ ❯ parse$13 node_modules/vite/dist/node/chunks/config.js:5677:23
+ ❯ loadTsconfigJsonForFile node_modules/vite/dist/node/chunks/config.js:6302:37
+ ❯ transformWithEsbuild node_modules/vite/dist/node/chunks/config.js:6086:55
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/config.js:6172:20
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/config.js:28877:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/config.js:22746:26
+
+Caused by: Error: Cannot find module '../../../tsconfig.json'
+Require stack:
+- /tmp/jobs-app-runtime-mbg0grj1/demo/Validator-Constellation-v0/v2/tsconfig.json
+ ❯ resolveExtends node_modules/vite/dist/node/chunks/config.js:5800:16
+ ❯ parseExtends node_modules/vite/dist/node/chunks/config.js:5775:71
+ ❯ parse$13 node_modules/vite/dist/node/chunks/config.js:5677:23
+ ❯ loadTsconfigJsonForFile node_modules/vite/dist/node/chunks/config.js:6302:37
+ ❯ transformWithEsbuild node_modules/vite/dist/node/chunks/config.js:6086:55
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/config.js:6172:20
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/config.js:28877:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/config.js:22746:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  6 failed (6)
+      Tests  no tests
+   Start at  01:29:05
+   Duration  277ms (transform 12ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 52ms)
+
+(node:357) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:357) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.

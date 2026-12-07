@@ -1,0 +1,38 @@
+{
+  "sourceCommit": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+  "componentGitBlob": "d8b5c321b5a5d36f9f2218a3a487557d09921a2c",
+  "lockGitBlob": "2a558272ccbe563465f4674190cb76876e50fecd",
+  "lockSha256": "93dbf5a90d660162b717e09b636f29335e8741748d938d76fe653a283f082f5a",
+  "componentSha256": "98235905bdce1360d57a5f04a88f7a51b2b42e9f0bcd7d98c2caeacfb6da965c",
+  "browser": "151.0.7922.34",
+  "node": "v22.23.3",
+  "npm": "10.8.2",
+  "mermaid": "10.9.8",
+  "dompurify": "3.5.0",
+  "mode": "Full npm ci; actual component mount and update in Chromium. Observational sanitizer hook. Local fixture only.",
+  "firstRenderedLabels": [
+    "Commission",
+    "Validate"
+  ],
+  "secondRenderedLabels": [
+    "Validate",
+    "Settle"
+  ],
+  "sanitizedElementsAfterMount": 60,
+  "sanitizedElementsAfterUpdate": 120,
+  "svgVisible": true,
+  "svgBoundingBox": {
+    "x": 8,
+    "y": 8,
+    "width": 193.5625,
+    "height": 49
+  },
+  "publicRequests": false,
+  "requestPaths": [
+    "/",
+    "/bundle.js"
+  ],
+  "pageErrors": [],
+  "bundleSha256": "2d36d46858ea08d36023ec84745b50a3b69dc89abf09ef95d021f8e8e9a6e06e",
+  "screenshotSha256": "292d5c819c663c8195b4f58d7d66aa86f0290f661b51011fb0d4a530111ba8c6"
+}
