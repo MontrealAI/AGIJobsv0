@@ -1,0 +1,9 @@
+{
+  "installedDistribution": "0.1.0",
+  "wasmtime": "51.0.0",
+  "python": "3.12.16",
+  "walletMembersVerified": 810,
+  "walletModuleSha256": "93f8eba3cfccacfa898289923fcf92191fe34d18b2fa38dac376fe4914964cbe",
+  "wheelSha256": "546d503338fc85fbc708fac860fb5c3200ec84e320d9cd40a20f8e56439eb5de",
+  "source": "8aa36391db8cadd0fc80e74527261f6de66e31f9"
+}

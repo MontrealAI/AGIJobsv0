@@ -1,0 +1,29 @@
+{
+  "id": 471868631,
+  "source": "8aa36391db8cadd0fc80e74527261f6de66e31f9",
+  "tag": "sovereign-testnet-v0.1.0-rc.13",
+  "releaseUrl": "https://github.com/MontrealAI/CRYPTOGENESIS/releases/tag/sovereign-testnet-v0.1.0-rc.13",
+  "publishedAt": "2026-12-07T05:57:50Z",
+  "prerelease": true,
+  "wheel": {
+    "id": 844115502,
+    "name": "cryptogenesis_omega-0.1.0-py3-none-any.whl",
+    "size": 2579810,
+    "digest": "sha256:546d503338fc85fbc708fac860fb5c3200ec84e320d9cd40a20f8e56439eb5de",
+    "browser_download_url": "https://github.com/MontrealAI/CRYPTOGENESIS/releases/download/sovereign-testnet-v0.1.0-rc.13/cryptogenesis_omega-0.1.0-py3-none-any.whl"
+  },
+  "releaseChecksums": "sha256:07d7e5f103657e0cb2903d1440d47f2a6ee0b1a7c5e400c81ddb40ab383d0710",
+  "jobsPackageUrl": "https://raw.githubusercontent.com/MontrealAI/AGIJobsv0/b961bd20cbc90ff32e69de3785a71dda91dd16ab/evidence/native-work-orders/8f20f3622f90/AGIJobs-SOVEREIGN-Work-Orders-1.2.0.zip",
+  "jobsPackageSha256": "9173b3e4f68d4dfaee77ed3db55e463325def257669345ccc6fbfcf2cc953d36",
+  "jobsSource": {
+    "authority": "none",
+    "manifest_sha256": "7f5c43b1aec6b23d8f23d52fed4e6b5a69c8131fb8f2b1884bc50beba1693ea7",
+    "predecessor_sha256": "e87905a922a98ee358721375b5af63d17f88ee19f05960e6319db41661bc147d",
+    "profile": "jobs-sovereign-work-orders",
+    "scope": "unsigned SOVEREIGN TEST catalog work orders",
+    "source": "8f20f3622f909754c117db35a077d4fbe9c3efd5",
+    "tracked_files": 5294,
+    "tree": "9d5b3863c8ff2e52aa891b1ed1b2471473650c75",
+    "version": "1.2.0"
+  }
+}
