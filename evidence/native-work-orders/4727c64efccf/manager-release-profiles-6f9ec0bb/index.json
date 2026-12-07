@@ -1,0 +1,81 @@
+{
+  "aggregate": {
+    "certifiedBlocks": 24,
+    "finalJobEscrowTest": 0,
+    "foundations": 2,
+    "independentChains": 6,
+    "nativeFeesTest": 72,
+    "paidTest": 44,
+    "refundedTest": 22,
+    "totalOperatingCosts": "unmeasured"
+  },
+  "alpha": "1e1119a5d5ebfe31dda76c70d5d3310e8d6800dc",
+  "context": "fresh single-administrator valueless local TEST",
+  "files": {
+    "README.md": {
+      "bytes": 2746,
+      "sha256": "ebe07f78f00ba484e95bcbac9f365bb7cc66e11666bca6e2d89141e3a3947b07"
+    },
+    "default.json": {
+      "bytes": 637,
+      "sha256": "204c4db3e4c4158a31915966d02e97fd161de5a420dda426b9ef17f5c077a5a9"
+    },
+    "rc12-readback.json": {
+      "bytes": 4754,
+      "sha256": "009bd903e2094aa1429ec1ca26efd9bd4ca96b8e19057e2106693f99f027c425"
+    },
+    "rc12.json": {
+      "bytes": 1061,
+      "sha256": "954077ffaa687c76c46a94a5c2bee8d433f55597a415e343464f4ef5afe22575"
+    },
+    "rc12.zip": {
+      "bytes": 2916477,
+      "sha256": "bbe57290922c4e4d2604a510b24ed46f795ae9983f182c7e622f64745f495793"
+    },
+    "rc13-readback.json": {
+      "bytes": 4754,
+      "sha256": "044b20006aa467c2d4934b072ad263de5c15cc23fa645e0aa0f864d4196cdd0f"
+    },
+    "rc13.json": {
+      "bytes": 1125,
+      "sha256": "1067c42907915830e6cd54cacf6c46d9f1d5b49186ca0bb82172ca9011d7f863"
+    },
+    "rc13.zip": {
+      "bytes": 2915508,
+      "sha256": "921fe707edb620a586e66ae5f57c7a1f763d32e67248c47974fff880eceaaedd"
+    },
+    "verify_native_receipt.py": {
+      "bytes": 5930,
+      "sha256": "090c128fe54845e80a0437662fca0c4a1c961419660c66b72679b4219a8bce56"
+    }
+  },
+  "fleet": "ba4a94d40caa2fc0b498097fe7f0fe5ffbeb674b",
+  "jobs": "4727c64efccf0461cbc04c6f28e501f80de69566",
+  "jobsDistributionSha256": "010e984cd292827f85137204aefa3d20b7b78b988a34302edbc9531d4aecc3fd",
+  "legacyRuntimeCompatibilityArchiveSha256": "0352979be8a727d258bdcce7127ffa5c9f73d63d6e277b5c03d86d6ba4b0defe",
+  "manager": "6f9ec0bb33b6dcb3042e8ae95188bd5c5e6cd96e",
+  "managerPr": "https://github.com/MontrealAI/AGIJobManager/pull/1632",
+  "managerTree": "106ca157dcb754f05df264753f93b9df306199bd",
+  "releases": {
+    "rc12": {
+      "source": "86b5dbd2a4f0d455a1c33411423fd4a91e31b2aa",
+      "wheelSha256": "42e11f9d8785177619185d01a7aae1ece285920780accd10e08af76060533e39"
+    },
+    "rc13": {
+      "source": "8aa36391db8cadd0fc80e74527261f6de66e31f9",
+      "wheelSha256": "546d503338fc85fbc708fac860fb5c3200ec84e320d9cd40a20f8e56439eb5de"
+    }
+  },
+  "sourceOnlyPolicy": {
+    "earlyEmbeddedPreparation": "accepted on authenticated RC.13 install",
+    "lateOrdinaryPreimport": "refused after clean legitimate wallet module imported with ordinary cache configuration",
+    "priorProfile": "78d4dcca8fce86241123556d9598ddc4fecc164d",
+    "pythonStartupArguments": [
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/null"
+    ],
+    "walletMembers": 810,
+    "workOrderCompilerSha256": "5423e01da0b2cda1262c286d204f57f8ff03b5f0e71f0ccca41d40f31d901dd8"
+  }
+}
