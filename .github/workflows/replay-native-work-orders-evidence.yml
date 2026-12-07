@@ -1,0 +1,166 @@
+name: Independent five-application RC.12 TEST release replay
+
+on:
+  push:
+    branches: [evidence/sovereign-codeql-acquisition-v1]
+    paths:
+      - '.github/workflows/replay-native-work-orders-evidence.yml'
+      - 'evidence-tools/observe_native_campaign.py'
+      - 'evidence-tools/native_work_orders_evidence.py'
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OBSERVER_SHA256: 974c127cf8036ed76aa5f6db42df65828b65bc4dc89bcadbcfcbc46f21d019a3
+
+jobs:
+  replay:
+    name: Fresh independently observed Manager and Flywheel TEST histories
+    if: github.repository == 'MontrealAI/AGIJobsv0' && github.ref == 'refs/heads/evidence/sovereign-codeql-acquisition-v1'
+    runs-on: ubuntu-24.04
+    container: python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    env:
+      ARCHIVE_SHA256: 9173b3e4f68d4dfaee77ed3db55e463325def257669345ccc6fbfcf2cc953d36
+      ALPHA_SOURCE: 1e1119a5d5ebfe31dda76c70d5d3310e8d6800dc
+      FLEET_SOURCE: ba4a94d40caa2fc0b498097fe7f0fe5ffbeb674b
+      MANAGER_SOURCE: bd57283213a352bcdd0108356afbb3752d2e78a5
+      FLYWHEEL_SOURCE: 48fe892346f933b6c86695ac05f2d694c92fa09d
+      RC12_SOURCE: 86b5dbd2a4f0d455a1c33411423fd4a91e31b2aa
+      RC12_WHEEL: cryptogenesis_omega-0.1.0-py3-none-any.whl
+      RC12_WHEEL_SHA256: 42e11f9d8785177619185d01a7aae1ece285920780accd10e08af76060533e39
+    outputs:
+      archive_sha256: ${{ steps.proof.outputs.archive_sha256 }}
+    steps:
+      - name: Provision the frozen foundation qualification runtime
+        run: |
+          set -eu
+          apt-get update -qq
+          apt-get install -y --no-install-recommends git ca-certificates curl libseccomp2 libsodium23 openssl
+          openssl list -signature-algorithms > "$RUNNER_TEMP/available-algorithms"
+          grep -iF ML-DSA-65 "$RUNNER_TEMP/available-algorithms"
+          grep -iF SLH-DSA-SHA2-128f "$RUNNER_TEMP/available-algorithms"
+      - name: Read the evidence-only capture source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          path: capture-tools
+          persist-credentials: false
+      - name: Validate the acquisition and observation programs
+        run: |
+          set -eu
+          cd "$GITHUB_WORKSPACE/capture-tools/evidence-tools"
+          printf '%s  %s\n' 'ada0334ee1a1a2aed37975c5cc32d49915b22cb477da16fbb32ff1bf49db218d' native_work_orders_evidence.py "$OBSERVER_SHA256" observe_native_campaign.py | sha256sum --check --strict -
+      - name: Authenticate the original hosted Work Orders and earlier independent verifier
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          python3 -I "$GITHUB_WORKSPACE/capture-tools/evidence-tools/native_work_orders_evidence.py" prepare "$RUNNER_TEMP/native-secondary"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: MontrealAI/AGI-Alpha-Agent-v0
+          ref: ${{ env.ALPHA_SOURCE }}
+          path: alpha
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: MontrealAI/AGI-Fleet-Linux
+          ref: ${{ env.FLEET_SOURCE }}
+          path: fleet
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: MontrealAI/AGIJobManager
+          ref: ${{ env.MANAGER_SOURCE }}
+          path: manager
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: MontrealAI/AGI-Alpha-Invention-Flywheel-Lab
+          ref: ${{ env.FLYWHEEL_SOURCE }}
+          path: flywheel
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Install the selected Fleet graph and frozen RC.12 wallet
+        run: |
+          set -eu
+          verify_checkout() {
+            dir="$GITHUB_WORKSPACE/$1"
+            test "$(git -c safe.directory="$dir" -C "$dir" rev-parse HEAD)" = "$2"
+            test -z "$(git -c safe.directory="$dir" -C "$dir" status --porcelain)"
+          }
+          verify_checkout alpha "$ALPHA_SOURCE"
+          verify_checkout fleet "$FLEET_SOURCE"
+          verify_checkout manager "$MANAGER_SOURCE"
+          verify_checkout flywheel "$FLYWHEEL_SOURCE"
+          npm ci --prefix "$GITHUB_WORKSPACE/fleet/fleet" --omit=dev --ignore-scripts --no-audit --no-fund
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-redir '=https' \
+            "https://github.com/MontrealAI/CRYPTOGENESIS/releases/download/sovereign-testnet-v0.1.0-rc.12/$RC12_WHEEL" -o "$RC12_WHEEL"
+          printf '%s  %s\n' "$RC12_WHEEL_SHA256" "$RC12_WHEEL" | sha256sum --check --strict -
+          python -m venv "$RUNNER_TEMP/catalog-venv"
+          py="$RUNNER_TEMP/catalog-venv/bin/python"
+          printf '%s\n' 'wasmtime==51.0.0 --hash=sha256:cb4a48bae3de3c0ca99a67e05debbe4bfe48bea7f25ac71ee42fb3fd681ef93c' > wasmtime.lock
+          "$py" -m pip install --disable-pip-version-check --no-deps --only-binary=:all: --require-hashes -r wasmtime.lock
+          "$py" -m pip install --disable-pip-version-check --no-index --no-deps "./$RC12_WHEEL"
+          "$py" -m pip check
+      - name: Run the actual five applications with fresh test identities and capture their public records
+        run: |
+          set -eu
+          umask 077
+          py="$RUNNER_TEMP/catalog-venv/bin/python"
+          target="$RUNNER_TEMP/native-secondary"
+          "$py" -B "$GITHUB_WORKSPACE/capture-tools/evidence-tools/observe_native_campaign.py" \
+            --alpha "$GITHUB_WORKSPACE/alpha" --jobs "$target/jobs" --fleet "$GITHUB_WORKSPACE/fleet" \
+            --manager "$GITHUB_WORKSPACE/manager" --flywheel "$GITHUB_WORKSPACE/flywheel" --output "$target/public"
+      - name: Verify all numeric results, build the allowlisted public archive and independently replay a clean extraction
+        id: proof
+        run: |
+          set -eu
+          "$RUNNER_TEMP/catalog-venv/bin/python" -I "$GITHUB_WORKSPACE/capture-tools/evidence-tools/native_work_orders_evidence.py" \
+            finalize "$RUNNER_TEMP/native-secondary" "$GITHUB_WORKSPACE"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: five-application-native-public-evidence-8f20f3622f90
+          path: |
+            ${{ runner.temp }}/native-secondary/AGIJobs-SOVEREIGN-Work-Orders-1.2.0-native-TEST-evidence-8f20f3622f90.zip
+            ${{ runner.temp }}/native-secondary/receipt.json
+          if-no-files-found: error
+          compression-level: 0
+
+  transfer:
+    name: Public native archive section ${{ matrix.part }}
+    needs: replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: five-application-native-public-evidence-8f20f3622f90
+          path: ${{ runner.temp }}/native-transfer
+      - name: Emit only the bounded independently verified public section
+        env:
+          PART: ${{ matrix.part }}
+          ARCHIVE_SHA: ${{ needs.replay.outputs.archive_sha256 }}
+        run: |
+          set -euo pipefail
+          tool=evidence-tools/native_work_orders_evidence.py
+          printf '%s  %s\n' 'ada0334ee1a1a2aed37975c5cc32d49915b22cb477da16fbb32ff1bf49db218d' "$tool" | sha256sum --check --strict -
+          python3 -I "$tool" transfer "$RUNNER_TEMP/native-transfer" "$PART" "$ARCHIVE_SHA"
