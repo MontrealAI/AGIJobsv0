@@ -1,0 +1,10 @@
+{
+  "application_source": "4727c64efccf0461cbc04c6f28e501f80de69566",
+  "application_tree": "9d5b3863c8ff2e52aa891b1ed1b2471473650c75",
+  "independent_sha256": "010e984cd292827f85137204aefa3d20b7b78b988a34302edbc9531d4aecc3fd",
+  "archive_bytes": 119074,
+  "historical_zip_sha256": "e87905a922a98ee358721375b5af63d17f88ee19f05960e6319db41661bc147d",
+  "source_manifest_sha256": "7f5c43b1aec6b23d8f23d52fed4e6b5a69c8131fb8f2b1884bc50beba1693ea7",
+  "scope": "unsigned SOVEREIGN TEST catalog work orders",
+  "canonical_main_workflow": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47764116775"
+}
