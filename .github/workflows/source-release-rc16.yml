@@ -85,7 +85,7 @@ permissions:
   contents: read
 
 env:
-  JOBS_SOVEREIGN_MANIFEST_SHA256: d630f20034c846ff1572041e8f55fd54e4b3290109a625c3c3568f166806b5f1
+  JOBS_SOVEREIGN_MANIFEST_SHA256: 5e4cc6c73fa943586c674a845e7b1dbcba9d1ff47347c38b0acf9f8856cfdf93
 
 concurrency:
   group: source-release-rc16-${{ github.ref }}

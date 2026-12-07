@@ -7,7 +7,7 @@ permissions:
   contents: read
 env:
   SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
-  JOBS_SOVEREIGN_MANIFEST_SHA256: d630f20034c846ff1572041e8f55fd54e4b3290109a625c3c3568f166806b5f1
+  JOBS_SOVEREIGN_MANIFEST_SHA256: 5e4cc6c73fa943586c674a845e7b1dbcba9d1ff47347c38b0acf9f8856cfdf93
   ORIGINAL: f62363af2a3ebd1cb8ec0f46f728e6a4ea7cb122
   ORIGINAL_MANIFEST: a166778496d86ac6cabf6f677d94dc7780a5b67fe3bd49d8644d9d16bfbfa50d
   ORIGINAL_ARCHIVE: 985136bc296c03269e2ae77d8fb064ae0e1f61df9203ca6f7228e75d828d339e
@@ -77,12 +77,12 @@ jobs:
           git -C "$old" checkout HEAD -- scripts/release/sovereign-work-order-profile.py
           git worktree add --no-checkout --detach "$prev" "$PREDECESSOR"
           git -C "$prev" checkout HEAD -- scripts/release/sovereign-work-order-successor.py
-          original=(python3 -I "$old/scripts/release/sovereign-work-order-profile.py" --source "$ORIGINAL" --manifest-sha256 "$ORIGINAL_MANIFEST")
-          predecessor=(python3 -I "$prev/scripts/release/sovereign-work-order-successor.py" --source "$PREDECESSOR" --manifest-sha256 "$PREDECESSOR_MANIFEST" --historical-archive "$out/AGIJobs-SOVEREIGN-Work-Orders-1.0.0.zip")
-          "${original[@]}" build "$out/AGIJobs-SOVEREIGN-Work-Orders-1.0.0.zip"
-          "${original[@]}" verify "$out/AGIJobs-SOVEREIGN-Work-Orders-1.0.0.zip" --archive-sha256 "$ORIGINAL_ARCHIVE"
-          "${predecessor[@]}" build "$out/AGIJobs-SOVEREIGN-Work-Orders-1.1.0.zip"
-          "${predecessor[@]}" verify "$out/AGIJobs-SOVEREIGN-Work-Orders-1.1.0.zip" --archive-sha256 "$PREDECESSOR_ARCHIVE"
+          original_builder=(python3 -I "$old/scripts/release/sovereign-work-order-profile.py" --source "$ORIGINAL" --manifest-sha256 "$ORIGINAL_MANIFEST")
+          predecessor_builder=(python3 -I "$prev/scripts/release/sovereign-work-order-successor.py" --source "$PREDECESSOR" --manifest-sha256 "$PREDECESSOR_MANIFEST" --historical-archive "$out/AGIJobs-SOVEREIGN-Work-Orders-1.0.0.zip")
+          "${original_builder[@]}" build "$out/AGIJobs-SOVEREIGN-Work-Orders-1.0.0.zip"
+          "${original_builder[@]}" verify "$out/AGIJobs-SOVEREIGN-Work-Orders-1.0.0.zip" --archive-sha256 "$ORIGINAL_ARCHIVE"
+          "${predecessor_builder[@]}" build "$out/AGIJobs-SOVEREIGN-Work-Orders-1.1.0.zip"
+          "${predecessor_builder[@]}" verify "$out/AGIJobs-SOVEREIGN-Work-Orders-1.1.0.zip" --archive-sha256 "$PREDECESSOR_ARCHIVE"
           current=(python3 -I scripts/release/sovereign-integration-package.py --source "$SOURCE" --manifest-sha256 "$JOBS_SOVEREIGN_MANIFEST_SHA256" --predecessor "$out/AGIJobs-SOVEREIGN-Work-Orders-1.1.0.zip")
           "${current[@]}" build "$out/$PACKAGE" > "$out/receipt.json"
           "${current[@]}" build "$RUNNER_TEMP/rebuilt.zip"

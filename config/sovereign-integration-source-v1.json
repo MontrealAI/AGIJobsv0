@@ -27,7 +27,7 @@
         "mode": "100644"
       },
       "mode": "100644",
-      "sha256": "f35ac844163752460ff190f8481e840ac0c8f68803ac406a7ef4b4c729d56e8b",
+      "sha256": "eb9bff091ca1fae3bdad51c02c965464d473106125c2ff01d1cdd1c223df82cd",
       "workflowPin": true
     },
     ".github/workflows/discovery-installed-release.yml": {
@@ -69,7 +69,7 @@
     ".github/workflows/sovereign-integration-source.yml": {
       "before": null,
       "mode": "100644",
-      "sha256": "b816812fa667361ca4f7b25e991e4de9872d47161a29611ccc672c6a7ba27e96",
+      "sha256": "e40c0fee4cb1f45df5baff6ce4c2ea17d5ef8023a94133e67bd99d65d7d671b2",
       "workflowPin": true
     },
     ".github/workflows/sovereign-work-order-successor-scan.yml": {
