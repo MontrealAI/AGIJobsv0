@@ -21,7 +21,7 @@ permissions:
 
 env:
   SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
-  MANIFEST: e3b15eba97b958e84c78c6c42e2cb8c7d5656ba1097ccd1a18e83df851eb62d5
+  MANIFEST: 496e2e1c9ab0f090736abcb4bf7e14787e0bba60ec684f146d7a3afcd5cc8e1a
   ORIGINAL_SOURCE: f62363af2a3ebd1cb8ec0f46f728e6a4ea7cb122
   ORIGINAL_MANIFEST: a166778496d86ac6cabf6f677d94dc7780a5b67fe3bd49d8644d9d16bfbfa50d
   ORIGINAL_ARCHIVE: 985136bc296c03269e2ae77d8fb064ae0e1f61df9203ca6f7228e75d828d339e

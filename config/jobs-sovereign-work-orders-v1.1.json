@@ -18,7 +18,7 @@
   "combined_parent_tree": "d8aafc193165d587d7835625edf76be0746f4d21",
   "controls_sha256": {
     ".github/codeql/sovereign-work-order-successor.yml": "cc79101977afb0669ac4425e51a1e8139b59b61652771abd3de2b172756a90d6",
-    ".github/workflows/sovereign-work-order-successor-scan.yml": "9068e33d539fc70b175a0d4036a52aedf462703a9e97397c7ebfd8a5efae17ff",
+    ".github/workflows/sovereign-work-order-successor-scan.yml": "ec9ca6bd24492f69c44caec74e68288a7052f2159877c17012b5263488fd1759",
     ".github/workflows/sovereign-work-order-successor.yml": "3b67c1b37cf2daa006dd2beb091aef45927297787058fc4f301a3352be2f5437",
     "docs/sovereign-work-orders/README.fr.md": "74100d4ca668a67ca625ac9704d058a10fefe4c7555bba9874829b089e8ceac1",
     "docs/sovereign-work-orders/README.md": "9680e57e3c7b1b663d1a180ba8a014d72bddc3cee01cb80bf81be59802120a6e",

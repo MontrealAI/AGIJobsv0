@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - '.github/codeql/sovereign-work-order-successor.yml'
+      - '.github/codeql/config-discovery-installed-python.yml'
       - '.github/workflows/sovereign-work-order*.yml'
       - 'config/jobs-sovereign-work-orders*.json'
       - 'integrations/alpha-agent/sovereign-work-order.mjs'
@@ -15,6 +16,7 @@ on:
     branches: [main]
     paths:
       - '.github/codeql/sovereign-work-order-successor.yml'
+      - '.github/codeql/config-discovery-installed-python.yml'
       - '.github/workflows/sovereign-work-order*.yml'
       - 'config/jobs-sovereign-work-orders*.json'
       - 'integrations/alpha-agent/sovereign-work-order.mjs'
@@ -40,6 +42,7 @@ jobs:
       SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
       LANGUAGE: ${{ matrix.language }}
       CONFIG: .github/codeql/sovereign-work-order-successor.yml
+      EXTRACTOR_CONFIG: ${{ matrix.language == 'python' && '.github/codeql/config-discovery-installed-python.yml' || '.github/codeql/sovereign-work-order-successor.yml' }}
       WORKFLOW: .github/workflows/sovereign-work-order-successor-scan.yml
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -66,20 +69,33 @@ jobs:
           if git('rev-parse', 'HEAD').decode().strip() != source:
               raise ValueError('Checkout differs from the selected event source')
 
-          # The policy lists individual tracked files, one per line after paths:.
-          lines = Path(config).read_text().splitlines()
-          paths = []
-          for line in lines[lines.index('paths:') + 1:]:
-              if not line.startswith('  - '):
-                  raise ValueError('Unexpected CodeQL paths declaration')
-              path = line[4:]
-              if not path or Path(path).is_absolute() or '..' in Path(path).parts or path in paths:
-                  raise ValueError('Invalid or duplicate CodeQL path')
-              paths.append(path)
+          def configured_paths(policy):
+              lines = Path(policy).read_text().splitlines()
+              paths = []
+              for line in lines[lines.index('paths:') + 1:]:
+                  if not line.startswith('  - '):
+                      raise ValueError('Unexpected CodeQL paths declaration')
+                  path = line[4:]
+                  if not path or Path(path).is_absolute() or '..' in Path(path).parts or path in paths:
+                      raise ValueError('Invalid or duplicate CodeQL path')
+                  paths.append(path)
+              return paths
+
           suffixes = {'javascript': ('.js', '.cjs', '.mjs'), 'python': ('.py',)}
-          selected = [path for path in paths if path.endswith(suffixes[language])]
-          if not selected:
+          required = sorted(path for path in configured_paths(config) if path.endswith(suffixes[language]))
+          if not required:
               raise ValueError('Empty language scope')
+          selected = required
+          extractor_config = os.environ['EXTRACTOR_CONFIG']
+          if language == 'python':
+              # The Python extractor accepts directories. Bind every tracked Python source it scans.
+              directories = configured_paths(extractor_config)
+              if not directories or any(not Path(directory).is_dir() for directory in directories):
+                  raise ValueError('Python extractor scope must contain source directories')
+              paths = git('ls-tree', '-rz', '--name-only', source, '--', *directories).decode().split('\0')
+              selected = sorted(path for path in paths if path.endswith('.py'))
+              if not set(required).issubset(selected):
+                  raise ValueError('Python extractor scope omits a required work-order source')
 
           def source_digest(path):
               raw = git('show', source + ':' + path)
@@ -93,6 +109,7 @@ jobs:
               'language': language, 'run': os.environ['GITHUB_RUN_ID'],
               'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
               'configSha256': source_digest(config), 'workflowSha256': source_digest(os.environ['WORKFLOW']),
+              'extractorConfigSha256': source_digest(extractor_config), 'required': required,
               'files': {path: source_digest(path) for path in selected},
           }, indent=2, sort_keys=True))
           PY
@@ -102,14 +119,14 @@ jobs:
         uses: github/codeql-action/init@24c54180a607b1449ed407dd24f251e4e9147c8d
         with:
           languages: ${{ matrix.language }}
-          config-file: .github/codeql/sovereign-work-order-successor.yml
+          config-file: ${{ env.EXTRACTOR_CONFIG }}
           build-mode: none
           tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.2/codeql-bundle-linux64.tar.gz
 
       - name: Analyze and save original SARIF
         uses: github/codeql-action/analyze@24c54180a607b1449ed407dd24f251e4e9147c8d
         with:
-          output: ${{ runner.temp }}/work-order-scan
+          output: ${{ runner.temp }}/work-order-scan/sarif
           upload: never
           upload-database: false
 
@@ -128,7 +145,7 @@ jobs:
           out = Path(sys.argv[1])
           scope = json.loads((out / 'scope-after.json').read_bytes())
           language = scope['language']
-          raw = (out / (language + '.sarif')).read_bytes()
+          raw = (out / 'sarif' / (language + '.sarif')).read_bytes()
           document = json.loads(raw)
           if document['version'] != '2.1.0' or len(document['runs']) != 1:
               raise ValueError('Expected one SARIF 2.1.0 run')
@@ -141,6 +158,9 @@ jobs:
           notifications = [item for call in invocations for item in call.get('toolExecutionNotifications', [])]
           if any(item.get('level') == 'error' for item in notifications):
               raise ValueError('CodeQL reported a tool error')
+          if not any(item.get('descriptor', {}).get('id') == 'codeql-action/overlay-disabled'
+                     for item in notifications):
+              raise ValueError('Expected a complete non-overlay CodeQL analysis')
           components = [scan['tool']['driver'], *scan['tool'].get('extensions', [])]
           rules = sorted({rule['id'] for component in components for rule in component.get('rules', [])})
           if not rules:
