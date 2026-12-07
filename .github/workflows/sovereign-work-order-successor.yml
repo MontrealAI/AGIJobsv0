@@ -1,0 +1,152 @@
+name: Qualify combined SOVEREIGN TEST work orders 1.1.0
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/sovereign-work-order*.yml'
+      - '.github/codeql/sovereign-work-order-successor.yml'
+      - 'config/jobs-sovereign-work-orders-*.json'
+      - 'docs/sovereign-work-orders/**'
+      - 'integrations/alpha-agent/**'
+      - 'packages/successor-core/**'
+      - 'scripts/release/sovereign-work-order*.py'
+      - 'vendor/native-adapters/**'
+  push:
+    branches: [main]
+    paths:
+      - 'config/jobs-sovereign-work-orders-v1.1.json'
+
+permissions:
+  contents: read
+
+env:
+  SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
+  MANIFEST: f95eb0f67f6b9411433efb01cb1c57ab01d6dc51f9996e7abb1bc97228997eaf
+  ORIGINAL_SOURCE: f62363af2a3ebd1cb8ec0f46f728e6a4ea7cb122
+  ORIGINAL_MANIFEST: a166778496d86ac6cabf6f677d94dc7780a5b67fe3bd49d8644d9d16bfbfa50d
+  ORIGINAL_ARCHIVE: 985136bc296c03269e2ae77d8fb064ae0e1f61df9203ca6f7228e75d828d339e
+  PACKAGE: AGIJobs-SOVEREIGN-Work-Orders-1.1.0.zip
+  HISTORICAL: AGIJobs-SOVEREIGN-Work-Orders-1.0.0.zip
+
+jobs:
+  historical-discovery:
+    name: Recheck the preserved Discovery source on its original revision
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 4e51d6aee7b901e42115d44380a15caacb44e940
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify full historical source and ancestry with its original guard
+        run: |
+          python3 -I scripts/release/discovery-installed-profile.py --require-git \
+            --manifest-sha256 f7243dfc2ad1f0a67dff89749f76f4bf6ad53b1d771dddd2e7b13c4406b7b1fd \
+            --verifier-sha256 285f7115528fbe9fb9667f301b5dfeb54d2fbfa084c915502a213a1e60ce02e9 \
+            --scope-verifier-sha256 852805ef9be385b949a78cff735517634c2ca0ec9ea5083585311b663e9e2300 \
+            > "$RUNNER_TEMP/historical-source.json"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: preserved-discovery-source-4e51d6a
+          path: ${{ runner.temp }}/historical-source.json
+          if-no-files-found: error
+
+  package:
+    runs-on: ubuntu-24.04
+    outputs:
+      archive_sha256: ${{ steps.produce.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ env.SOURCE }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reproduce the original six-file edition and authenticate both complete source trees
+        id: produce
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/packages"
+          mkdir "$out"
+          git worktree add --detach "$RUNNER_TEMP/original" "$ORIGINAL_SOURCE"
+          original=(python3 -I "$RUNNER_TEMP/original/scripts/release/sovereign-work-order-profile.py"
+            --source "$ORIGINAL_SOURCE" --manifest-sha256 "$ORIGINAL_MANIFEST")
+          "${original[@]}" build "$out/$HISTORICAL" > "$out/original-receipt.json"
+          "${original[@]}" verify "$out/$HISTORICAL" --archive-sha256 "$ORIGINAL_ARCHIVE"
+          current=(python3 -I scripts/release/sovereign-work-order-successor.py --source "$SOURCE"
+            --manifest-sha256 "$MANIFEST" --historical-archive "$out/$HISTORICAL")
+          "${current[@]}" build "$out/$PACKAGE" > "$out/receipt.json"
+          "${current[@]}" build "$RUNNER_TEMP/rebuilt.zip"
+          cmp "$out/$PACKAGE" "$RUNNER_TEMP/rebuilt.zip"
+          pin=$(sha256sum "$out/$PACKAGE" | cut -d' ' -f1)
+          "${current[@]}" verify "$out/$PACKAGE" --archive-sha256 "$pin"
+          echo "sha256=$pin" >> "$GITHUB_OUTPUT"
+          if "${current[@]}" verify "$out/$PACKAGE" --archive-sha256 "$ORIGINAL_ARCHIVE" >"$RUNNER_TEMP/rejected.txt" 2>&1; then exit 1; fi
+          grep -F 'Successor archive differs' "$RUNNER_TEMP/rejected.txt"
+      - name: Refuse an unreviewed tracked file on an otherwise valid source
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_INDEX_FILE="$RUNNER_TEMP/changed.index"
+          git read-tree "$SOURCE"
+          blob=$(printf 'test\n' | git hash-object -w --stdin)
+          git update-index --add --cacheinfo "100644,$blob,unreviewed.txt"
+          tree=$(git write-tree)
+          unset GIT_INDEX_FILE
+          changed=$(git -c user.name='Source test' -c user.email='test@example.invalid' commit-tree "$tree" -p "$SOURCE" -m 'Unreviewed test addition')
+          git worktree add --detach "$RUNNER_TEMP/changed" "$changed"
+          if python3 -I "$RUNNER_TEMP/changed/scripts/release/sovereign-work-order-successor.py" \
+            --source "$changed" --manifest-sha256 "$MANIFEST" --historical-archive "$RUNNER_TEMP/packages/$HISTORICAL" \
+            build "$RUNNER_TEMP/refused.zip" >"$RUNNER_TEMP/rejected-source.txt" 2>&1; then exit 1; fi
+          grep -F 'Unexpected additions, modes or changes' "$RUNNER_TEMP/rejected-source.txt"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: sovereign-test-work-orders-1.1.0
+          path: ${{ runner.temp }}/packages/
+          if-no-files-found: error
+
+  installed:
+    needs: package
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.23.3', '24.22.3']
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: sovereign-test-work-orders-1.1.0
+          path: ${{ runner.temp }}/packages
+      - name: Install the produced archives and execute both suites
+        env:
+          PIN: ${{ needs.package.outputs.archive_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/packages"
+          printf '%s  %s\n' "$PIN" "$PACKAGE" "$ORIGINAL_ARCHIVE" "$HISTORICAL" | sha256sum -c -
+          for file in "$HISTORICAL" "$PACKAGE"; do
+            python3 -m zipfile -e "$file" "$RUNNER_TEMP/installed/$file"
+            (cd "$RUNNER_TEMP/installed/$file" && node --test packages/successor-core/test/sovereign-work-order.test.mjs)
+          done
+
+  attest:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [package, installed, historical-discovery]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: sovereign-test-work-orders-1.1.0
+          path: ${{ runner.temp }}/packages
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/packages/AGIJobs-SOVEREIGN-Work-Orders-1.1.0.zip

@@ -1,0 +1,19 @@
+name: SOVEREIGN work-order successor
+queries:
+  - uses: security-extended
+  - uses: security-and-quality
+paths:
+  - integrations/alpha-agent/sovereign-work-order.mjs
+  - packages/successor-core/src/compiler.mjs
+  - packages/successor-core/src/domain.mjs
+  - packages/successor-core/src/integrity.mjs
+  - packages/successor-core/src/invoice.mjs
+  - packages/successor-core/src/json-file.mjs
+  - packages/successor-core/src/templates.mjs
+  - packages/successor-core/test/sovereign-work-order.test.mjs
+  - scripts/security/test/native-dependency-adapters.test.cjs
+  - vendor/native-adapters/decode-uri-component/index.js
+  - vendor/native-adapters/decode-uri-component/index.cjs
+  - vendor/native-adapters/node-gyp-tar/index.cjs
+  - scripts/release/sovereign-work-order-profile.py
+  - scripts/release/sovereign-work-order-successor.py

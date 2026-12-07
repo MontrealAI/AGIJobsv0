@@ -1,0 +1,27 @@
+{
+  "schema": "agijobsv0/sovereign-work-orders/v1.1",
+  "version": "1.1.0",
+  "base": {
+    "source": "4e51d6aee7b901e42115d44380a15caacb44e940",
+    "tree": "e001d9200e5d67e27e7e97f1fe64f32e0d75338f"
+  },
+  "compiler": {
+    "source": "f62363af2a3ebd1cb8ec0f46f728e6a4ea7cb122",
+    "tree": "55b722b7b32d9a0a6c71931872fc946863a02787",
+    "manifest_sha256": "a166778496d86ac6cabf6f677d94dc7780a5b67fe3bd49d8644d9d16bfbfa50d",
+    "archive_sha256": "985136bc296c03269e2ae77d8fb064ae0e1f61df9203ca6f7228e75d828d339e"
+  },
+  "dependencies": {
+    "source": "83f915b82541df56842bb79c4a2bd4dfc80c6939",
+    "tree": "778ee3ce12c10c35af4d62ea9d659a14af5f13f6"
+  },
+  "combined_parent_tree": "4443ca63a8a01b457d50cfcf9e0c2e5707b7464e",
+  "controls_sha256": {
+    ".github/codeql/sovereign-work-order-successor.yml": "cc79101977afb0669ac4425e51a1e8139b59b61652771abd3de2b172756a90d6",
+    ".github/workflows/sovereign-work-order-successor-scan.yml": "9068e33d539fc70b175a0d4036a52aedf462703a9e97397c7ebfd8a5efae17ff",
+    ".github/workflows/sovereign-work-order-successor.yml": "3b67c1b37cf2daa006dd2beb091aef45927297787058fc4f301a3352be2f5437",
+    "docs/sovereign-work-orders/README.fr.md": "74100d4ca668a67ca625ac9704d058a10fefe4c7555bba9874829b089e8ceac1",
+    "docs/sovereign-work-orders/README.md": "9680e57e3c7b1b663d1a180ba8a014d72bddc3cee01cb80bf81be59802120a6e",
+    "scripts/release/sovereign-work-order-successor.py": "140ee32e4899d2b1e87ebb54de6edce99f285cc0140bdf3fc0001f3341a46c44"
+  }
+}
