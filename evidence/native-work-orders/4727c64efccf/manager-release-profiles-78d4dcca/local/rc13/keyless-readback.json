@@ -1,0 +1,93 @@
+{
+  "archiveSha256": "043167af7e867f862830fa44cf1a57926f1f39d01de32ad4f5ea20cd8c794872",
+  "certifiedBlocks": 12,
+  "publicMembers": 27,
+  "release": "rc13",
+  "results": [
+    {
+      "accounting": {
+        "authorized_costs": 0,
+        "available": 0,
+        "native_fees": "15",
+        "native_fees_by_payer": {
+          "reviewer-0": "3",
+          "sponsor-0": "9",
+          "worker-0": "3"
+        },
+        "paid": 11,
+        "principal": 11,
+        "refunded": 0,
+        "reserved": 0
+      },
+      "agreementId": "947c2ea4ecea6aa1a0695986009df9766efe4b1fa904f07c65b679764dbdd074ac388ee20594bf8c09c5f86f92e74718:d3988bc6393b46903a093b2ad2b56a6a677b4168827d8f909d5e90a69ca7a5d080b12e05ddaf64fae1fc6cec0d6fe64e",
+      "finalHead": {
+        "block_id": "ab8a5bc92c3c92f578a6360308f802a4ebb867c598ad5db6703852c61339b5e6cd19cf47357895e046b4580f0d919bfa:2dd770310cd379fa30a1edebaad265edc91a26eb986a4d63ffebad87570d5bc669d78327b7c2edc904bb55afae9a6cb3",
+        "chain_id": "93638944fcd3be6ac235016ada22ab637d0b3fba46a38f312e59cae96579f938688fff41ca1623917fc42a6b3205e91c:9c0f0d9d505133f1b7e788964e9b29052f84cb3c7eade2db9b96bfe7d2173fce632ff011c0624a79dde7d4d511ed7f10",
+        "height": 5,
+        "state_root": "a1a6a5975ca5961280d325ac879c847b978bf063a9252abdc0dd1edff9a9dc041709f629df3f7944d0f8427fa9119b18:de20642389cbfd02a40eada804eef84f98fb92abbb691d28e1c70f108770db96a8aa3550d18a3533bc21a4a1dbaf047b"
+      },
+      "jobId": "b7c425e2f6aea87778767e289de377ce78307b5faa299c4caed4702e79195004",
+      "name": "legacy",
+      "source": "8aa36391db8cadd0fc80e74527261f6de66e31f9",
+      "status": "settled"
+    },
+    {
+      "accounting": {
+        "authorized_costs": 0,
+        "available": 0,
+        "native_fees": "15",
+        "native_fees_by_payer": {
+          "reviewer-0": "3",
+          "sponsor-0": "9",
+          "worker-0": "3"
+        },
+        "paid": 11,
+        "principal": 11,
+        "refunded": 0,
+        "reserved": 0
+      },
+      "agreementId": "5898fb3bf009de49e82ae5af41462721d48311f462a0f1450a3beb05b53cfdb3223bfe421955a4f6dc7f1613b05e6e01:57b269d891ac6af3de41caae16007d3c7e6d45cf247402a523872ab9619b97dcddcc1e07a23d2c642f63fd068eb3aeff",
+      "finalHead": {
+        "block_id": "8665527ef32c60670eb970475c7e93f1effe4447e0d4e3f4e39d351bae0e182baee4efdc6fc58368030901ee562082f5:9d736ced898a1903f1d502678a31e780ff260248811f511dd983126ad7d0ce926c7a3c1b28b265a774c52c190b5afb2e",
+        "chain_id": "86a58f2df009d62377e726416de809b21e11003fbd0cef6c1c41e303c0e9f56401b931e6b6da6d5bfb217d36fb825844:7874a399f5354c694b3741d522075fd333c963ae00c23693c6a90679eb03584851b5bacf52a0248dcb0c8b7ff888d78c",
+        "height": 5,
+        "state_root": "c832b6c1b8569ffdd4ebabde1e11ab1e4534340a1fe22ea85ee985c80709eb9f661bb3ac8825c7a70c42448a5e6e08cf:199f0a4746324f68910fbca7217a6c6cf61517663fe70d247ec92403afd4eb0ae6669c75f6ceaf8efc8bcf82009192f9"
+      },
+      "jobId": "@fc.lovqbvbj3zppgfdyj7ohg3f3dnulhalklrl5khwtsr6aiv3yg24q",
+      "name": "bound",
+      "source": "8aa36391db8cadd0fc80e74527261f6de66e31f9",
+      "status": "settled"
+    },
+    {
+      "accounting": {
+        "authorized_costs": 0,
+        "available": 0,
+        "commission_fee": {
+          "payer": "sponsor-0",
+          "units": "3"
+        },
+        "paid": 0,
+        "principal": 11,
+        "refunded": 11,
+        "reserved": 0,
+        "resolution_fee": {
+          "payer": "worker-0",
+          "units": "3"
+        }
+      },
+      "agreementId": "8c84ccb234d00e93d4786c62e199789dbf4f00782fcd40ac6bc58913dbd1d4b5779fbdc7d23394b507a4ef10fdc0e61a:7b51bb25d25fa3ba019ab3a27c677b7baba25524a7af727f273b2bf83eae9eb9ec56025fe0144cd8e06ea46ef1f41dcb",
+      "finalHead": {
+        "block_id": "65b23f2b87692c9a1c7b32de10423b971de9be756d22a41371997cf7bee57d67ebddbfe016929bf9071fe15a99784248:c283a2d2f012aa75e7403c5bbfeeef2ba5cd5ae60bdf0a1b3fd5c1c8baa6c96b15d55ef29069bb626abf19eb33137603",
+        "chain_id": "580ba5e871a8f1a7307d319da3dd104491596f04521fb8602ba317fdd7a3dbb73d81bbb924540c17721c30042ea8ef2f:39e3294f747b7c1d13d66b5ab3fafdf3595d9c8b9f9eac7620c4aae186c01e30d1585751fe278d2a00fea4d71de974ae",
+        "height": 2,
+        "state_root": "b7f123f18bf077d3d71a40b06e62820c0d8148b2174cd03606aaa32520e4802d793d835ae98a4bf4c8dd8780874ade8b:8eaf77ae361c51854664c6d72a024291ac666b305ae2f6e36e3c988d8b1ab6918798924c08a4b84bfe46f1bd404e34c2"
+      },
+      "jobId": "@fc.pa6qz3mzfm3r2wuzv7j4n3tsrkyh5yu7qd2v6jjs7s25uzr77h2q",
+      "name": "cancellation",
+      "source": "8aa36391db8cadd0fc80e74527261f6de66e31f9",
+      "status": "refunded"
+    }
+  ],
+  "scope": "one-administrator valueless TEST; settlement disclosures intentionally private; full public refund replay",
+  "source": "8aa36391db8cadd0fc80e74527261f6de66e31f9"
+}

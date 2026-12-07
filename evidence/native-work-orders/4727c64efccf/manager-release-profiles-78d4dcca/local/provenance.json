@@ -1,0 +1,70 @@
+{
+  "alpha": {
+    "repository": "MontrealAI/AGI-Alpha-Agent-v0",
+    "source": "1e1119a5d5ebfe31dda76c70d5d3310e8d6800dc",
+    "tree": "7b956fcceea2cd94c304739062f29cba209e1154"
+  },
+  "entrypoint": "scripts/integrations/qualify_sovereign_work.py --foundation-release RELEASE --trusted-source SOURCE --jobs INSTALLED_WORK_ORDERS --alpha ALPHA_CHECKOUT --fleet FLEET_CHECKOUT --public-evidence NEW_PUBLIC_ZIP",
+  "fleet": {
+    "repository": "MontrealAI/AGI-Fleet-Linux",
+    "source": "ba4a94d40caa2fc0b498097fe7f0fe5ffbeb674b",
+    "tree": "337421f12c1d1ed84f8b466311d73c15fc198aff"
+  },
+  "jobs": {
+    "bytes": 119074,
+    "installedSource": {
+      "authority": "none",
+      "manifest_sha256": "7f5c43b1aec6b23d8f23d52fed4e6b5a69c8131fb8f2b1884bc50beba1693ea7",
+      "predecessor_sha256": "e87905a922a98ee358721375b5af63d17f88ee19f05960e6319db41661bc147d",
+      "profile": "jobs-sovereign-work-orders",
+      "scope": "unsigned SOVEREIGN TEST catalog work orders",
+      "source": "4727c64efccf0461cbc04c6f28e501f80de69566",
+      "tracked_files": 5294,
+      "tree": "9d5b3863c8ff2e52aa891b1ed1b2471473650c75",
+      "version": "1.2.0"
+    },
+    "repository": "MontrealAI/AGIJobsv0",
+    "sha256": "010e984cd292827f85137204aefa3d20b7b78b988a34302edbc9531d4aecc3fd",
+    "url": "https://raw.githubusercontent.com/MontrealAI/AGIJobsv0/69d3b8d44ebd6aa4269d5195d72c327ce3622b26/evidence/native-work-orders/4727c64efccf/AGIJobs-SOVEREIGN-Work-Orders-1.2.0.zip"
+  },
+  "manager": {
+    "profileSha256": "107541f44e7df4800001b883350e47c1ad0b4bb8f045d9fd6b63923259ee733a",
+    "qualifierSha256": "adce78237f9aa1fccb60f68513afd324c30110fc965751f2803c25a331a6327c",
+    "repository": "MontrealAI/AGIJobManager",
+    "source": "78d4dcca8fce86241123556d9598ddc4fecc164d",
+    "tree": "f0260529c45007be834828b97b0c79c80f8c1c23",
+    "workflowSha256": "f8951ad185d8bade1ceaff77d9def1c3eee764ced2351fe2383cb0b9789f94a6"
+  },
+  "reader": "verify-native-receipt.py PUBLIC_ZIP --release RELEASE",
+  "runtime": {
+    "ethers": "6.17.0",
+    "fleetLockSha256": "2a50c4ebbe6dae4f3a7b52e6236fd5763e4c106793478b77d2be9dbf9b61b3c2",
+    "node": "v24.22.3",
+    "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)"
+  },
+  "scope": "Single-administrator disposable valueless TEST histories; private delivery packets and signing keys are excluded. Each public archive contains two independently commissioned five-block settlements and one two-block cancellation/refund.",
+  "wallets": {
+    "rc12": {
+      "agreementSource": "86b5dbd2a4f0d455a1c33411423fd4a91e31b2aa",
+      "installedWalletClosureSha256": "f23f783b5569027a11d5225fbaffa2aaf884105a63cd424e1616f095e67ef317",
+      "installedWalletMembersMatchedToDistribution": 709,
+      "keylessReadbackSha256": "7123bcf523b069d30e79d827d4573f95c9a8e39ff7d0afeaf4b56634f1e9b79f",
+      "managerReportSha256": "954077ffaa687c76c46a94a5c2bee8d433f55597a415e343464f4ef5afe22575",
+      "publicArchiveSha256": "a10b5d9a2da90d183d5e61c87be66c68f5a237517da0019b85ddbbf7e5445b77",
+      "publishedWheelSha256": "42e11f9d8785177619185d01a7aae1ece285920780accd10e08af76060533e39",
+      "python": "Python 3.12.16",
+      "wasmtime": "51.0.0"
+    },
+    "rc13": {
+      "agreementSource": "8aa36391db8cadd0fc80e74527261f6de66e31f9",
+      "installedWalletClosureSha256": "eedb61c5e092a52982521503f2a60adc4254c73fd8984e403607f05f76ec7605",
+      "installedWalletMembersMatchedToDistribution": 810,
+      "keylessReadbackSha256": "93f12baca387e01e751854e08681b0d5e6d90d115a25e3f9ed519e38b185eb3f",
+      "managerReportSha256": "1067c42907915830e6cd54cacf6c46d9f1d5b49186ca0bb82172ca9011d7f863",
+      "publicArchiveSha256": "043167af7e867f862830fa44cf1a57926f1f39d01de32ad4f5ea20cd8c794872",
+      "publishedWheelSha256": "546d503338fc85fbc708fac860fb5c3200ec84e320d9cd40a20f8e56439eb5de",
+      "python": "Python 3.12.16",
+      "wasmtime": "51.0.0"
+    }
+  }
+}
