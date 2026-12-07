@@ -1,0 +1,19 @@
+{
+  "schema": "agijobsv0/sovereign-work-orders/v1",
+  "profile": "jobs-sovereign-work-orders-v1",
+  "version": "1.0.0",
+  "historical_source": "4e51d6aee7b901e42115d44380a15caacb44e940",
+  "historical_tree": "e001d9200e5d67e27e7e97f1fe64f32e0d75338f",
+  "files": {
+    "LICENSE": "70842e0e7ae73b3ce65baa06a1c62b466bdb694570301969031cc48d9ac705d1",
+    "integrations/alpha-agent/README.md": "e03df1b59e7d6cbb7f000d6b37f7135004387aa7d4d9f56a157864fb6eca27d1",
+    "integrations/alpha-agent/sovereign-work-order.mjs": "5423e01da0b2cda1262c286d204f57f8ff03b5f0e71f0ccca41d40f31d901dd8",
+    "packages/successor-core/src/compiler.mjs": "5e4fc86d78af7a22e915d8b19803fc219cb68b9b73201f47cf1f643f19380762",
+    "packages/successor-core/src/domain.mjs": "2869bb750a408e12ada19f6d0b216d47c3b9f67fc66039db4372dae8430e47a3",
+    "packages/successor-core/src/integrity.mjs": "164000134cc9c8b54209c420a348e3e5c324ebf7ff8f71fc84dc44812345c428",
+    "packages/successor-core/src/invoice.mjs": "c75f1e83f4465f7fd390a5a4cedb78bf0fc4c176b39d8999e4ea65a3624e71d4",
+    "packages/successor-core/src/json-file.mjs": "df04b49fc37cd61810fa1bfaf9c9dd51edd8f770f8096f53af07b4cd57f82ed1",
+    "packages/successor-core/src/templates.mjs": "bc035b1c38b36d2db24031ac92fb193946df9cf4f180120394506a8802be2b31",
+    "packages/successor-core/test/sovereign-work-order.test.mjs": "6912970f33806c44c0feab751e7c82fd905bf911c883293903e7fb7f6ae6ade3"
+  }
+}

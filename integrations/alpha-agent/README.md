@@ -347,3 +347,19 @@ was 100 base units. This is historical local evidence, not production approval.
 The large raw artifact and disposable identity are not published in this repository.
 The exact 8 MiB and 8 MiB + 1 boundaries are separately covered by reader tests;
 they are not mislabeled as signed end-to-end missions.
+
+## Native SOVEREIGN TEST catalog order / Mandat de catalogue SOVEREIGN TEST
+
+Select the sealed evidence order from Alpha's verified `sovereign-order` export.
+The separate native TEST work order commits to the exact handoff, Alpha runtime
+and parent order. Its scope is the catalog reconciliation delivery. The sponsor
+sets native units, roles and the certified block deadline separately in Manager.
+
+```sh
+umask 077
+node integrations/alpha-agent/sovereign-work-order.mjs alpha-order.json EVIDENCE-JOB-ID > work-order.json
+```
+
+Le budget d’origine garde sa devise et sa portée. Le commanditaire approuve
+séparément le montant et les rôles du mandat TEST.
+[Parcours coordonné](https://github.com/MontrealAI/AGIJobManager/blob/main/docs/successor/SOVEREIGN_TEST.md)
