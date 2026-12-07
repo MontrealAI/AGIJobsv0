@@ -1,0 +1,91 @@
+{
+  "aggregate": {
+    "certifiedBlocks": 24,
+    "finalJobEscrowTest": 0,
+    "foundations": 2,
+    "independentChains": 6,
+    "nativeFeesTest": 72,
+    "paidTest": 44,
+    "refundedTest": 22,
+    "totalOperatingCosts": "unmeasured"
+  },
+  "alpha": "1e1119a5d5ebfe31dda76c70d5d3310e8d6800dc",
+  "context": "fresh single-administrator valueless local TEST",
+  "files": {
+    "README.md": {
+      "bytes": 3449,
+      "sha256": "09391084fd54aae3beba7da773e82cb0b110ab3ba6254c242c84392d697a98ab"
+    },
+    "default.json": {
+      "bytes": 637,
+      "sha256": "204c4db3e4c4158a31915966d02e97fd161de5a420dda426b9ef17f5c077a5a9"
+    },
+    "rc12-readback.json": {
+      "bytes": 4754,
+      "sha256": "86bbd0bb4860aa646a865019633d5db69860354f329dbe0024482d717f983bd2"
+    },
+    "rc12.json": {
+      "bytes": 1061,
+      "sha256": "954077ffaa687c76c46a94a5c2bee8d433f55597a415e343464f4ef5afe22575"
+    },
+    "rc12.zip": {
+      "bytes": 2916657,
+      "sha256": "7f6b8f635c4354a9b13659e12e3a9e59d965abfd4b6110805e73c78ae7e81b03"
+    },
+    "rc13-authenticated-readback.json": {
+      "bytes": 4754,
+      "sha256": "6972f886e67922d84dde7e1083efee5daa79d6c8c23ebff7ccf623a8861b972d"
+    },
+    "rc13-readback.json": {
+      "bytes": 4754,
+      "sha256": "6972f886e67922d84dde7e1083efee5daa79d6c8c23ebff7ccf623a8861b972d"
+    },
+    "rc13.json": {
+      "bytes": 1125,
+      "sha256": "1067c42907915830e6cd54cacf6c46d9f1d5b49186ca0bb82172ca9011d7f863"
+    },
+    "rc13.zip": {
+      "bytes": 2916550,
+      "sha256": "e750e98167554b32290968410e37a0561c3e227785f46e502f5668468fada3a3"
+    },
+    "verify_native_receipt.py": {
+      "bytes": 5930,
+      "sha256": "090c128fe54845e80a0437662fca0c4a1c961419660c66b72679b4219a8bce56"
+    }
+  },
+  "fleet": "ba4a94d40caa2fc0b498097fe7f0fe5ffbeb674b",
+  "jobs": "4727c64efccf0461cbc04c6f28e501f80de69566",
+  "jobsDistributionSha256": "010e984cd292827f85137204aefa3d20b7b78b988a34302edbc9531d4aecc3fd",
+  "legacyRuntimeCompatibilityArchiveSha256": "0352979be8a727d258bdcce7127ffa5c9f73d63d6e277b5c03d86d6ba4b0defe",
+  "manager": "eb8f301cd2863ed148f6a6000a76009f1cb10c67",
+  "managerPr": "https://github.com/MontrealAI/AGIJobManager/pull/1632",
+  "managerTree": "36c0b86c88380fd496ba4d656d3478863cb8821d",
+  "releases": {
+    "rc12": {
+      "source": "86b5dbd2a4f0d455a1c33411423fd4a91e31b2aa",
+      "wheelSha256": "42e11f9d8785177619185d01a7aae1ece285920780accd10e08af76060533e39"
+    },
+    "rc13": {
+      "source": "8aa36391db8cadd0fc80e74527261f6de66e31f9",
+      "wheelSha256": "546d503338fc85fbc708fac860fb5c3200ec84e320d9cd40a20f8e56439eb5de"
+    }
+  },
+  "sourceOnlyPolicy": {
+    "earlyEmbeddedPreparation": "accepted only before the first native import; canonical module/namespace locations checked",
+    "independentReview": "independent internal review of source closure, execution provenance, namespace resources, EVM escrow/reviewer and preservation",
+    "lateOrdinaryPreimport": "refused after clean legitimate wallet module imported with ordinary cache configuration",
+    "lateSourceOnlyPreimport": "refused even for real wallet modules if loaded before the authenticated finder",
+    "namespaceResources": "Both qualification and qualification.prague return identical released 5,653-byte contracts.json, SHA256 9a809b4d331bd710af5210158a0c696f52b21d8f3a6c15cbf3cf5d5ae42cc20b",
+    "officialAndAuthenticatedRC13ReadbacksIdentical": true,
+    "perModuleDigest": "SHA256 is checked immediately before the canonical Python source bytes are compiled",
+    "priorProfile": "557542b9b6f1f3c12b4e487053bc25f284396b19",
+    "pythonStartupArguments": [
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/null"
+    ],
+    "releaseRegressionTestsPerWallet": 10,
+    "walletMembers": 810,
+    "workOrderCompilerSha256": "5423e01da0b2cda1262c286d204f57f8ff03b5f0e71f0ccca41d40f31d901dd8"
+  }
+}
