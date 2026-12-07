@@ -23,6 +23,14 @@
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.12",
     "typescript": "^5.5.3",
-    "vite": "^6.4.3"
+    "vite": "6.4.6"
+  },
+  "overrides": {
+    "eslint": {
+      "cross-spawn": "7.1.2"
+    },
+    "ethers": {
+      "ws": "8.23.1"
+    }
   }
 }
