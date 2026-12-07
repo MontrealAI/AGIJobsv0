@@ -1,0 +1,26 @@
+{
+  "baseCommit": "fdfd2da848024013941c4fee9f602a84b0a7499a",
+  "baseTree": "5860b783f9cf914c5b103a717c7a832375f1abf7",
+  "executionApproved": false,
+  "generatedFilesOutOfScope": false,
+  "gitAndIndexVerified": true,
+  "holds": [
+    "QUALIFIED_PREREQUISITE_MAIN_REQUIRED",
+    "INSTALLED_ARCHIVE_NATIVE_QUALIFICATION_REQUIRED",
+    "FRESH_FINAL_SOURCE_SCANNER_ACCEPTANCE_REQUIRED",
+    "EIGHT_TRUE_QUALITY_OWNER_DISPOSITIONS_REQUIRED",
+    "EXACT_FINAL_SOURCE_HOSTED_QUALIFICATION_REQUIRED",
+    "EXPLICIT_PUBLICATION_PROFILE_APPROVAL_REQUIRED"
+  ],
+  "inputCount": 5294,
+  "manifestSha256": "7f5c43b1aec6b23d8f23d52fed4e6b5a69c8131fb8f2b1884bc50beba1693ea7",
+  "profile": "jobs-sovereign-integration-v1",
+  "publicationApproved": false,
+  "releaseQualified": false,
+  "scope": "installed",
+  "settlementApproved": false,
+  "sourceBytes": 212533059,
+  "sourceCommit": "4727c64efccf0461cbc04c6f28e501f80de69566",
+  "sourceTree": "9d5b3863c8ff2e52aa891b1ed1b2471473650c75",
+  "state": "INTEGRATION_SOURCE_VERIFIED"
+}
