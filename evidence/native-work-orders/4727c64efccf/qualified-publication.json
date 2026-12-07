@@ -1,0 +1,65 @@
+{
+  "profile": "jobs-sovereign-work-orders-v1.2.0",
+  "scope": "Unsigned TEST catalog work orders",
+  "sourceCommit": "4727c64efccf0461cbc04c6f28e501f80de69566",
+  "sourceTree": "9d5b3863c8ff2e52aa891b1ed1b2471473650c75",
+  "subject": {
+    "path": "AGIJobs-SOVEREIGN-Work-Orders-1.2.0.zip",
+    "bytes": 119074,
+    "sha256": "010e984cd292827f85137204aefa3d20b7b78b988a34302edbc9531d4aecc3fd"
+  },
+  "workflow": {
+    "id": 47764116775,
+    "url": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47764116775",
+    "event": "push",
+    "head": "4727c64efccf0461cbc04c6f28e501f80de69566",
+    "ref": "refs/heads/main",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 146445224600,
+        "name": "qualify",
+        "conclusion": "success",
+        "completedAt": "2026-12-07T06:49:10Z",
+        "href": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47764116775/job/146445224600"
+      },
+      {
+        "id": 146453725047,
+        "name": "installed (24.22.3)",
+        "conclusion": "success",
+        "completedAt": "2026-12-07T07:17:43Z",
+        "href": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47764116775/job/146453725047"
+      },
+      {
+        "id": 146453725207,
+        "name": "installed (22.23.3)",
+        "conclusion": "success",
+        "completedAt": "2026-12-07T07:28:40Z",
+        "href": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47764116775/job/146453725207"
+      },
+      {
+        "id": 146470695693,
+        "name": "Native catalog settlement and successor replay on RC.12 TEST",
+        "conclusion": "success",
+        "completedAt": "2026-12-07T07:33:17Z",
+        "href": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47764116775/job/146470695693"
+      },
+      {
+        "id": 146472763348,
+        "name": "attest",
+        "conclusion": "success",
+        "completedAt": "2026-12-07T07:41:23Z",
+        "href": "https://github.com/MontrealAI/AGIJobsv0/actions/runs/47764116775/job/146472763348"
+      }
+    ]
+  },
+  "verification": {
+    "cli": "2.106.1",
+    "bundleSha256": "e55fb9561ade7b920218591a28809bf0d6eca86770b637e179387ddea5624a95",
+    "outputSha256": "9f2eafa2cfed40f1daf320724b993c6b006ca8a107a4ee4809e786450d997b8e",
+    "command": "gh attestation verify AGIJobs-SOVEREIGN-Work-Orders-1.2.0.zip \\\n  --bundle main-provenance.sigstore.jsonl \\\n  --repo MontrealAI/AGIJobsv0 \\\n  --signer-workflow MontrealAI/AGIJobsv0/.github/workflows/sovereign-integration-source.yml \\\n  --source-digest 4727c64efccf0461cbc04c6f28e501f80de69566 \\\n  --source-ref refs/heads/main --deny-self-hosted-runners",
+    "opposedSourceRejected": true,
+    "changedBytesRejected": true,
+    "publicProvider": "https://api.github.com/repos/MontrealAI/AGIJobsv0/attestations/sha256:010e984cd292827f85137204aefa3d20b7b78b988a34302edbc9531d4aecc3fd"
+  }
+}
