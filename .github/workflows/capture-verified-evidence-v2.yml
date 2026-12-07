@@ -1,0 +1,62 @@
+name: Capture final public scans and original dependency audit outcomes
+
+on:
+  push:
+    branches:
+      - evidence/sovereign-codeql-acquisition-v1
+    paths:
+      - '.github/workflows/capture-verified-evidence-v2.yml'
+      - 'evidence-tools/capture_public_followups.py'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  capture:
+    if: github.repository == 'MontrealAI/AGIJobsv0' && github.ref == 'refs/heads/evidence/sovereign-codeql-acquisition-v1'
+    name: Capture follow-up original ${{ matrix.artifact_id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        artifact_id:
+          - '16034392685'
+          - '16033409723'
+          - '16033789867'
+          - '16034307242'
+          - '16034172259'
+          - '16031977879'
+          - '16031284624'
+          - '16034305141'
+          - '16032888302'
+    env:
+      ARTIFACT_ID: ${{ matrix.artifact_id }}
+    steps:
+      - name: Read the acquisition source
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify the acquisition program and fetch the original Git objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          tool=evidence-tools/capture_public_followups.py
+          test "$(git hash-object -- "$tool")" = ce3f1defff6d8da76db912503d252aa1662ffca1
+          printf '%s  %s\n' '69c2418dac301953031c150937aa8aba20bae1ea2de1ebd633ac0a85d4439892' "$tool" | sha256sum --check --strict
+          source=$(python3 -I "$tool" source "$ARTIFACT_ID")
+          git remote add original-source https://github.com/MontrealAI/AGIJobsv0.git
+          git config remote.original-source.promisor true
+          git config remote.original-source.partialclonefilter blob:none
+          git -c protocol.version=2 fetch --quiet --no-tags --filter=blob:none --depth=1 original-source "$source"
+          test "$(git rev-parse --verify "$source")" = "$source"
+      - name: Read back the verified public ZIP and its complete scanner or dependency audit record
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I evidence-tools/capture_public_followups.py capture "$ARTIFACT_ID"
