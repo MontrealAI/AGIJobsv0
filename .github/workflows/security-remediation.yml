@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 env:
-  JOBS_SOVEREIGN_MANIFEST_SHA256: bd7bfbd1bd15264410be55f55c392ee604eb94e2bee7bd3e0e28f8ef22190f89
+  JOBS_SOVEREIGN_MANIFEST_SHA256: 7f5c43b1aec6b23d8f23d52fed4e6b5a69c8131fb8f2b1884bc50beba1693ea7
 
 concurrency:
   group: security-regressions-${{ github.ref }}
