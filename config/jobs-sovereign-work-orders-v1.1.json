@@ -12,10 +12,10 @@
     "archive_sha256": "985136bc296c03269e2ae77d8fb064ae0e1f61df9203ca6f7228e75d828d339e"
   },
   "dependencies": {
-    "source": "2ba6ee673f721c92c41143404bda8027bf9b9e43",
-    "tree": "a3bdda3e17404b961ef2562cd91246ed169a5d33"
+    "source": "27cbef43ec6d6c39e9774369bf7633b4c42b7f67",
+    "tree": "26a7f87ca204e58efa022bfa16e9eff0191b2d40"
   },
-  "combined_parent_tree": "d8aafc193165d587d7835625edf76be0746f4d21",
+  "combined_parent_tree": "9326a7251e95936809fbdf0d155712918eee45b7",
   "controls_sha256": {
     ".github/codeql/sovereign-work-order-successor.yml": "cc79101977afb0669ac4425e51a1e8139b59b61652771abd3de2b172756a90d6",
     ".github/workflows/sovereign-work-order-successor-scan.yml": "ec9ca6bd24492f69c44caec74e68288a7052f2159877c17012b5263488fd1759",

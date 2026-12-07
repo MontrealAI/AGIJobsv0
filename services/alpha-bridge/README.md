@@ -25,25 +25,27 @@ flowchart LR
 
 ## Running locally
 
+From the repository root, install the locked dependencies and start the bridge on the loopback address used below.
+
 ```bash
-cd services/alpha-bridge
-npm install
-node src/server.js
+npm ci
+ALPHA_BRIDGE_BIND=127.0.0.1:50051 node services/alpha-bridge/src/server.js
 ```
 
 Set `ALPHA_AGENT_URL` to point the proxy at your Alpha agent deployment. Use `grpcurl` to test the bridge:
 
 ```bash
-grpcurl -plaintext -d '{"utterance":"summarise the job"}' localhost:50051 agi.alpha.bridge.v1.AlphaBridge/Plan
+grpcurl -plaintext -import-path services/alpha-bridge/proto -proto alpha_bridge.proto \
+  -d '{"utterance":"summarise the job"}' localhost:50051 agi.alpha.bridge.v1.AlphaBridge/Plan
 ```
 
 ## Docker image
 
-The root `containers.yml` workflow builds and scans the accompanying Dockerfile. To run locally:
+The `containers.yml` workflow builds the bridge and tests its gRPC listener. Build from the repository root so the image receives the root lockfile and its vendored packages. This command publishes the bridge’s default container port 50052 on local port 50051.
 
 ```bash
-docker build -t alpha-bridge .
-docker run --rm -p 50051:50051 -e ALPHA_AGENT_URL=https://alpha-agent alpha-bridge
+docker build -f services/alpha-bridge/Dockerfile -t alpha-bridge .
+docker run --rm -p 127.0.0.1:50051:50052 -e ALPHA_AGENT_URL=https://alpha-agent alpha-bridge
 ```
 
 This proxy keeps the superintelligent machine’s orchestration stack accessible to gRPC clients while retaining owner-level control
