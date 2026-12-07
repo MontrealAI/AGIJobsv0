@@ -15,5 +15,10 @@
   "dependencies": {
     "ethers": "^6.11.1",
     "zod": "4.6.6"
+  },
+  "overrides": {
+    "ethers": {
+      "ws": "8.23.1"
+    }
   }
 }

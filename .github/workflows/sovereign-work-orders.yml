@@ -1,0 +1,67 @@
+name: Verify historical SOVEREIGN TEST sealed work-order package 1.0.0
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/sovereign-work-orders.yml
+      - config/jobs-sovereign-work-orders-v1.json
+      - integrations/alpha-agent/**
+      - packages/successor-core/**
+      - scripts/release/sovereign-work-order-profile.py
+  push:
+    branches: [main]
+    paths: [config/jobs-sovereign-work-orders-v1.json]
+
+permissions:
+  contents: read
+
+jobs:
+  work-orders:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    env:
+      SOURCE: f62363af2a3ebd1cb8ec0f46f728e6a4ea7cb122
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+      - run: git fetch --no-tags --depth=1 origin 4e51d6aee7b901e42115d44380a15caacb44e940
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24.22.3
+          package-manager-cache: false
+      - name: Verify exact source, rebuild and test the downloaded layout
+        env:
+          MANIFEST_SHA256: a166778496d86ac6cabf6f677d94dc7780a5b67fe3bd49d8644d9d16bfbfa50d
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/sovereign-work-orders"
+          mkdir "$out"
+          package="$out/AGIJobs-SOVEREIGN-Work-Orders-1.0.0.zip"
+          profile=(python3 -I scripts/release/sovereign-work-order-profile.py --source "$SOURCE" --manifest-sha256 "$MANIFEST_SHA256")
+          "${profile[@]}" build "$package" > "$out/qualification.json"
+          "${profile[@]}" build "$RUNNER_TEMP/work-orders-rebuilt.zip" >/dev/null
+          cmp "$package" "$RUNNER_TEMP/work-orders-rebuilt.zip"
+          pin="$(sha256sum "$package" | cut -d' ' -f1)"
+          "${profile[@]}" verify "$package" --archive-sha256 "$pin"
+          if "${profile[@]}" verify "$package" --archive-sha256 "$(printf '%064d' 0)" > "$out/substituted-pin.txt" 2>&1; then
+            exit 1
+          fi
+          grep -F 'differs from the independent pin' "$out/substituted-pin.txt"
+          python3 -m zipfile -e "$package" "$RUNNER_TEMP/work-orders-installed"
+          cd "$RUNNER_TEMP/work-orders-installed"
+          node --test packages/successor-core/test/sovereign-work-order.test.mjs > "$out/installed-tests.txt"
+      - name: Attest the selected main package
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.sha == 'f62363af2a3ebd1cb8ec0f46f728e6a4ea7cb122'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ${{ runner.temp }}/sovereign-work-orders/AGIJobs-SOVEREIGN-Work-Orders-1.0.0.zip
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: agijobs-sovereign-work-orders-1.0.0
+          path: ${{ runner.temp }}/sovereign-work-orders/
+          if-no-files-found: error

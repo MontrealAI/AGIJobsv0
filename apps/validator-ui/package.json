@@ -27,6 +27,9 @@
   },
   "overrides": {
     "postcss": "^8.5.28",
-    "nanoid": "^5.1.6"
+    "nanoid": "^5.1.6",
+    "ethers": {
+      "ws": "8.23.1"
+    }
   }
 }

@@ -14,6 +14,7 @@ ENV \
 RUN apk upgrade --no-cache && apk add --no-cache 'python3>=3.12.16-r0' make g++ 'libexpat>=2.9.0-r0'
 COPY package*.json .npmrc ./
 COPY vendor/braces/braces-3.0.4-agi.1.tgz ./vendor/braces/braces-3.0.4-agi.1.tgz
+COPY vendor/native-adapters/decode-uri-component-0.5.1.tgz vendor/native-adapters/agijobs-node-gyp-tar-1.0.0.tgz ./vendor/native-adapters/
 RUN --mount=type=cache,target=/root/.npm \
     set -eu; \
     npm ci --no-progress --registry=https://registry.npmjs.org/ \
@@ -35,6 +36,7 @@ ENV \
 RUN apk upgrade --no-cache && apk add --no-cache 'python3>=3.12.16-r0' make g++ 'libexpat>=2.9.0-r0'
 COPY package*.json .npmrc ./
 COPY vendor/braces/braces-3.0.4-agi.1.tgz ./vendor/braces/braces-3.0.4-agi.1.tgz
+COPY vendor/native-adapters/decode-uri-component-0.5.1.tgz vendor/native-adapters/agijobs-node-gyp-tar-1.0.0.tgz ./vendor/native-adapters/
 RUN --mount=type=cache,target=/root/.npm \
     set -eu; \
     npm ci --omit=dev --no-progress --registry=https://registry.npmjs.org/ \

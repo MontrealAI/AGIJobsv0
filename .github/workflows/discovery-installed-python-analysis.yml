@@ -22,6 +22,9 @@ jobs:
     name: Installed Python CodeQL analysis
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    env:
+      JOBS_SOVEREIGN_MANIFEST_SHA256: 7f5c43b1aec6b23d8f23d52fed4e6b5a69c8131fb8f2b1884bc50beba1693ea7
+      EXECUTING_WORKFLOW_SHA: ${{ github.workflow_sha }}
     steps:
       - name: Harden runner
         uses: step-security/harden-runner@f4a75cfd619ee5ce8d5b864b0d183aff3c69b55a
@@ -34,6 +37,25 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Select exact installed-source edition
+        id: edition
+        env:
+          EVENT_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          source="$GITHUB_SHA"
+          edition=historical
+          artifact=installed-python-codeql-security-report
+          if git cat-file -e "$EVENT_HEAD:config/sovereign-integration-source-v1.json"; then
+            source="$EVENT_HEAD"
+            edition=sovereign-v1
+            artifact=sovereign-integration-installed-python-codeql-v1
+            git --no-replace-objects checkout --quiet --detach "$source"
+          fi
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$source"
+          printf 'name=%s\nsource=%s\nartifact=%s\n' "$edition" "$source" "$artifact" >> "$GITHUB_OUTPUT"
+          printf 'INSTALLED_SCAN_EDITION=%s\nINSTALLED_SCAN_SOURCE=%s\n' "$edition" "$source" >> "$GITHUB_ENV"
+
       - name: Setup Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -43,6 +65,23 @@ jobs:
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+
+      - name: Replay the historical Discovery profile on its own source
+        if: steps.edition.outputs.name == 'sovereign-v1'
+        run: |
+          set -euo pipefail
+          historical=4e51d6aee7b901e42115d44380a15caacb44e940
+          checkout="$RUNNER_TEMP/historical-discovery-python-source"
+          git --no-replace-objects merge-base --is-ancestor "$historical" "$INSTALLED_SCAN_SOURCE"
+          git -c protocol.allow=never -c protocol.file.allow=always clone --quiet --no-local --no-checkout "$GITHUB_WORKSPACE" "$checkout"
+          git -C "$checkout" -c core.hooksPath=/dev/null checkout --quiet --detach "$historical"
+          cd "$checkout"
+          test "$(git --no-replace-objects rev-parse 'HEAD^{tree}')" = e001d9200e5d67e27e7e97f1fe64f32e0d75338f
+          python3 -I scripts/release/discovery-installed-profile.py --require-git \
+            --manifest-sha256 f7243dfc2ad1f0a67dff89749f76f4bf6ad53b1d771dddd2e7b13c4406b7b1fd \
+            --verifier-sha256 285f7115528fbe9fb9667f301b5dfeb54d2fbfa084c915502a213a1e60ce02e9 \
+            --scope-verifier-sha256 852805ef9be385b949a78cff735517634c2ca0ec9ea5083585311b663e9e2300 \
+            > "$RUNNER_TEMP/historical-discovery-source-proof.json"
 
       - name: Validate complete Python source scope and exact scan identity
         run: |
@@ -54,7 +93,12 @@ jobs:
           const hash = raw => crypto.createHash('sha256').update(raw).digest('hex');
           const configRaw = fs.readFileSync(configPath);
           const workflowRaw = fs.readFileSync(workflowPath);
-          require('./scripts/release/discovery-installed-qualification.cjs').sourceProof({root:process.cwd(),manifestSha256:hash(fs.readFileSync('config/discovery-installed-candidate-v1.json')),verifierSha256:hash(fs.readFileSync('scripts/release/discovery-installed-profile.py')),scopeVerifierSha256:hash(fs.readFileSync('tools/security/discovery-installed-protected-scope.mjs'))});
+          const current = process.env.INSTALLED_SCAN_EDITION === 'sovereign-v1';
+          assert(current || process.env.INSTALLED_SCAN_EDITION === 'historical', 'Unknown installed-source edition');
+          const scopeSchema = current ? 'agijobsv0/sovereign-integration-installed-python-scope/1' : 'agijobsv0/codeql-installed-python-scope/1';
+          if (!current) {
+            require('./scripts/release/discovery-installed-qualification.cjs').sourceProof({root:process.cwd(),manifestSha256:hash(fs.readFileSync('config/discovery-installed-candidate-v1.json')),verifierSha256:hash(fs.readFileSync('scripts/release/discovery-installed-profile.py')),scopeVerifierSha256:hash(fs.readFileSync('tools/security/discovery-installed-protected-scope.mjs'))});
+          }
           const expectedConfig = 'name: agijobsv0-codeql-discovery-installed-python\n\nqueries:\n  - uses: security-extended\n  - uses: security-and-quality\n\npaths:\n  - integrations/alpha-agent\n  - scripts/release\n';
           assert.equal(configRaw.toString('utf8'), expectedConfig, 'Complete Python source policy or standard query suites changed');
           const admitted = file => (file.startsWith('integrations/alpha-agent/') || file.startsWith('scripts/release/')) && /\.py$/i.test(file);
@@ -62,7 +106,35 @@ jobs:
           const git = (...args) => cp.execFileSync('git', ['--no-replace-objects', '-c', 'core.fsmonitor=false','-c','protocol.allow=never','-c','core.hooksPath=/dev/null','-c','core.attributesFile=/dev/null', ...args], {encoding:'utf8', env, maxBuffer:32*1024*1024});
           const source = git('rev-parse','HEAD').trim(), tree = git('rev-parse',source + '^{tree}').trim();
           assert.match(source,/^[a-f0-9]{40}$/); assert.match(tree,/^[a-f0-9]{40}$/);
-          assert.equal(source,process.env.GITHUB_SHA,'Python CodeQL checkout differs from its run source');
+          assert.equal(source,process.env.INSTALLED_SCAN_SOURCE,'Python CodeQL checkout differs from its selected source');
+          const editionEvidence = {};
+          if (current) {
+            assert.equal(git('rev-parse',process.env.EXECUTING_WORKFLOW_SHA + ':' + workflowPath).trim(), git('rev-parse',source + ':' + workflowPath).trim(), 'Executing workflow differs from the selected source workflow');
+            const pin = process.env.JOBS_SOVEREIGN_MANIFEST_SHA256;
+            const manifestFile = 'config/sovereign-integration-source-v1.json';
+            const verifier = 'scripts/release/sovereign-integration-source.py';
+            const manifestBytes = fs.readFileSync(manifestFile);
+            assert.equal(hash(manifestBytes),pin,'Integration source manifest differs from its workflow pin');
+            const manifest = JSON.parse(manifestBytes);
+            assert.equal(manifest.schema,'jobs-sovereign-integration-v1');
+            const entry = manifest.changes[verifier];
+            assert(entry && entry.mode === '100644' && entry.workflowPin === false && /^[a-f0-9]{64}$/.test(entry.sha256), 'Missing exact integration verifier identity');
+            const verifiedProgram = fs.readFileSync(verifier);
+            assert.equal(hash(verifiedProgram),entry.sha256,'Integration source verifier differs from its pinned manifest');
+            const bootstrap = 'import sys; name=sys.argv.pop(1); sys.argv[0]=name; exec(compile(sys.stdin.buffer.read(),name,"exec"),{"__name__":"__main__","__file__":name})';
+            const proof = JSON.parse(cp.execFileSync('python3', ['-I','-c',bootstrap,verifier,'--source',source,'--manifest-sha256',pin,'--mode','tracked'], {input:verifiedProgram,encoding:'utf8',maxBuffer:4*1024*1024}));
+            assert.equal(proof.sourceCommit,source); assert.equal(proof.sourceTree,tree);
+            assert.equal(proof.manifestSha256,pin); assert.equal(proof.gitAndIndexVerified,true);
+            assert(Number.isSafeInteger(proof.inputCount) && proof.inputCount > 0 && Number.isSafeInteger(proof.sourceBytes) && proof.sourceBytes > 0);
+            editionEvidence.edition = {
+              profile:'sovereign-integration-source-v1',manifestSha256:pin,sourceProof:proof,
+              eventSha:process.env.GITHUB_SHA,workflowSha:process.env.EXECUTING_WORKFLOW_SHA,
+              historicalSource:'4e51d6aee7b901e42115d44380a15caacb44e940',
+              historicalProofSha256:hash(fs.readFileSync(process.env.RUNNER_TEMP + '/historical-discovery-source-proof.json')),
+            };
+          } else {
+            assert.equal(source,process.env.GITHUB_SHA,'Historical scanner must retain its original run source');
+          }
           assert.equal(git('diff','--no-ext-diff','--no-textconv','--name-only',source,'--').trim(),'','Tracked source differs before scanning');
           const run = Number(process.env.GITHUB_RUN_ID), attempt = Number(process.env.GITHUB_RUN_ATTEMPT);
           assert(Number.isSafeInteger(run) && run > 0 && Number.isSafeInteger(attempt) && attempt > 0);
@@ -88,14 +160,16 @@ jobs:
           assert(files.includes(configPath) && files.includes(workflowPath),'Python scanner policy and workflow must be tracked in the immutable source');
           assert.deepEqual(git('ls-files','--others','--exclude-standard','-z').split('\0').filter(Boolean).filter(admitted),[],'Nonignored untracked Python scan source is present');
           const requiredSentinelFiles = ['successor-computer-mission-lab.py','successor-computer-worker-launch.py','successor-frontier-mission-lab.py','supplier-adapter-lab.py','supplier-browser-lab.py','supplier_browser_lab_support.py','supplier_node_guard.py','supplier_proof_guard.py'].map(file => 'integrations/alpha-agent/' + file).sort();
+          if (current) requiredSentinelFiles.push('scripts/release/sovereign-work-order-profile.py','scripts/release/sovereign-work-order-successor.py','scripts/release/sovereign-integration-source.py');
+          requiredSentinelFiles.sort();
           assert(requiredSentinelFiles.every(file => files.includes(file)),'Required Python integration receiver source is absent from the immutable tree');
           const requiredExtractedFiles = files.filter(admitted).sort();
           assert(requiredExtractedFiles.length > 0,'Python integration source is absent');
           assert(requiredSentinelFiles.every(file => requiredExtractedFiles.includes(file)),'Required Python receiver source is absent from the mandatory extraction inventory');
           assert.equal(git('rev-parse','HEAD').trim(),source,'Python CodeQL HEAD changed during source validation');
           assert.equal(git('rev-parse','HEAD^{tree}').trim(),tree,'Python CodeQL tree changed during source validation');
-          assert.equal(source,process.env.GITHUB_SHA,'Python CodeQL final source differs from its run source');
-          console.log(JSON.stringify({schema:'agijobsv0/codeql-installed-python-scope/1',source,tree,run,attempt,event:process.env.GITHUB_EVENT_NAME,ref:process.env.GITHUB_REF,configPath,configSha256:hash(configRaw),workflowPath,workflowSha256:hash(workflowRaw),requiredSentinelFiles,requiredExtractedFiles,actualExtractionRequiresSARIF:true}));
+          assert.equal(source,process.env.INSTALLED_SCAN_SOURCE,'Python CodeQL final source differs from its selected source');
+          console.log(JSON.stringify({schema:scopeSchema,...editionEvidence,source,tree,run,attempt,event:process.env.GITHUB_EVENT_NAME,ref:process.env.GITHUB_REF,configPath,configSha256:hash(configRaw),workflowPath,workflowSha256:hash(workflowRaw),requiredSentinelFiles,requiredExtractedFiles,actualExtractionRequiresSARIF:true}));
           NODE
           mkdir -p "$RUNNER_TEMP/discovery-installed-python-report"
           node < "$RUNNER_TEMP/agijobs-python-codeql-source-check.cjs" > "$RUNNER_TEMP/agijobs-python-codeql-source-before.json"
@@ -108,12 +182,26 @@ jobs:
 
       - name: Perform Python CodeQL analysis
         id: codeql_analyze
+        if: steps.edition.outputs.name == 'historical'
         uses: github/codeql-action/analyze@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
         with:
           output: ${{ runner.temp }}/discovery-installed-python-report
 
+      - name: Analyze the exact SOVEREIGN integration Python source
+        if: steps.edition.outputs.name == 'sovereign-v1'
+        uses: github/codeql-action/analyze@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
+        with:
+          output: ${{ runner.temp }}/discovery-installed-python-report
+          category: /sovereign-integration-installed-python/v1
+          ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
+          sha: ${{ steps.edition.outputs.source }}
+          upload: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && 'always' || 'never' }}
+
       - name: Recheck exact source after Python CodeQL analysis
         run: |
+          if [[ "$INSTALLED_SCAN_EDITION" == sovereign-v1 ]]; then
+            cp "$RUNNER_TEMP/historical-discovery-source-proof.json" "$RUNNER_TEMP/discovery-installed-python-report/historical-discovery-source-proof.json"
+          fi
           cp "$RUNNER_TEMP/agijobs-python-codeql-source-before.json" "$RUNNER_TEMP/discovery-installed-python-report/source-scope-before.json"
           node < "$RUNNER_TEMP/agijobs-python-codeql-source-check.cjs" > "$RUNNER_TEMP/discovery-installed-python-report/source-scope-after.json"
 
@@ -126,10 +214,11 @@ jobs:
           const before = JSON.parse(fs.readFileSync(folder + 'source-scope-before.json','utf8'));
           const after = JSON.parse(fs.readFileSync(folder + 'source-scope-after.json','utf8'));
           assert.deepEqual(after,before,'Source identity/scope changed across actual Python analysis');
-          assert.equal(before.source,process.env.GITHUB_SHA);
+          assert.equal(before.source,process.env.INSTALLED_SCAN_SOURCE);
           assert.equal(before.run,Number(process.env.GITHUB_RUN_ID));
           assert.equal(before.attempt,Number(process.env.GITHUB_RUN_ATTEMPT));
-          assert.equal(before.schema,'agijobsv0/codeql-installed-python-scope/1');
+          const current = process.env.INSTALLED_SCAN_EDITION === 'sovereign-v1';
+          assert.equal(before.schema,current ? 'agijobsv0/sovereign-integration-installed-python-scope/1' : 'agijobsv0/codeql-installed-python-scope/1');
           assert.equal(before.actualExtractionRequiresSARIF,true);
           assert(before.requiredSentinelFiles.every(file => before.requiredExtractedFiles.includes(file)),'Required Python receivers are missing from the mandatory extraction inventory');
           const raw = fs.readFileSync(folder + 'python.sarif');
@@ -141,27 +230,45 @@ jobs:
           assert(Array.isArray(scan.invocations) && scan.invocations.length > 0 && scan.invocations.every(invocation => invocation.executionSuccessful === true),'Python scanner did not complete successfully');
           assert(scan.invocations.some(invocation => (invocation.toolExecutionNotifications || []).some(item => item.descriptor?.id === 'codeql-action/overlay-disabled')),'Expected a complete non-overlay Python analysis');
           assert(Array.isArray(scan.results),'Expected complete Python SARIF result array');
-          const extracted = [...new Set(scan.invocations.flatMap(invocation => invocation.toolExecutionNotifications || []).filter(item => item.descriptor?.id === 'py/diagnostics/successfully-extracted-files').flatMap(item => (item.locations || []).map(location => location.physicalLocation?.artifactLocation?.uri)).filter(Boolean))].sort();
+          const diagnostics = scan.invocations.flatMap(invocation => invocation.toolExecutionNotifications || []).filter(item => item.descriptor?.id === 'py/diagnostics/successfully-extracted-files');
+          const locations = diagnostics.flatMap(item => item.locations || []).map(location => location.physicalLocation?.artifactLocation);
+          const extracted = [...new Set(locations.filter(location => location?.uri && (!current || location.uriBaseId === '%SRCROOT%')).map(location => location.uri))].sort();
           assert(extracted.length > 0,'Actual successfully-extracted Python diagnostics are absent');
           const missing = before.requiredExtractedFiles.filter(file => !extracted.includes(file));
           const components = [scan.tool.driver,...(scan.tool.extensions || [])];
           const rules = [...new Set(components.flatMap(component => (component.rules || []).map(rule => rule.id)))].sort();
           assert(rules.length > 0 && rules.every(rule => typeof rule === 'string' && rule.length > 0),'Actual Python rule inventory is absent');
-          const report = {schema:'agijobsv0/codeql-installed-python-extraction/1',source:before.source,tree:before.tree,run:before.run,attempt:before.attempt,event:before.event,ref:before.ref,configPath:before.configPath,configSha256:before.configSha256,workflowPath:before.workflowPath,workflowSha256:before.workflowSha256,sarifSha256:crypto.createHash('sha256').update(raw).digest('hex'),successfulExtractionFiles:extracted,requiredSentinelFiles:before.requiredSentinelFiles,requiredExtractedFiles:before.requiredExtractedFiles,missingRequiredExtractedFiles:missing,ruleIds:rules,rawResultCount:scan.results.length,resultDisposition:'REQUIRES_INDEPENDENT_FINAL_SOURCE_REVIEW'};
+          if (current) assert(!scan.invocations.some(call => (call.toolExecutionNotifications || []).some(note => note.level === 'error')), 'Python CodeQL emitted a tool error');
+          const edition = current ? {edition:before.edition} : {};
+          const schema = current ? 'agijobsv0/sovereign-integration-installed-python-extraction/1' : 'agijobsv0/codeql-installed-python-extraction/1';
+          const report = {schema,...edition,source:before.source,tree:before.tree,run:before.run,attempt:before.attempt,event:before.event,ref:before.ref,configPath:before.configPath,configSha256:before.configSha256,workflowPath:before.workflowPath,workflowSha256:before.workflowSha256,sarifSha256:crypto.createHash('sha256').update(raw).digest('hex'),successfulExtractionFiles:extracted,requiredSentinelFiles:before.requiredSentinelFiles,requiredExtractedFiles:before.requiredExtractedFiles,missingRequiredExtractedFiles:missing,ruleIds:rules,rawResultCount:scan.results.length,resultDisposition:'REQUIRES_INDEPENDENT_FINAL_SOURCE_REVIEW'};
           fs.writeFileSync(folder + 'source-extraction.json',JSON.stringify(report,null,2) + '\n',{flag:'wx',mode:0o600});
           assert.deepEqual(missing,[],'Intended Python integration source was not actually extracted');
           console.log(JSON.stringify({source:before.source,tree:before.tree,extractedFiles:extracted.length,requiredFiles:before.requiredExtractedFiles.length,rawResults:report.rawResultCount,independentResultReviewRequired:true}));
           NODE
+
+      - name: Preserve available successor source receipts when analysis fails
+        if: ${{ failure() && steps.edition.outputs.name == 'sovereign-v1' }}
+        run: |
+          out="$RUNNER_TEMP/discovery-installed-python-report"
+          mkdir -p "$out"
+          if [[ -f "$RUNNER_TEMP/historical-discovery-source-proof.json" ]]; then
+            cp "$RUNNER_TEMP/historical-discovery-source-proof.json" "$out/"
+          fi
+          if [[ -f "$RUNNER_TEMP/agijobs-python-codeql-source-before.json" ]]; then
+            cp "$RUNNER_TEMP/agijobs-python-codeql-source-before.json" "$out/source-scope-before.json"
+          fi
 
       - name: Upload Python CodeQL artefacts
         id: codeql_raw
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: installed-python-codeql-security-report-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ steps.edition.outputs.artifact }}-${{ steps.edition.outputs.source }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/discovery-installed-python-report/python.sarif
             ${{ runner.temp }}/discovery-installed-python-report/source-scope-before.json
             ${{ runner.temp }}/discovery-installed-python-report/source-scope-after.json
             ${{ runner.temp }}/discovery-installed-python-report/source-extraction.json
+            ${{ runner.temp }}/discovery-installed-python-report/historical-discovery-source-proof.json
           if-no-files-found: error

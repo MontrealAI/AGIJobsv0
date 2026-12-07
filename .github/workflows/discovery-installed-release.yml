@@ -21,6 +21,8 @@ on:
         required: true
 permissions:
   contents: read
+env:
+  JOBS_SOVEREIGN_MANIFEST_SHA256: 7f5c43b1aec6b23d8f23d52fed4e6b5a69c8131fb8f2b1884bc50beba1693ea7
 concurrency:
   group: discovery-installed-${{ github.workflow }}-${{ github.sha }}-${{ github.event_name }}
   cancel-in-progress: false
@@ -30,6 +32,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
+      integration: ${{ steps.source.outputs.integration }}
+      jobs_commit: ${{ steps.source.outputs.jobs_commit }}
+      jobs_tree: ${{ steps.source.outputs.jobs_tree }}
       frozen: ${{ steps.source.outputs.frozen }}
       alpha_commit: ${{ steps.source.outputs.alpha_commit }}
       manifest_sha256: ${{ steps.source.outputs.manifest_sha256 }}
@@ -41,6 +46,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24.21.0
@@ -48,12 +54,27 @@ jobs:
         run: node --test scripts/release/discovery-installed-release.test.cjs
       - name: Read source-bound preparation selection
         id: source
+        env:
+          EXPECTED_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           node <<'NODE'
           const fs = require('node:fs'), crypto = require('node:crypto'), assert = require('node:assert/strict');
           const sha = name => crypto.createHash('sha256').update(fs.readFileSync(name)).digest('hex');
           const pin = JSON.parse(fs.readFileSync('config/discovery-installed-alpha-v1.json','utf8'));
           const frozen = pin.status === 'REVIEWED_FINAL_SOURCE';
+          const git = (...args) => require('node:child_process').execFileSync('git',['--no-replace-objects',...args],{encoding:'utf8'}).trim();
+          const commit = git('rev-parse','HEAD');
+          assert.equal(commit,process.env.EXPECTED_COMMIT);
+          const integration = process.env.GITHUB_EVENT_NAME !== 'workflow_dispatch' && fs.existsSync('config/sovereign-integration-source-v1.json');
+          if (integration) {
+            assert.equal(frozen,true,'The integration requires the reviewed Alpha source pin');
+            const manifest='config/sovereign-integration-source-v1.json', verifier='scripts/release/sovereign-integration-source.py';
+            assert.equal(sha(manifest),process.env.JOBS_SOVEREIGN_MANIFEST_SHA256);
+            assert.equal(sha(verifier),JSON.parse(fs.readFileSync(manifest,'utf8')).changes[verifier].sha256);
+            require('node:child_process').execFileSync('python3',['-I','scripts/release/sovereign-integration-source.py',
+              '--source',commit,'--manifest-sha256',process.env.JOBS_SOVEREIGN_MANIFEST_SHA256,'--mode','installed'],{stdio:'inherit'});
+          }
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'integration='+integration+'\njobs_commit='+commit+'\njobs_tree='+git('rev-parse','HEAD^{tree}')+'\n');
           if (frozen) assert.match(pin.commit,/^[a-f0-9]{40}$/);
           fs.appendFileSync(process.env.GITHUB_OUTPUT,
             'frozen=' + frozen + '\nalpha_commit=' + (frozen ? pin.commit : '') + '\n' +
@@ -69,6 +90,9 @@ jobs:
     if: needs.select.outputs.frozen == 'true' && github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    outputs:
+      integration_archive_sha256: ${{ steps.integration-custody.outputs.archive_sha256 }}
+      integration_manifest_sha256: ${{ steps.integration-custody.outputs.manifest_sha256 }}
     defaults:
       run:
         working-directory: jobs-source
@@ -76,6 +100,7 @@ jobs:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
         with:
           path: jobs-source
+          ref: ${{ needs.select.outputs.jobs_commit }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
@@ -88,12 +113,14 @@ jobs:
         with:
           node-version: 24.21.0
       - name: Validate complete selected source
+        if: needs.select.outputs.integration != 'true'
         env:
           MANIFEST_SHA256: ${{ needs.select.outputs.manifest_sha256 }}
           VERIFIER_SHA256: ${{ needs.select.outputs.verifier_sha256 }}
           SCOPE_VERIFIER_SHA256: ${{ needs.select.outputs.scope_verifier_sha256 }}
         run: python3 -I scripts/release/discovery-installed-profile.py --manifest-sha256 "$MANIFEST_SHA256" --verifier-sha256 "$VERIFIER_SHA256" --scope-verifier-sha256 "$SCOPE_VERIFIER_SHA256" --require-git
       - name: Build one source-bound installed archive
+        if: needs.select.outputs.integration != 'true'
         env:
           MANIFEST_SHA256: ${{ needs.select.outputs.manifest_sha256 }}
           VERIFIER_SHA256: ${{ needs.select.outputs.verifier_sha256 }}
@@ -102,6 +129,49 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/discovery-installed-producer"
           python3 -I scripts/release/discovery-installed-package.py build --root "$PWD" --manifest-sha256 "$MANIFEST_SHA256" --verifier-sha256 "$VERIFIER_SHA256" --scope-verifier-sha256 "$SCOPE_VERIFIER_SHA256" --alpha-root "$GITHUB_WORKSPACE/alpha-source" --output "$RUNNER_TEMP/discovery-installed-producer/jobs-discovery-installed.tar.gz"
+      - name: Build and authenticate the current integration's installed archive
+        id: integration-custody
+        if: needs.select.outputs.integration == 'true'
+        env:
+          SOURCE: ${{ needs.select.outputs.jobs_commit }}
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          from hashlib import sha256
+          import json
+          import os
+          from pathlib import Path
+          root = Path.cwd()
+          manifest = root / 'config/sovereign-integration-source-v1.json'
+          raw = manifest.read_bytes()
+          if manifest.resolve() != manifest or sha256(raw).hexdigest() != os.environ['JOBS_SOVEREIGN_MANIFEST_SHA256']:
+              raise ValueError('The selected source manifest differs from its external digest')
+          changes = json.loads(raw)['changes']
+          for name in ('scripts/release/sovereign-integration-source.py', 'scripts/release/sovereign-discovery-installed-package.py'):
+              path = root / name
+              if not path.is_file() or path.resolve() != path or sha256(path.read_bytes()).hexdigest() != changes[name]['sha256']:
+                  raise ValueError('Source bootstrap differs from the selected manifest: ' + name)
+          PY
+          dir="$RUNNER_TEMP/discovery-installed-producer"
+          mkdir -p "$dir"
+          python3 -I scripts/release/sovereign-discovery-installed-package.py --source "$SOURCE" \
+            --manifest-sha256 "$JOBS_SOVEREIGN_MANIFEST_SHA256" --alpha-root "$GITHUB_WORKSPACE/alpha-source" \
+            --output "$dir/jobs-discovery-installed.tar.gz"
+          python3 -I - "$dir" <<'PY'
+          from hashlib import sha256
+          import json, os, pathlib, sys, tarfile
+          root = pathlib.Path(sys.argv[1])
+          archive = root / 'jobs-discovery-installed.tar.gz'
+          custody = json.loads(pathlib.Path(str(archive)+'.custody.json').read_bytes())
+          with tarfile.open(archive, 'r:gz') as tgz:
+              manifest = tgz.extractfile('INSTALLED_SOURCE.json').read()
+          for field, data in [('archiveSha256', archive.read_bytes()), ('installedManifestSha256', manifest)]:
+              if sha256(data).hexdigest() != custody[field]:
+                  raise ValueError('Producer custody mismatch: ' + field)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print('archive_sha256=' + custody['archiveSha256'], file=output)
+              print('manifest_sha256=' + custody['installedManifestSha256'], file=output)
+          PY
       - name: Capture actual source-bound browser export
         # Retain the common 17 original packet files and both exact Jobs primary aliases.
         # This helper reads public immutable Git blobs and original producer metadata.
@@ -136,6 +206,11 @@ jobs:
           path: ${{ runner.temp }}/discovery-saved-producer
       - name: Verify saved standalone installer
         env:
+          INTEGRATION: ${{ needs.select.outputs.integration }}
+          EXPECTED_JOBS_COMMIT: ${{ needs.select.outputs.jobs_commit }}
+          EXPECTED_JOBS_TREE: ${{ needs.select.outputs.jobs_tree }}
+          EXPECTED_ARCHIVE_SHA256: ${{ needs.producer.outputs.integration_archive_sha256 }}
+          EXPECTED_MANIFEST_SHA256: ${{ needs.producer.outputs.integration_manifest_sha256 }}
           INSTALLER_SHA256: ${{ needs.select.outputs.installer_sha256 }}
           MANIFEST_SHA256: ${{ needs.select.outputs.manifest_sha256 }}
           VERIFIER_SHA256: ${{ needs.select.outputs.verifier_sha256 }}
@@ -152,10 +227,20 @@ jobs:
           assert.equal(crypto.createHash('sha256').update(installer).digest('hex'),process.env.INSTALLER_SHA256);
           assert.deepEqual(custody.installer,{path:'install-discovery-installed.py',sourcePath:'scripts/release/install-discovery-installed.py',
             sha256:process.env.INSTALLER_SHA256,bytes:installer.length});
-          assert.equal(custody.jobsCommit,process.env.GITHUB_SHA);
-          const sourceSelection={profile:'jobs-discovery-installed-v1',manifestSha256:process.env.MANIFEST_SHA256,
+          assert.equal(custody.jobsCommit,process.env.EXPECTED_JOBS_COMMIT);
+          assert.equal(custody.jobsTree,process.env.EXPECTED_JOBS_TREE);
+          const historicalSelection={profile:'jobs-discovery-installed-v1',manifestSha256:process.env.MANIFEST_SHA256,
             verifierSha256:process.env.VERIFIER_SHA256,scopeVerifierSha256:process.env.SCOPE_VERIFIER_SHA256};
-          for (const name of ['manifestSha256','verifierSha256','scopeVerifierSha256']) assert.match(sourceSelection[name],/^[a-f0-9]{64}$/);
+          for (const name of ['manifestSha256','verifierSha256','scopeVerifierSha256']) assert.match(historicalSelection[name],/^[a-f0-9]{64}$/);
+          const sourceSelection=process.env.INTEGRATION === 'true'
+            ? {profile:'jobs-sovereign-integration-v1',manifestSha256:process.env.JOBS_SOVEREIGN_MANIFEST_SHA256}
+            : historicalSelection;
+          if (process.env.INTEGRATION === 'true') {
+            assert.equal(custody.schema,'agijobsv0/sovereign-test-discovery-custody/v1');
+            assert.deepEqual(custody.sourceSelection,sourceSelection);
+            assert.equal(custody.archiveSha256,process.env.EXPECTED_ARCHIVE_SHA256);
+            assert.equal(custody.installedManifestSha256,process.env.EXPECTED_MANIFEST_SHA256);
+          }
           const output = process.env.RUNNER_TEMP + '/discovery-native-evidence/bootstrap';
           fs.mkdirSync(output,{recursive:true});
           fs.writeFileSync(output + '/install-discovery-installed.py',installer,{flag:'wx'});

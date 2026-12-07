@@ -7,9 +7,9 @@ FROM deps AS build
 COPY . .
 RUN npm run build
 
-FROM nginx:1.30.6-alpine3.24@sha256:47928bf67eb62a1863cb08d9ecb52d3e704304ba614eaee17884204677702951 AS runner
+FROM nginx:1.30.8-alpine3.24@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 AS runner
 # Refresh packages and require the libX11 and nginx security fixes.
-RUN apk upgrade --no-cache && apk add --no-cache 'libx11>=1.8.14-r0' 'nginx>=1.30.6-r0'
+RUN apk upgrade --no-cache && apk add --no-cache 'libx11>=1.8.14-r0' 'nginx>=1.30.8-r0'
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 RUN nginx -t && test -s /usr/share/nginx/html/index.html

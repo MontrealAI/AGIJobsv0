@@ -6,15 +6,29 @@ on:
     branches: [main]
 permissions:
   contents: read
+env:
+  JOBS_SOVEREIGN_MANIFEST_SHA256: 7f5c43b1aec6b23d8f23d52fed4e6b5a69c8131fb8f2b1884bc50beba1693ea7
 jobs:
   policy:
     name: Discovery Lab zero-cap receiver policy
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: candidate
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
         with:
+          path: candidate
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out the complete historical Discovery edition for its finite-inventory tests
+        if: hashFiles('candidate/config/sovereign-integration-source-v1.json') != ''
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+        with:
+          path: historical-discovery
+          ref: 4e51d6aee7b901e42115d44380a15caacb44e940
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -32,9 +46,35 @@ jobs:
           sha256sum integrations/alpha-agent/discovery-lab-contract.mjs integrations/alpha-agent/discovery-lab-work-request.mjs integrations/alpha-agent/discovery-lab-work-request.test.mjs integrations/alpha-agent/fixtures/discovery-lab-request.json > "$RUNNER_TEMP/discovery-lab/SHA256SUMS.txt"
           node --test --test-reporter=tap integrations/alpha-agent/discovery-lab-work-request.test.mjs test/security/discovery-protected-scope.test.mjs test/scripts/discovery-installed-dependency-preservation.test.cjs tools/security/discovery-installed-ledger-prefix.test.mjs > "$RUNNER_TEMP/discovery-lab/policy.tap"
           cat "$RUNNER_TEMP/discovery-lab/policy.tap"
-      - name: Verify the candidate-only finite source inventory from actual tracked inputs
+      - name: Authenticate the current integration's complete receiver source
+        if: hashFiles('candidate/config/sovereign-integration-source-v1.json') != ''
+        env:
+          SOURCE: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
+          python3 -I - <<'PY'
+          from hashlib import sha256
+          import json
+          import os
+          from pathlib import Path
+          root = Path.cwd()
+          manifest = root / 'config/sovereign-integration-source-v1.json'
+          raw = manifest.read_bytes()
+          if manifest.resolve() != manifest or sha256(raw).hexdigest() != os.environ['JOBS_SOVEREIGN_MANIFEST_SHA256']:
+              raise ValueError('The selected source manifest differs from its external digest')
+          changes = json.loads(raw)['changes']
+          for name in ('scripts/release/sovereign-integration-source.py', 'scripts/release/sovereign-discovery-installed-package.py'):
+              path = root / name
+              if not path.is_file() or path.resolve() != path or sha256(path.read_bytes()).hexdigest() != changes[name]['sha256']:
+                  raise ValueError('Source bootstrap differs from the selected manifest: ' + name)
+          PY
+          python3 -I scripts/release/sovereign-integration-source.py --source "$SOURCE" \
+            --manifest-sha256 "$JOBS_SOVEREIGN_MANIFEST_SHA256" --mode installed > "$RUNNER_TEMP/discovery-lab/current-source-profile.json"
+      - name: Verify the complete original edition inventory on its own exact checkout
+        working-directory: ${{ hashFiles('candidate/config/sovereign-integration-source-v1.json') != '' && 'historical-discovery' || 'candidate' }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > "$RUNNER_TEMP/discovery-lab/source-profile-commit.txt"
           edition=$(node -p "require('./package.json').version")
           case "$edition" in
             2.1.0-rc.18|2.1.0-rc.19|2.1.0-rc.20|2.1.0-rc.21)

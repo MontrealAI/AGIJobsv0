@@ -1,0 +1,439 @@
+{
+  "schema": "jobs-sovereign-integration-v1",
+  "base": "fdfd2da848024013941c4fee9f602a84b0a7499a",
+  "baseTree": "5860b783f9cf914c5b103a717c7a832375f1abf7",
+  "changes": {
+    ".github/codeql/sovereign-work-order-successor.yml": {
+      "before": {
+        "blob": "6454750a4fd148225d2712305973429c1fb2a91d",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "861be958e366286a45337bb4f4bca270f2257bdd667ec8bc28c1e53bf12f2008",
+      "workflowPin": false
+    },
+    ".github/workflows/dependency-repair.yml": {
+      "before": {
+        "blob": "355c69c29d67a069e62f42d4d3a50ac3226bd2e6",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "071b81d17cd39163b39200ebe01eb05983e0fe24ee015005937bce787253bc76",
+      "workflowPin": true
+    },
+    ".github/workflows/discovery-installed-python-analysis.yml": {
+      "before": {
+        "blob": "1003f946fcb93e3659fd5e140ac51cb754fa268a",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "eb9bff091ca1fae3bdad51c02c965464d473106125c2ff01d1cdd1c223df82cd",
+      "workflowPin": true
+    },
+    ".github/workflows/discovery-installed-release.yml": {
+      "before": {
+        "blob": "4952c419e7d5cf43e6d3e7a4e6c73b4dead13bbc",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "163ac44264b4e2c38648a058362f6683adb23a1aabe786ce033c6126fc9f5c37",
+      "workflowPin": true
+    },
+    ".github/workflows/discovery-lab-receiver.yml": {
+      "before": {
+        "blob": "788ddde97cbe8909aa5d475424a8907bfec63b57",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "f2182b250298a90172eb6a4e66348462a96a5ba6adfe9d64c4b9894973e00255",
+      "workflowPin": true
+    },
+    ".github/workflows/security-remediation.yml": {
+      "before": {
+        "blob": "9ca686792487a564837e2ac531ba6bf5ed6f2b3a",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "2b521b871078d5e8a1d434e1327d1856f3b3802ba933014eae39c7fb829be851",
+      "workflowPin": true
+    },
+    ".github/workflows/source-release-rc16.yml": {
+      "before": {
+        "blob": "9e04f4fcf0f5632999117b941b94cbdba096a97a",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "67d4b6f3f460fa7d20799bd3d7c8bbb65acdbc7ed56c27f6090f71bf9144d606",
+      "workflowPin": true
+    },
+    ".github/workflows/sovereign-integration-source.yml": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "e40c0fee4cb1f45df5baff6ce4c2ea17d5ef8023a94133e67bd99d65d7d671b2",
+      "workflowPin": true
+    },
+    ".github/workflows/sovereign-work-order-successor-scan.yml": {
+      "before": {
+        "blob": "e4ca75e0bb7f96d54ba10bbae3a55f87514da8ee",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "ce4ffb8644b78bac37d8e3585d3e67fc2846a6006431bebebe10606aefd9d286",
+      "workflowPin": false
+    },
+    ".github/workflows/sovereign-work-order-successor.yml": {
+      "before": {
+        "blob": "f039cd6438b44d2621739974100cfe3c35446475",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "cda5cc258cd4f2a09e19e814afe298972b25571e3848e1411a1c285c52194f43",
+      "workflowPin": false
+    },
+    ".github/workflows/sovereign-work-orders.yml": {
+      "before": {
+        "blob": "c0900fb7e86a91d9e4adbef998c2387eaf252e45",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "da44e3a06e9fbceb030e1f5c149b7428d06274209cfb78052ea12ae663eeaefe",
+      "workflowPin": false
+    },
+    "apps/onebox/package-lock.json": {
+      "before": {
+        "blob": "2b219aac5b8e69bff8357d2bb2dbd0f29c104ea6",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "93dbf5a90d660162b717e09b636f29335e8741748d938d76fe653a283f082f5a",
+      "workflowPin": false
+    },
+    "apps/validator-ui/package-lock.json": {
+      "before": {
+        "blob": "03e49f46d37fc1b7461740c6ac0cb5740e274ca3",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "659c3a740ec9477a07d9374206d6a5aa2c7b98480cf5d82bfcacde5997b864b5",
+      "workflowPin": false
+    },
+    "apps/validator-ui/package.json": {
+      "before": {
+        "blob": "59d60d39c666ccb1d74ee2b209d2230e4a966150",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "a6892e46f3bbbf519e0b6761a4fe4eaee89f7f2ea4fd0383e26ce01e6935357a",
+      "workflowPin": false
+    },
+    "demo/CULTURE-v0/backend/arena-orchestrator/package-lock.json": {
+      "before": {
+        "blob": "29f81b98a7efaa28362a219ae7ee35ade14dd413",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "d7f3326f5d9972eae7c4ecb6124e98ebc7f61bd8bcc431b071ca2aa82861eee0",
+      "workflowPin": false
+    },
+    "demo/CULTURE-v0/backend/arena-orchestrator/package.json": {
+      "before": {
+        "blob": "1f6b69466f80e0fd86fa793fd4b6ce21c78b9139",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "cd9c5bb3cadd46174516e8d3de8d4586fffdc53e3d3f8b901c0ef0c5abec3282",
+      "workflowPin": false
+    },
+    "demo/CULTURE-v0/indexers/culture-graph-indexer/package-lock.json": {
+      "before": {
+        "blob": "3f09b755aaf06c2c93a57696a8d7107bd51e52ce",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "f9eca95163c9a7b6df7004d3618c147f21a83d27cebd49a9a157e4318b495853",
+      "workflowPin": false
+    },
+    "demo/CULTURE-v0/indexers/culture-graph-indexer/package.json": {
+      "before": {
+        "blob": "f43f38336faae921fc37d1227bc4b07d1aacc6a1",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "48d4513e1b2ca109a1ce2bf0c45e9fe78ad2fb26dd8bb1d0a81ebfb0f71a5632",
+      "workflowPin": false
+    },
+    "demo/CULTURE-v0/package.json": {
+      "before": {
+        "blob": "0c25f1a7cf7c20967e122a38da901b4a9e999294",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "de9478db228dd03a41727902e9406820c8b9589e4d904f47e54447a0343f1da2",
+      "workflowPin": false
+    },
+    "demo/CULTURE-v0/pnpm-lock.yaml": {
+      "before": {
+        "blob": "edda707d067ea159ecbd955a51e374fb1d6c7356",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "d7859c144b20b8ca1cfac22b3cff39e3e128d37449a49edc2a262e18ffad9f3e",
+      "workflowPin": false
+    },
+    "demo/Economic-Power-v0/package-lock.json": {
+      "before": {
+        "blob": "f16384f755d56cc88d6628ac1697b4460f9126f1",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "5e9ce34e8dac307d938ba2ad30b9c8860a0eec90e7032ebf60d7c64e237b6a5b",
+      "workflowPin": false
+    },
+    "demo/Economic-Power-v0/package.json": {
+      "before": {
+        "blob": "6fdc52d5ad3171e22dd61f8290ea2f135ccb983d",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "19323f7ea316bb33eaaf71867bf09c3f7c14ad4006ac6d7bae29aaae41101b29",
+      "workflowPin": false
+    },
+    "demo/Phase-8-Universal-Value-Dominance/package-lock.json": {
+      "before": {
+        "blob": "743e54e8e05888f9cf94dc5b46db9b5b8ae28510",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "dc66955865cde66639d11aeaa90be0df8812906c3c431eae3fe610082f5256dc",
+      "workflowPin": false
+    },
+    "demo/Phase-8-Universal-Value-Dominance/package.json": {
+      "before": {
+        "blob": "a85d1a4327b21b1b3cf4839e7c06b290dffd8433",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "4f432036223825a17a87173e8692b13c1b0a5463c83541de38aa4a6b49def62f",
+      "workflowPin": false
+    },
+    "demo/Validator-Constellation-v0/v2/package-lock.json": {
+      "before": {
+        "blob": "a61b374c2e04ae3d95cb8c45f913a8700778e0c1",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "f6788813322bcec502b84d1dbd6939c2de27201849a5ecad8408230416a18323",
+      "workflowPin": false
+    },
+    "demo/Validator-Constellation-v0/v2/package.json": {
+      "before": {
+        "blob": "16b70197711beaf85f50a65dd0ada7889226a6a8",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "349ae43613d3203119f1f68c7f4c997ba0572e64cf33a9808f4a6987fe3eee41",
+      "workflowPin": false
+    },
+    "demo/sovereign-constellation/app/package-lock.json": {
+      "before": {
+        "blob": "5bf2460929bd68d846a1de9f0194f46420278bae",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "8bc8c2d453a6618a4f1ba93cedbb603297dd5befbc416461a3b6f933073b9cae",
+      "workflowPin": false
+    },
+    "demo/sovereign-constellation/app/package.json": {
+      "before": {
+        "blob": "ecb04efade7191d71d14f5db4208ffab2d0fed9f",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "f87bb992cfc9b5a20915b6eb1656df41bd998e7d5c8cebda11793f5a45306d42",
+      "workflowPin": false
+    },
+    "demo/sovereign-constellation/server/package-lock.json": {
+      "before": {
+        "blob": "d3885a507209437feb60f766b530155684605b4b",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "c00ac99a0a3ecd044e03be8804e9b577d0c4bf923a9efc0378460b7c127a64f0",
+      "workflowPin": false
+    },
+    "demo/sovereign-constellation/server/package.json": {
+      "before": {
+        "blob": "6a34b6a38e3765763a2670d40493550257580abb",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "20a7cd72e964b485f1a8286e084df04d2023411d10031ac77a20a679d105698f",
+      "workflowPin": false
+    },
+    "demo/sovereign-mesh/app/package-lock.json": {
+      "before": {
+        "blob": "39b3d498c34a110c4c774fe52b363531c29872aa",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "44b1dbb8ea9d8f5ad4b1776326756783a302d560ae8695223efed43ea1fdc932",
+      "workflowPin": false
+    },
+    "demo/sovereign-mesh/app/package.json": {
+      "before": {
+        "blob": "112373ab7a2fca8e5abe821be125c4f63ded67bc",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "dd65a9196c4e338888639fc70d87ca8f975f558c0449df155fbf9ceb3ec652ef",
+      "workflowPin": false
+    },
+    "demo/sovereign-mesh/server/package-lock.json": {
+      "before": {
+        "blob": "8565dcb7d86bbab268c962fcf8869e2ccca6e220",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "168bb992df792b4877ac6e9ad1f7634dc3bab01aaaacc7271dbd5d3535bd9c75",
+      "workflowPin": false
+    },
+    "demo/sovereign-mesh/server/package.json": {
+      "before": {
+        "blob": "db16389d300da61d363f2d6f60c81ca00c5ce2ff",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "1d17d8910e60190635cf3d76514e2ac3dc90c5934e9c899027d00dc700c258f0",
+      "workflowPin": false
+    },
+    "docs/sovereign-integration/README.fr.md": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "509365ce26a2858be33ca17ba0ad72f7380fa78443dc7806cd08150da3e80b26",
+      "workflowPin": false
+    },
+    "docs/sovereign-integration/README.md": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "db06dce385e9019b423e1b73c0cd3c6e1809879cbcb5166f92d36dc3632043be",
+      "workflowPin": false
+    },
+    "packages/onebox-sdk/package-lock.json": {
+      "before": {
+        "blob": "f3b5ed7cec939964f8a3a5465a9da5943a96fee6",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "62e3f4e2d65bceb6aa8e42674dcbc7b3a2491eb8b20b9fec383fdfbfeb2401a4",
+      "workflowPin": false
+    },
+    "packages/onebox-sdk/package.json": {
+      "before": {
+        "blob": "0dbe6116a4fde2afb36a5c967778a41becceef73",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "0313cf6fbc3b16cb4d38396097fcef392a58fa126b1e9729a2c3bff485f213c6",
+      "workflowPin": false
+    },
+    "packages/orchestrator/package-lock.json": {
+      "before": {
+        "blob": "957b6af34c4520f5abbcbd65ccf108e25372dddd",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "756c7947748162401feadea06f326c6edd56faa7d0ae5e564a45cfadd5591511",
+      "workflowPin": false
+    },
+    "packages/orchestrator/package.json": {
+      "before": {
+        "blob": "7f7637fe3ce661f695ad519dfb8960d706e7b112",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "966fc530315458ff956a1352233e09a25c7c39843f039ad003b447a51bc5d855",
+      "workflowPin": false
+    },
+    "scripts/release/sovereign-discovery-installed-package.py": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "49d59dcbe457ee86f112bd8e3508716758bf1db5a38a097891ed477af292a2b5",
+      "workflowPin": false
+    },
+    "scripts/release/sovereign-integration-package.py": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "c5b7d769490b51168db790c8966b1d8b7a52802f6fec1f178bc2ee54e27f514b",
+      "workflowPin": false
+    },
+    "scripts/release/sovereign-integration-source.py": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "4de7d1c6d3de86ccf76ac24f4cd522a163f3d941bb03adc51171a37f49e01f7c",
+      "workflowPin": false
+    },
+    "scripts/release/test-sovereign-discovery-installed-package.py": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "770ae2f93901e874d72df4abb8056ac6e8e0e554e6a1f029b4683536ce5df7fa",
+      "workflowPin": false
+    },
+    "scripts/security/check-dependency-preservation.cjs": {
+      "before": {
+        "blob": "3ad9c2b4d14aa09cfc655d106b054a571d3263ee",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "115cbf9144ea4b6670fdc7ca6ab709432acabd0d5c2f50083b88c97878e37ece",
+      "workflowPin": false
+    },
+    "services/culture-graph-indexer/package-lock.json": {
+      "before": {
+        "blob": "a2c105872f6530324bf23dc920bdd417c93d841b",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "e0d17bbb4c1d1d7c126672b946cddb5c3501b6db08b38a4340114274081b73aa",
+      "workflowPin": false
+    },
+    "services/culture-graph-indexer/package.json": {
+      "before": {
+        "blob": "a85b09ea794093c0741c12560c8f85e7152b8587",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "0513d39b6e57d750f5d829f1bc4d46c9a1612ee8a628df9f70269b4284247845",
+      "workflowPin": false
+    },
+    "tools/security/discovery-installed-ledger-prefix.mjs": {
+      "before": {
+        "blob": "d827c2c91eab119565c338491d097ac19211e5b7",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "5138446cb17ab9f5abf311bc94bb2291043a59de63d6410750b31c6d307122c5",
+      "workflowPin": false
+    },
+    "tools/security/sovereign-integration-protected-scope.cjs": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "c958f21274956e077fbc1ad47a609be3455d7d82ea667fc6904d84527755498c",
+      "workflowPin": false
+    },
+    "tools/security/sovereign-integration-protected-scope.test.cjs": {
+      "before": null,
+      "mode": "100644",
+      "sha256": "eab27812bfeccb14092d9f3e563f0309a1576a180159c6a81bc8913a948f9476",
+      "workflowPin": false
+    },
+    "tools/security/validate-codeql-remediation.mjs": {
+      "before": {
+        "blob": "a86e2fef92fdc1090a5b4cfaa9dc5a25ad3c419a",
+        "mode": "100644"
+      },
+      "mode": "100644",
+      "sha256": "0fc50c2723cf788f22e8be452287d9987d5ae332f32c7dbbb2d6e68d0578f1fe",
+      "workflowPin": false
+    }
+  }
+}
