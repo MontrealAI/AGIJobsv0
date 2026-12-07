@@ -1,0 +1,30 @@
+{
+  "blocks": 22,
+  "checkpoint": {
+    "block_id": "edecee2163eddc67270a0213d2f50698d51caf681b521369cdb6662c3c8a388b399fac06bdcb840bbcf6baa9cbda5510:c3a4e1b2d60baa7ab0dd48efac2ac033eee5f994469e857beb2b02c2784804aace313e8663e042a602975a3d6f8bcfcc",
+    "chain_id": "97200d917fc2124a8195473c4d32a2c93df31035e992798e6ca4f692ff308b914f5200e109100fe328a21ff0457c0b4a:54aa5e9f81379db91f4b1ba0e3b43dc4c79fbdb50c314de7cd10ddde4a029ba45aaf9dc25bd80befb028707ae828a0bd",
+    "height": 22,
+    "state_root": "eab7db18b0680fd7cea43d5941296bee397d1f9801cebea82e32044fbea58f51572f6f830bd002ca3298e661f3891217:f3f74c9a5dfb16378e3c85fbfee830a98b48d933ae99604b59dd749ab77f21e2da64ccf2e9510b4aa8e675e64ce30bdd"
+  },
+  "compounding": "No advantage over the direct normalization control was demonstrated.",
+  "credentialFreeNativeReplay": true,
+  "githubRun": "47764116775",
+  "jobs": "4727c64efccf0461cbc04c6f28e501f80de69566",
+  "licenseTestUnits": [
+    12000,
+    12000
+  ],
+  "nativeSupply": {
+    "accounts": "260544",
+    "contracts": "0",
+    "job_escrow": "0",
+    "total": "260544"
+  },
+  "paidTestUnits": [
+    3200,
+    3200
+  ],
+  "release": "RC.12",
+  "source": "86b5dbd2a4f0d455a1c33411423fd4a91e31b2aa",
+  "wheelSha256": "42e11f9d8785177619185d01a7aae1ece285920780accd10e08af76060533e39"
+}

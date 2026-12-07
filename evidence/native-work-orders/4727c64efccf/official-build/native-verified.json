@@ -1,0 +1,50 @@
+{
+  "bytes": 5080749,
+  "compounding": "No advantage over the direct normalization control was demonstrated.",
+  "flywheel_height": 22,
+  "manager": [
+    {
+      "blocks": 5,
+      "negative_controls": [
+        "duplicate commission",
+        "changed artifact manifest",
+        "unreviewed settlement",
+        "swapped Fleet report",
+        "duplicate settlement"
+      ],
+      "paid": 11,
+      "result": "settled",
+      "route": "native-jobs-v1"
+    },
+    {
+      "blocks": 5,
+      "negative_controls": [
+        "duplicate commission",
+        "changed artifact manifest",
+        "unreviewed settlement",
+        "swapped Fleet report",
+        "duplicate settlement"
+      ],
+      "paid": 11,
+      "result": "settled",
+      "route": "native-jobs-sponsor-bound-v1"
+    },
+    {
+      "blocks": 2,
+      "refund": 11,
+      "result": "refunded",
+      "route": "native-jobs-sponsor-bound-v1"
+    }
+  ],
+  "name": "main-native-catalog.zip",
+  "regular_files": 26,
+  "sha256": "46d1db4bd3a73c577b434b79567a5b26e2bf0962be8639405e1832ee87a20dba",
+  "sources": {
+    "alpha": "1e1119a5d5ebfe31dda76c70d5d3310e8d6800dc",
+    "fleet": "ba4a94d40caa2fc0b498097fe7f0fe5ffbeb674b",
+    "flywheel": "48fe892346f933b6c86695ac05f2d694c92fa09d",
+    "foundation": "86b5dbd2a4f0d455a1c33411423fd4a91e31b2aa",
+    "jobs": "4727c64efccf0461cbc04c6f28e501f80de69566",
+    "manager": "bd57283213a352bcdd0108356afbb3752d2e78a5"
+  }
+}
